@@ -28,7 +28,7 @@ The firm's fee structure depends on the type and posture of the matter.
 - Named third-party exclusions:
   - Uncontested probate: the **surety bond premium**, if the court requires a bond, is paid directly to the bond provider.
   - Uncontested adult guardianship: **surety-bond premiums** and the **guardian ad litem (GAL) fee**, which the court sets, are billed separately.
-  - Trust funding: one deed transfer of real estate into the trust is included, with recording. Additional deeds are $500 each, recording included.
+  - Trust funding: one deed transfer of real estate into the trust is included, with recording. Additional deeds are $750 each, recording included.
 
 **2. Staged flat-fee representation — CONTESTED matters only: contested probate, will contests, estate litigation, and contested guardianship.**
 

@@ -55,6 +55,7 @@ const TOKENS = {
   MAPT_PACKAGE_JOINT: usd(num('maptPackageJoint')),
   WRONGFUL_DEATH_PROBATE: usd(wrongfulDeathFee()),
   DOCUMENT_REVIEW: usd(num('documentReview')),
+  DEED: usd(num('deed')),
   IRREVOCABLE_LIFE_INSURANCE_TRUST: usd(num('irrevocableLifeInsuranceTrust')),
   IRREVOCABLE_TRUST: usd(num('irrevocableTrust')),
   ANNUAL_REVIEW_MEMBERSHIP: usd(num('annualReviewMembership')),

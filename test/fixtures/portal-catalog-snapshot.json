@@ -1,11 +1,11 @@
 {
- "_source": "IEL4422/StaffPortal frontend/src/config/servicePricingProjection.json on main (file last changed in c94390a3, PR #1351), byId trimmed to the fields the hand-off uses. Refresh this file when the portal catalog changes. Probate + Guardianship entries (probate-guardianship group option and the probate-minor-guardianship / probate-adult-guardianship catalog entries, all $7,500) were added by hand on 2026-11-20 to match the portal change being built alongside this one; replace them with the portal's own projection once it lands. Document Review (document-review, $500, probate) was added by hand on 2026-11-21 for the same reason. LLC Formation (business-llc-formation, $750) and Trademark Registration (trademark, $1,500), both small-business, were copied from the portal projection on main (a86cd04) on 2026-11-24. Small Business Package (small-business-full, $2,000) and Business Essentials (business-essentials, $1,000) were set active by hand on 2026-11-24 to match StaffPortal PR #1524, which turns them back on for online purchase.",
+ "_source": "IEL4422/StaffPortal frontend/src/config/servicePricingProjection.json on main (file last changed in c94390a3, PR #1351), byId trimmed to the fields the hand-off uses. Refresh this file when the portal catalog changes. Probate + Guardianship entries (probate-guardianship group option and the probate-minor-guardianship / probate-adult-guardianship catalog entries, all $7,500) were added by hand on 2026-11-20 to match the portal change being built alongside this one; replace them with the portal's own projection once it lands. Document Review (document-review, $500, probate) was added by hand on 2026-11-21 for the same reason. LLC Formation (business-llc-formation, $750) and Trademark Registration (trademark, $1,500), both small-business, were copied from the portal projection on main (a86cd04) on 2026-11-24. Small Business Package (small-business-full, $2,000) and Business Essentials (business-essentials, $1,000) were set active by hand on 2026-11-24 to match StaffPortal PR #1524, which turns them back on for online purchase. Deed prices (additional-deed, deed-to-trust, quit-claim, tod-deed, life-estate) set to $750 on 2026-11-30 to match the portal change being built alongside this one.",
  "byId": {
   "additional-deed": {
    "catalogId": "additional-deed",
    "category": "deeds",
    "list": "aLaCarte",
-   "price": 500,
+   "price": 750,
    "active": true,
    "consult": false
   },
@@ -85,7 +85,7 @@
    "catalogId": "deed-to-trust",
    "category": "deeds",
    "list": "aLaCarte",
-   "price": 500,
+   "price": 750,
    "active": true,
    "consult": false
   },
@@ -421,7 +421,7 @@
    "catalogId": "life-estate-deed",
    "category": "deeds",
    "list": "aLaCarte",
-   "price": 500,
+   "price": 750,
    "active": true,
    "consult": false
   },
@@ -629,7 +629,7 @@
    "catalogId": "quitclaim-deed",
    "category": "deeds",
    "list": "aLaCarte",
-   "price": 500,
+   "price": 750,
    "active": true,
    "consult": false
   },
@@ -725,7 +725,7 @@
    "catalogId": "todi",
    "category": "deeds",
    "list": "aLaCarte",
-   "price": 500,
+   "price": 750,
    "active": true,
    "consult": false
   },

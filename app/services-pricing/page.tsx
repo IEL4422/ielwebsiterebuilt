@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ServicesPricingModern } from '@/components/services/ServicesPricingModern'
 import { ContestedEventFeeMenu } from '@/components/services/ContestedEventFeeMenu'
 import { LunacalBookingEmbed } from '@/components/services/LunacalBookingEmbed'
-import { CONTESTED, CONTESTED_EVENT_FEES, usd } from '@/lib/pricing'
+import { A_LA_CARTE, CONTESTED, CONTESTED_EVENT_FEES, usd } from '@/lib/pricing'
 
 export const metadata: Metadata = {
   title: 'Illinois Estate Planning, POA & Probate Prices',
@@ -63,7 +63,7 @@ const faqSchema = {
       "name": "Does Your Flat-Fee Include Costs for Court Filings or Third-Party Expenses, Beyond the Recording of the First Deed?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Each service card identifies what is included and any separate third-party costs. Standard and Large Estate Probate packages include ALL filing fees and publication fees in the price, along with asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. A required surety-bond premium is paid separately to the bond provider. Trust packages include the listed funding guidance, notarization, and one deed; additional deeds are $500 each."
+        "text": `Each service card identifies what is included and any separate third-party costs. Standard and Large Estate Probate packages include ALL filing fees and publication fees in the price, along with asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. A required surety-bond premium is paid separately to the bond provider. Trust packages include the listed funding guidance, notarization, and one deed; additional deeds are ${usd(A_LA_CARTE.deed)} each.`
       }
     },
     {
@@ -79,7 +79,7 @@ const faqSchema = {
       "name": "Does the Package Include Transfer of Property Into the Trust?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes -- as to real estate. We draft one (1) deed for you and record it with the Recorder of Deeds as part of the service. Trust funding guidance for your other assets is also included: we tell you exactly what to retitle and how, and you complete those transfers with your institutions. Additional deeds beyond the first are $500 each for completion and recording."
+        "text": `Yes -- as to real estate. We draft one (1) deed for you and record it with the Recorder of Deeds as part of the service. Trust funding guidance for your other assets is also included: we tell you exactly what to retitle and how, and you complete those transfers with your institutions. Additional deeds beyond the first are ${usd(A_LA_CARTE.deed)} each for completion and recording.`
       }
     },
     {
@@ -87,7 +87,7 @@ const faqSchema = {
       "name": "Do You Help Me Fund My Trust?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes -- trust funding guidance is included in all trust packages and trust services at no additional cost. We review your assets, tell you which ones belong in the trust, and give you the trust certification, letters of instruction, and step-by-step direction you need. You complete the transfers with your banks and financial institutions; we do not retitle your accounts for you. We do draft and record one (1) deed to transfer real estate into the trust as part of the service. Additional deeds beyond the first are $500 each."
+        "text": `Yes -- trust funding guidance is included in all trust packages and trust services at no additional cost. We review your assets, tell you which ones belong in the trust, and give you the trust certification, letters of instruction, and step-by-step direction you need. You complete the transfers with your banks and financial institutions; we do not retitle your accounts for you. We do draft and record one (1) deed to transfer real estate into the trust as part of the service. Additional deeds beyond the first are ${usd(A_LA_CARTE.deed)} each.`
       }
     },
     {
@@ -311,7 +311,7 @@ export default function ServicesPage() {
             </summary>
             <div className="pb-4 text-[#2d3e50]">
               <p className="mb-4">Each service card identifies what is included and any separate third-party costs. Standard and Large Estate Probate packages include ALL filing fees and publication fees in the price, along with asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. A required surety-bond premium is paid separately to the bond provider.</p>
-              <p>Trust packages include the listed funding guidance, notarization, and one deed. Additional deeds are $500 each. Any other excluded cost is disclosed in the applicable service description or engagement agreement.</p>
+              <p>Trust packages include the listed funding guidance, notarization, and one deed. Additional deeds are {usd(A_LA_CARTE.deed)} each. Any other excluded cost is disclosed in the applicable service description or engagement agreement.</p>
             </div>
           </details>
 
@@ -335,7 +335,7 @@ export default function ServicesPage() {
               </svg>
             </summary>
             <div className="pb-4 text-[#2d3e50]">
-              <p>Yes -- as to real estate. We draft one (1) deed for you and record it with the Recorder of Deeds as part of the service. Trust funding guidance for your other assets is also included: we tell you exactly what to retitle and how, and you complete those transfers with your institutions. Additional deeds beyond the first are $500 each for completion and recording.</p>
+              <p>Yes -- as to real estate. We draft one (1) deed for you and record it with the Recorder of Deeds as part of the service. Trust funding guidance for your other assets is also included: we tell you exactly what to retitle and how, and you complete those transfers with your institutions. Additional deeds beyond the first are {usd(A_LA_CARTE.deed)} each for completion and recording.</p>
             </div>
           </details>
 
@@ -347,7 +347,7 @@ export default function ServicesPage() {
               </svg>
             </summary>
             <div className="pb-4 text-[#2d3e50]">
-              <p>Yes -- trust funding guidance is included in all trust packages and trust services at no additional cost. We review your assets, tell you which ones belong in the trust, and give you the trust certification, letters of instruction, and step-by-step direction you need. You complete the transfers with your banks and financial institutions; we do not retitle your accounts for you. We do draft and record one (1) deed to transfer real estate into the trust as part of the service. Additional deeds beyond the first are $500 each.</p>
+              <p>Yes -- trust funding guidance is included in all trust packages and trust services at no additional cost. We review your assets, tell you which ones belong in the trust, and give you the trust certification, letters of instruction, and step-by-step direction you need. You complete the transfers with your banks and financial institutions; we do not retitle your accounts for you. We do draft and record one (1) deed to transfer real estate into the trust as part of the service. Additional deeds beyond the first are {usd(A_LA_CARTE.deed)} each.</p>
             </div>
           </details>
 

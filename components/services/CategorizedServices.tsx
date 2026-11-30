@@ -479,7 +479,7 @@ export function CategorizedServices({
           id: 'deed-transfer-to-trust',
           name: 'Additional Deed Transfer to Trust',
           category: 'a-la-carte',
-          fixedPrice: 500,
+          fixedPrice: A_LA_CARTE.deed,
           description: 'For transferring additional properties into an existing or newly created trust. We draft and record the deed. May be added to any package or trust service.',
           includes: []
         },
@@ -487,7 +487,7 @@ export function CategorizedServices({
           id: 'quit-claim-deed',
           name: 'Quitclaim Deed',
           category: 'a-la-carte',
-          fixedPrice: 500,
+          fixedPrice: A_LA_CARTE.deed,
           description: 'Preparation and recording of a Quitclaim Deed.',
           includes: []
         },
@@ -495,7 +495,7 @@ export function CategorizedServices({
           id: 'transfer-on-death',
           name: 'Transfer on Death Instrument (TODI)',
           category: 'a-la-carte',
-          fixedPrice: 500,
+          fixedPrice: A_LA_CARTE.deed,
           description: 'Preparation and recording of a Transfer on Death Instrument for real estate.',
           includes: []
         },
@@ -503,7 +503,7 @@ export function CategorizedServices({
           id: 'life-estate-deed',
           name: 'Life Estate Deed',
           category: 'a-la-carte',
-          fixedPrice: 500,
+          fixedPrice: A_LA_CARTE.deed,
           description: 'Preparation and recording of a Life Estate Deed.',
           includes: []
         }
