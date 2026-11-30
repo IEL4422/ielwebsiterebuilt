@@ -245,7 +245,8 @@ export const A_LA_CARTE = {
   willAmendmentJoint: 750,
   specialNeedsPlanning: 4000,
   estateTaxPlanningAddOn: 5000,
-  deed: 500,
+  /** Every standalone deed (TODI, quitclaim, life estate, additional deed to trust), recording included. Mary 2026-11-30. */
+  deed: 750,
 } as const;
 
 /** Annual consulting; existing ten-hour scope retained. */

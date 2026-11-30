@@ -362,25 +362,25 @@ export const serviceCategories: ServiceCategory[] = [
     aLaCarte: [
       {
         name: 'Additional Deed Transfer to Trust',
-        fixedPrice: 500,
+        fixedPrice: A_LA_CARTE.deed,
         note: 'Per deed, recording fee included. For funding multiple properties into an existing or newly created trust.',
         includes: []
       },
       {
         name: 'Quitclaim Deed',
-        fixedPrice: 500,
+        fixedPrice: A_LA_CARTE.deed,
         note: 'Recording fee included.',
         includes: []
       },
       {
         name: 'Transfer on Death Instrument (TODI)',
-        fixedPrice: 500,
+        fixedPrice: A_LA_CARTE.deed,
         note: 'Recording fee included.',
         includes: []
       },
       {
         name: 'Life Estate Deed',
-        fixedPrice: 500,
+        fixedPrice: A_LA_CARTE.deed,
         note: 'Recording fee included.',
         includes: []
       }
