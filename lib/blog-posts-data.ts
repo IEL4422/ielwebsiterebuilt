@@ -9,6 +9,16 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'how-to-make-a-will-in-illinois',
+    title: 'How to Make a Will in Illinois: Step-by-Step Guide',
+    url: '/blog/how-to-make-a-will-in-illinois/',
+    date: 'Dec 2, 2026',
+    summary:
+      'Complete step-by-step guide to making a legally valid will in Illinois — the two-witness requirement under 755 ILCS 5/4-3, what to include, how to sign and execute correctly, common mistakes that invalidate a will, and when a revocable living trust makes more sense than a will alone.',
+    excerpt:
+      'Learn how to make a legally valid will in Illinois — step-by-step, from choosing an executor to signing correctly. Covers witnesses, what to include, and common mistakes to avoid.',
+  },
+  {
     slug: 'estate-planning-checklist-illinois',
     title: 'Illinois Estate Planning Checklist: Everything You Need in 2026',
     url: '/blog/estate-planning-checklist-illinois/',
