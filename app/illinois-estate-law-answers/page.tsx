@@ -219,8 +219,9 @@ export default function IllinoisEstateLawAnswersPage() {
               and contested matters begin with a written flat-fee scope.
             </p>
             <p className="text-slate-700 leading-relaxed mb-4">
-              Our attorneys are Mary Liberty (founding attorney) and Yassmin Koudmani (senior
-              attorney, estate planning and real estate; fluent in Arabic).
+              Our attorneys are Mary Liberty (founding attorney), Yassmin Koudmani (senior
+              attorney, estate planning and real estate; fluent in Arabic), and Alex Siciliano
+              (senior attorney, probate, estate planning, and residential real estate).
             </p>
             <p className="text-slate-700 leading-relaxed mb-4">
               Office: {FIRM.streetAddress}, {FIRM.addressLocality}, {FIRM.addressRegion}{' '}

@@ -173,7 +173,22 @@ export const ATTORNEYS: AttorneyProfile[] = [
       'Trust planning for business owners',
     ],
   },
-
+  {
+    name: 'Alex Siciliano',
+    jobTitle: 'Senior Attorney',
+    email: 'alex@illinoisestatelaw.com',
+    image: `${SITE_URL}/attorneys/alex-siciliano.jpg`,
+    description:
+      'Alex Siciliano is a senior attorney at Illinois Estate Law, licensed in Illinois since 2017. She handles probate, including decedent and guardianship probate matters in the Cook, DuPage, and Kane County courts, estate planning, and residential real estate transactions for buyers and sellers. She leads the firm\'s law clerk program.',
+    alumniOf: ['DePaul University', 'DePaul University College of Law'],
+    knowsAbout: [
+      'Illinois probate',
+      'Illinois guardianship',
+      'Illinois estate planning',
+      'Illinois real estate closings',
+    ],
+    memberOf: ['Illinois State Bar Association'],
+  },
 ];
 
 export function personSchema(a: AttorneyProfile) {

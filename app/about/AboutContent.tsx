@@ -56,7 +56,24 @@ const attorneys: TeamMember[] = [
     ],
     barAdmissions: ['Illinois'],
   },
-
+  {
+    name: 'Alex Siciliano',
+    title: 'Senior Attorney',
+    email: 'alex@illinoisestatelaw.com',
+    photo: '/attorneys/alex-siciliano.jpg',
+    bio: [
+      "Alexandra (Alex) Siciliano is an experienced probate, estate planning, and residential real estate attorney. Alex recognizes that these matters can be challenging and approaches each client with compassion. She is committed to proactive communication, ensuring clients are informed and understand case processes.",
+      "Alex has been licensed to practice in Illinois since 2017. Her work includes guiding families through decedent and guardianship probate matters, preparing petitions and court filings, and appearing in the Cook, DuPage, and Kane County courts. She also counsels clients on estate planning, drafting wills, trusts, and powers of attorney, and has represented buyers and sellers in residential real estate transactions from contract through closing. Alex has trained new attorneys and law clerks, and she leads Illinois Estate Law's law clerk program.",
+      "Alex earned her Juris Doctor from DePaul University College of Law and her Bachelor of Arts in Sociology, with a concentration in Law, Crime and Criminology and a minor in History, from DePaul University, graduating cum laude. She is a member of the Illinois State Bar Association.",
+      "In her free time, Alex enjoys caring for dogs, both at the local animal shelter where she volunteers and at home with the one she couldn't resist adopting.",
+    ],
+    education: [
+      { school: 'DePaul University', degrees: ['Bachelor of Arts, Sociology, Cum Laude', 'Concentration in Law, Crime and Criminology', 'Minor in History'] },
+      { school: 'DePaul University College of Law', degrees: ['Juris Doctor (J.D.)'] },
+    ],
+    barAdmissions: ['Illinois'],
+    memberships: ['Illinois State Bar Association'],
+  },
 ];
 
 const staffMembers: TeamMember[] = [
@@ -186,7 +203,7 @@ export function AboutContent() {
               </span>
               <div className="flex-1 h-px bg-gray-200" />
             </div>
-            <div className="grid sm:grid-cols-2 gap-6 lg:gap-8 max-w-3xl mx-auto">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
               {attorneys.map((member) => (
                 <TeamCard key={member.name} member={member} onClick={() => setSelected(member)} />
               ))}
