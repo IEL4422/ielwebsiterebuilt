@@ -11,7 +11,7 @@ const formerAttorney = /Anna(?: M\.)? Rafanelli|anna@illinoisestatelaw\.com|anna
 describe('current public attorney roster', () => {
   it('shows the current attorneys and preserves the support team on the About page', () => {
     const html = renderToStaticMarkup(<AboutPage />);
-    for (const name of ['Mary Liberty', 'Yassmin Koudmani', 'Gina Kondraros', 'Jessica', 'Maggie Patterson']) {
+    for (const name of ['Mary Liberty', 'Yassmin Koudmani', 'Alex Siciliano', 'Gina Kondraros', 'Jessica', 'Maggie Patterson']) {
       expect(html).toContain(name);
     }
     expect(html).not.toMatch(formerAttorney);
@@ -19,7 +19,7 @@ describe('current public attorney roster', () => {
   });
 
   it('publishes structured attorney profiles only for the current attorneys', () => {
-    expect(ATTORNEYS.map((attorney) => attorney.name)).toEqual(['Mary Liberty', 'Yassmin Koudmani']);
+    expect(ATTORNEYS.map((attorney) => attorney.name)).toEqual(['Mary Liberty', 'Yassmin Koudmani', 'Alex Siciliano']);
     expect(JSON.stringify(ATTORNEYS.map(personSchema))).not.toMatch(formerAttorney);
   });
 
@@ -39,7 +39,9 @@ describe('current public attorney roster', () => {
       expect(text, path).not.toMatch(formerAttorney);
       expect(text, path).toContain('Mary Liberty');
       expect(text, path).toContain('Yassmin Koudmani');
+      expect(text, path).toContain('Alex Siciliano');
     }
+    expect(existsSync('public/attorneys/alex-siciliano.jpg')).toBe(true);
     expect(existsSync('public/attorneys/anna-rafanelli.jpg')).toBe(false);
   });
 });
