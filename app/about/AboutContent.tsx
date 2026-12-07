@@ -74,6 +74,23 @@ const attorneys: TeamMember[] = [
     barAdmissions: ['Illinois'],
     memberships: ['Illinois State Bar Association'],
   },
+  {
+    name: 'Arlo Harmon',
+    title: 'Associate Attorney',
+    email: 'arlo@illinoisestatelaw.com',
+    photo: '/attorneys/arlo-harmon.jpg',
+    bio: [
+      "I'm Arlo Harmon, an Illinois-licensed attorney based in the Greater Chicago Area. I earned my law degree from Northern Illinois University College of Law, located in DeKalb, Illinois.",
+      "My specialty is trusts and estates, and I assist clients with a wide range of matters, from simple estate planning to trust decisions to items as complex as appellate court litigation.",
+      "I am an attorney who favors a cooperative and respectful communication style with all parties. However, I am prepared to fight for my clients when that becomes necessary. I have protected my clients' rights and have successfully advocated all the way through favorable trial and hearing decisions, both locally and at the appellate level.",
+      "I bring a practical, client-first approach to every matter: explain the process, define the next step, and move with purpose. I also care about education and access. I've delivered community presentations at local libraries on the probate process across Illinois. Be sure to check for my presentations at your local library!",
+      "When I'm not working, you can usually find me painting, enjoying a good board game, or spending time with my loved ones!",
+    ],
+    education: [
+      { school: 'Northern Illinois University College of Law', degrees: ['Doctor of Law (J.D.)'] },
+    ],
+    barAdmissions: ['Illinois'],
+  },
 ];
 
 const staffMembers: TeamMember[] = [
@@ -203,7 +220,7 @@ export function AboutContent() {
               </span>
               <div className="flex-1 h-px bg-gray-200" />
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {attorneys.map((member) => (
                 <TeamCard key={member.name} member={member} onClick={() => setSelected(member)} />
               ))}
