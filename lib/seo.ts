@@ -189,6 +189,21 @@ export const ATTORNEYS: AttorneyProfile[] = [
     ],
     memberOf: ['Illinois State Bar Association'],
   },
+  {
+    name: 'Arlo Harmon',
+    jobTitle: 'Associate Attorney',
+    email: 'arlo@illinoisestatelaw.com',
+    image: `${SITE_URL}/attorneys/arlo-harmon.jpg`,
+    description:
+      'Arlo Harmon is an associate attorney at Illinois Estate Law, licensed in Illinois and based in the Greater Chicago Area. He focuses on trusts and estates, from estate planning and trust decisions to estates litigation at the trial and appellate levels, and gives community presentations on the Illinois probate process at local libraries.',
+    alumniOf: ['Northern Illinois University College of Law'],
+    knowsAbout: [
+      'Illinois trusts and estates',
+      'Illinois estate planning',
+      'Illinois probate',
+      'Trust and estate litigation',
+    ],
+  },
 ];
 
 export function personSchema(a: AttorneyProfile) {
