@@ -239,7 +239,7 @@ export function AboutContent() {
               </span>
               <div className="flex-1 h-px bg-gray-200" />
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {staffMembers.map((member) => (
                 <TeamCard key={member.name} member={member} onClick={() => setSelected(member)} />
               ))}
