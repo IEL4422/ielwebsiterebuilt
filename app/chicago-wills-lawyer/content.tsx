@@ -566,7 +566,7 @@ export default function ChicagoWillsContent() {
             isOpen={openAccordion4 === 5}
             onToggle={() => setOpenAccordion4(openAccordion4 === 5 ? null : 5)}
           >
-            <p>Schedule your consultation online, meet with Mary by video call, and sign documents electronically or via mail. Your plan is stored securely and accessible whenever you need it. Perfect for busy professionals, parents, and anyone who values flexibility.</p>
+            <p>Schedule your consultation online, meet with our estate planning team by video call, and sign documents electronically or via mail. Your plan is stored securely and accessible whenever you need it. Perfect for busy professionals, parents, and anyone who values flexibility.</p>
           </AccordionItem>
 
           <AccordionItem
