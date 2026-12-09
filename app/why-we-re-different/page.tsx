@@ -74,7 +74,7 @@ export default function WhyWereDifferentPage() {
 
           <p className="mb-4">&nbsp;</p>
 
-          <h3 className="font-['Plus_Jakarta_Sans'] font-bold text-[28px] text-[#011627] mb-4">Why Choose Illinois Estate Plan?</h3>
+          <h3 className="font-['Plus_Jakarta_Sans'] font-bold text-[28px] text-[#011627] mb-4">Why Choose Illinois Estate Law?</h3>
           <p className="mb-4">At the core of our firm is a commitment to making estate planning accessible, affordable, and adaptable for everyone in Illinois. We&rsquo;re not just legal professionals—we&rsquo;re your partners in securing a better future. Let&rsquo;s work together to create a plan that brings peace of mind for you and your loved ones.</p>
             </div>
           </div>
