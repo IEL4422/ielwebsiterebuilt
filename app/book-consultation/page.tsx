@@ -37,6 +37,7 @@ interface CaseOption {
   label: string;
   subtitle: string;
   examples: string[];
+  /** Client-facing team name. Never an attorney's name (Mary, Dec 9 2026). */
   bookWith: string;
   bookWithRole: string;
 }
@@ -54,8 +55,8 @@ const CASE_OPTIONS: CaseOption[] = [
       'Advance Directives',
       'Special Needs Planning',
     ],
-    bookWith: 'Our Estate Planning Team',
-    bookWithRole: 'Mary Liberty · Yassmin Koudmani',
+    bookWith: 'our estate planning team',
+    bookWithRole: 'Estate Planning Attorneys',
   },
   {
     id: 'trust-administration',
@@ -68,8 +69,8 @@ const CASE_OPTIONS: CaseOption[] = [
       'Beneficiary Communication',
       'Trustee Fiduciary Duties',
     ],
-    bookWith: 'Our Trust Administration Team',
-    bookWithRole: 'Mary Liberty · Yassmin Koudmani',
+    bookWith: 'our trust administration team',
+    bookWithRole: 'Trust Administration Attorneys',
   },
   {
     id: 'real-estate',
@@ -82,7 +83,7 @@ const CASE_OPTIONS: CaseOption[] = [
       'Title Issues',
       'Real Estate Transactions',
     ],
-    bookWith: 'Yassmin Koudmani',
+    bookWith: 'our real estate team',
     bookWithRole: 'Real Estate Attorneys',
   },
   {
@@ -96,7 +97,7 @@ const CASE_OPTIONS: CaseOption[] = [
       'Heir & Spousal Representation',
       'Asset Distribution',
     ],
-    bookWith: 'Mary Liberty',
+    bookWith: 'our probate team',
     bookWithRole: 'Probate Attorneys',
   },
   {
@@ -110,7 +111,7 @@ const CASE_OPTIONS: CaseOption[] = [
       'Executor Removal',
       'Estate Litigation',
     ],
-    bookWith: 'Our Contested Probate Team',
+    bookWith: 'our contested probate team',
     bookWithRole: 'Estate Litigation Attorneys',
   },
   {
@@ -124,7 +125,7 @@ const CASE_OPTIONS: CaseOption[] = [
       'Guardian of the Person / Estate',
       'Annual Compliance',
     ],
-    bookWith: 'Our Guardianship Team',
+    bookWith: 'our guardianship team',
     bookWithRole: 'Guardianship Attorneys',
   },
   {
@@ -139,7 +140,7 @@ const CASE_OPTIONS: CaseOption[] = [
       'Operating Agreements',
       'EIN Applications',
     ],
-    bookWith: 'Our Small Business Team',
+    bookWith: 'our small business team',
     bookWithRole: 'Small Business Attorneys',
   },
 ];
