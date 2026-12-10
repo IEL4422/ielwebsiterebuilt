@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Script from 'next/script';
-import { ArrowLeft, Building2, ScrollText, Scale, Briefcase, Gavel, HeartHandshake, Store } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowLeft, Building2, ScrollText, Scale, Briefcase, Gavel, HeartHandshake, Store, Users, UserRound } from 'lucide-react';
 import { InnerPageHero } from '@/components/layout/InnerPageHero';
 import { trackFunnelEvent } from '@/lib/gtag';
 import Link from 'next/link';
 import { ONLINE_DISCOUNT_LINE } from '@/lib/online-signup';
 import { ConsultTimePicker } from '@/components/booking/ConsultTimePicker';
+import { BOOKING_ATTORNEYS, attorneyByKey, attorneyEmbedId, isAttorneyKey, type AttorneyKey } from '@/lib/booking-attorneys';
 
 type CaseType =
   | 'estate-planning'
@@ -149,6 +151,9 @@ const LUNACAL_UI_THEME = `{"theme":"light","styles":{"branding":{}},"hideEventTy
 
 export default function BookConsultationPage() {
   const [selectedType, setSelectedType] = useState<CaseType | null>(null);
+  // Mary, Dec 10 2026: book by case type (a team) OR with a specific attorney.
+  const [path, setPath] = useState<'case' | 'attorney'>('case');
+  const [selectedAttorney, setSelectedAttorney] = useState<AttorneyKey | null>(null);
   // The site's own time picker (Lunacal API), when switched on for the site.
   // Until we hear back, and whenever it can't load, Lunacal's calendar is used.
   const [ownPicker, setOwnPicker] = useState(false);
@@ -163,18 +168,32 @@ export default function BookConsultationPage() {
   const useEmbed = useCallback(() => setOwnPicker(false), []);
 
   // A page can open the booking page on one consultation: /book-consultation/?type=small-business
+  // or with one attorney: /book-consultation/?attorney=attorney-arlo-harmon (or ?with=attorney)
   useEffect(() => {
     const type = new URLSearchParams(window.location.search).get('type');
+    const params = new URLSearchParams(window.location.search);
+    const attorney = params.get('attorney');
     if (isCaseType(type)) setSelectedType(type);
+    else if (isAttorneyKey(attorney)) { setPath('attorney'); setSelectedAttorney(attorney); }
+    else if (params.get('with') === 'attorney') setPath('attorney');
   }, []);
 
   const selectedOption = CASE_OPTIONS.find((o) => o.id === selectedType);
-  const activeEmbedId = selectedType ? TYPE_TO_EMBED[selectedType] : null;
+  const attorney = selectedAttorney ? attorneyByKey(selectedAttorney) : undefined;
+  const chosen = Boolean(selectedType || attorney);
+  const activeEmbedId = selectedType ? TYPE_TO_EMBED[selectedType] : attorney ? attorneyEmbedId(attorney) : null;
 
   const selectCaseType = (caseType: CaseType) => {
+    setSelectedAttorney(null);
     setSelectedType(caseType);
     trackFunnelEvent('consultation_type_selected', { case_type: caseType });
   };
+  const selectAttorney = (key: AttorneyKey) => {
+    setSelectedType(null);
+    setSelectedAttorney(key);
+    trackFunnelEvent('consultation_type_selected', { case_type: key });
+  };
+  const startOver = () => { setSelectedType(null); setSelectedAttorney(null); };
 
   // Lunacal sizes its own inline iframe to the exact height of whatever step is
   // showing (calendar, attendee details, confirm/book) and re-sizes it as the
@@ -195,15 +214,35 @@ export default function BookConsultationPage() {
         <InnerPageHero title="Book a Consultation" subtitle="Free initial consultations · Flat-fee pricing · All of Illinois" />
 
         {/* Step 1: Case Type Selector */}
-        <section className={`bg-white py-12 lg:py-16 ${selectedType ? 'hidden' : 'block'}`}>
+        <section className={`bg-white py-12 lg:py-16 ${chosen ? 'hidden' : 'block'}`}>
           <div className="container mx-auto px-4 max-w-4xl">
             <div className="text-center mb-10">
               <h2 className="text-3xl font-bold text-[#33414E] mb-3">
-                What type of legal help do you need?
+                {path === 'case' ? 'What type of legal help do you need?' : 'Who would you like to meet with?'}
               </h2>
               <p className="text-lg text-gray-500">
-                Select your case type to be matched with the right attorney.
+                {path === 'case'
+                  ? 'Select your case type to be matched with the right attorney.'
+                  : 'Pick an attorney to see their open times.'}
               </p>
+              <div className="mt-6 inline-flex rounded-full border-2 border-gray-100 bg-[#F4F8FC] p-1" role="group" aria-label="How would you like to book?">
+                <button
+                  type="button"
+                  aria-pressed={path === 'case'}
+                  onClick={() => setPath('case')}
+                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${path === 'case' ? 'bg-[#33414E] text-white' : 'text-[#33414E] hover:bg-white'}`}
+                >
+                  <Users className="h-4 w-4" /> By case type
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={path === 'attorney'}
+                  onClick={() => setPath('attorney')}
+                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${path === 'attorney' ? 'bg-[#33414E] text-white' : 'text-[#33414E] hover:bg-white'}`}
+                >
+                  <UserRound className="h-4 w-4" /> With a specific attorney
+                </button>
+              </div>
               {ONLINE_DISCOUNT_LINE && (
                 <p className="mt-5 inline-block rounded-2xl bg-[#E3F2E7] px-4 py-2.5 text-sm font-semibold text-[#2F6B3F]">
                   Already know what you need?{' '}
@@ -213,7 +252,36 @@ export default function BookConsultationPage() {
               )}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {path === 'attorney' && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5" data-testid="attorney-options">
+                {BOOKING_ATTORNEYS.map((a) => (
+                  <button
+                    key={a.key}
+                    onClick={() => selectAttorney(a.key)}
+                    className="text-left bg-white border-2 border-gray-100 rounded-2xl p-6 hover:border-[#547298] hover:shadow-lg transition-all duration-200 group"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-2xl bg-[#33414E]/10">
+                        <Image src={a.photo} alt={a.name} fill sizes="80px" className="object-cover" style={{ objectPosition: a.photoPosition ?? '50% 20%' }} />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="text-xl font-bold text-[#33414E]">{a.name}</h3>
+                        <p className="text-sm font-semibold text-[#4A708B]">{a.title}</p>
+                        <p className="mt-1 text-sm text-gray-500">{a.focus}</p>
+                      </div>
+                    </div>
+                    <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+                      <span className="text-sm text-[#4A708B] font-semibold">Book with {a.firstName}</span>
+                      <span className="text-[#4A708B] text-sm font-bold group-hover:translate-x-1 transition-transform duration-200 inline-block">
+                        Select →
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className={`grid grid-cols-1 sm:grid-cols-2 gap-5 ${path === 'case' ? '' : 'hidden'}`}>
               {CASE_OPTIONS.map((option) => {
                 const Icon = option.icon;
                 return (
@@ -259,15 +327,33 @@ export default function BookConsultationPage() {
         </section>
 
         {/* Step 2: Attorney context + back button */}
-        <section className={`bg-white pt-8 ${selectedType ? 'block' : 'hidden'}`}>
+        <section className={`bg-white pt-8 ${chosen ? 'block' : 'hidden'}`}>
           <div className="container mx-auto px-4 max-w-6xl">
             <button
-              onClick={() => setSelectedType(null)}
+              onClick={startOver}
               className="inline-flex items-center gap-2 text-[#4A708B] hover:text-[#33414E] font-semibold mb-6 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
-              Change case type
+              {attorney ? 'Change attorney' : 'Change case type'}
             </button>
+
+            {attorney && (
+              <div className="bg-[#33414E] rounded-xl p-5 mb-8 text-white flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+                <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-xl bg-white/20">
+                  <Image src={attorney.photo} alt={attorney.name} fill sizes="56px" className="object-cover" style={{ objectPosition: attorney.photoPosition ?? '50% 20%' }} />
+                </div>
+                <div className="flex-1">
+                  <p className="text-white/70 text-xs font-semibold uppercase tracking-widest mb-1">
+                    Initial Consultation
+                  </p>
+                  <p className="text-xl font-bold">You&apos;ll be meeting with {attorney.name}</p>
+                  <p className="text-white/80 text-sm mt-0.5">{attorney.title}</p>
+                </div>
+                <div className="flex-shrink-0 bg-white/20 rounded-full px-5 py-2 text-sm font-bold whitespace-nowrap self-start sm:self-auto">
+                  Free Consultation
+                </div>
+              </div>
+            )}
 
             {selectedOption && (
               <div className="bg-[#33414E] rounded-xl p-5 mb-8 text-white flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
@@ -285,7 +371,7 @@ export default function BookConsultationPage() {
                 </div>
               </div>
             )}
-            {selectedOption && (
+            {(selectedOption || attorney) && (
               <div className="mb-8 grid gap-4 rounded-xl border border-[#DCE5ED] bg-[#F4F8FC] p-5 sm:grid-cols-2">
                 <div>
                   <p className="text-sm font-bold text-[#33414E]">Choose a time that works for you</p>
@@ -299,6 +385,20 @@ export default function BookConsultationPage() {
             )}
           </div>
         </section>
+
+        {ownPicker && attorney && (
+          <div className="bg-white pb-16">
+            <div className="container mx-auto px-4 max-w-6xl">
+              <ConsultTimePicker
+                caseType={attorney.key}
+                consultLabel={`Consultation with ${attorney.name}`}
+                askHeardAbout={false}
+                askTopic
+                onUnavailable={useEmbed}
+              />
+            </div>
+          </div>
+        )}
 
         {ownPicker && selectedType && selectedOption && (
           <div className="bg-white pb-16">
@@ -372,6 +472,13 @@ export default function BookConsultationPage() {
                 overflow: embedOverflow('my-lunacal-inline-initial-consult-smallbusiness'),
               }}
             />
+            {BOOKING_ATTORNEYS.map((a) => (
+              <div
+                key={a.key}
+                id={attorneyEmbedId(a)}
+                style={{ width: '100%', height: embedHeight(attorneyEmbedId(a)), overflow: embedOverflow(attorneyEmbedId(a)) }}
+              />
+            ))}
           </div>
         </div>
       </main>
@@ -453,6 +560,16 @@ export default function BookConsultationPage() {
           });
           Lunacal.ns["initial-consult-smallbusiness"]("preload", { calLink: "team/illinois-estate-law/initial-consult-smallbusiness", type: "inline", options: { prerenderIframe: true } });
           Lunacal.ns["initial-consult-smallbusiness"]("ui", ${LUNACAL_UI_THEME});
+
+          // ── Each attorney's own consultation (Dec 10 2026). Not preloaded. ──
+          ${BOOKING_ATTORNEYS.map((a) => `
+          Lunacal("init","${a.slug}",{origin:"https://app.lunacal.ai"});
+          Lunacal.ns["${a.slug}"]("inline", {
+            elementOrSelector:"#${attorneyEmbedId(a)}",
+            config: {"layout":""},
+            calLink: "${a.calLink}",
+          });
+          Lunacal.ns["${a.slug}"]("ui", ${LUNACAL_UI_THEME});`).join('\n')}
         `}
       </Script>
     </>
