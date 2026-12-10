@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CalendarCheck, Loader2 } from 'lucide-react';
 import { trackLead } from '@/lib/fbpixel';
 import { trackFunnelEvent } from '@/lib/gtag';
+import { ATTORNEY_TOPICS } from '@/lib/booking-attorneys';
 
 const TZ = 'America/Chicago';
 const HEARD = ['Internet Search', 'AI Search', 'Referral', 'Yelp', 'Facebook', 'Other'];
@@ -33,15 +34,17 @@ type Props = {
   caseType: string;
   consultLabel: string;
   askHeardAbout: boolean;
+  /** Booking with one attorney: ask (optionally) what it's about. */
+  askTopic?: boolean;
   /** Called when the picker can't load, so the page can show Lunacal's calendar instead. */
   onUnavailable: () => void;
 };
 
-export function ConsultTimePicker({ caseType, consultLabel, askHeardAbout, onUnavailable }: Props) {
+export function ConsultTimePicker({ caseType, consultLabel, askHeardAbout, askTopic = false, onUnavailable }: Props) {
   const [times, setTimes] = useState<string[] | null>(null);
   const [day, setDay] = useState<string | null>(null);
   const [start, setStart] = useState<string | null>(null);
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '', notes: '', heardAbout: '', company: '' });
+  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '', notes: '', heardAbout: '', topic: '', company: '' });
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [booked, setBooked] = useState<{ start: string; email: string } | null>(null);
@@ -197,6 +200,12 @@ export function ConsultTimePicker({ caseType, consultLabel, askHeardAbout, onUna
           <select className={field} value={form.heardAbout} onChange={set('heardAbout')} aria-label="How did you hear about us?">
             <option value="">How did you hear about us?</option>
             {HEARD.map((h) => <option key={h} value={h}>{h}</option>)}
+          </select>
+        )}
+        {askTopic && (
+          <select className={field} value={form.topic} onChange={set('topic')} aria-label="What is it about?">
+            <option value="">What is it about? (optional)</option>
+            {ATTORNEY_TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
         )}
         <textarea className={field} rows={3} maxLength={2000} placeholder="Anything we should know before we talk? (optional)" value={form.notes} onChange={set('notes')} aria-label="Notes" />

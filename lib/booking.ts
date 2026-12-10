@@ -10,6 +10,10 @@
  * (the team's "Initial Consultation" event-type list). Do not invent or alter
  * these URLs; each consultation type routes to its correct team event so the
  * round-robin/assignment and intake are scoped correctly.
+ *
+ * One exception (Mary, Dec 10 2026): booking WITH A SPECIFIC ATTORNEY uses that
+ * attorney's own consultation page, because Lunacal only shows open times on
+ * the attorney's own copy. Those links live in lib/booking-attorneys.ts.
  */
 
 const BASE = 'https://schedule.illinoisestatelaw.com/team/illinois-estate-law';

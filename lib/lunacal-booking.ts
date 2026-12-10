@@ -12,6 +12,8 @@
  * is still open, so every booking re-checks first.
  */
 
+import { ATTORNEY_TOPICS, TOPIC_NOTE_PREFIX, attorneyByKey, isAttorneyKey, type AttorneyKey } from './booking-attorneys';
+
 export const LUNACAL_API = 'https://app.lunacal.ai/api';
 export const TZ = 'America/Chicago';
 
@@ -23,6 +25,9 @@ export type CaseType =
   | 'contested-probate'
   | 'guardianship'
   | 'small-business';
+
+/** A consultation the page can book: a case type (team event) or one attorney's. */
+export type ConsultKey = CaseType | AttorneyKey;
 
 export const HEARD_OPTIONS = ['Internet Search', 'AI Search', 'Referral', 'Yelp', 'Facebook', 'Other'] as const;
 
@@ -60,6 +65,10 @@ export function bookingEnabled(env: Record<string, string | undefined> = process
 
 export function isCaseType(v: unknown): v is CaseType {
   return typeof v === 'string' && Object.prototype.hasOwnProperty.call(CONSULTS, v);
+}
+
+export function isConsultKey(v: unknown): v is ConsultKey {
+  return isCaseType(v) || isAttorneyKey(v);
 }
 
 async function call(path: string, body: Record<string, unknown>, fetchImpl: FetchLike = fetch): Promise<any> {
@@ -107,41 +116,90 @@ export function slotTimes(data: any): string[] {
   return Array.from(new Set(out)).sort();
 }
 
-export async function openTimes(caseType: CaseType, now = new Date(), fetchImpl?: FetchLike): Promise<string[]> {
-  const c = CONSULTS[caseType];
+export async function openTimes(key: ConsultKey, now = new Date(), fetchImpl?: FetchLike): Promise<string[]> {
+  const eventTypeId = await eventTypeIdFor(key, fetchImpl);
   const end = new Date(now.getTime() + DAYS_AHEAD * 864e5);
   const data = await call('availability', {
-    eventTypeId: c.eventTypeId, startTime: now.toISOString(), endTime: end.toISOString(), timeZone: TZ,
+    eventTypeId, startTime: now.toISOString(), endTime: end.toISOString(), timeZone: TZ,
   }, fetchImpl);
   return slotTimes(data).filter((t) => new Date(t).getTime() > now.getTime());
 }
 
-const lengthCache: { at: number; map: Record<number, number> } = { at: 0, map: {} };
+/** One read of Lunacal's event-type list, kept for an hour: lengths and bookable ids. */
+const eventCache: { at: number; lengths: Record<number, number>; ids: Record<string, number> } = { at: 0, lengths: {}, ids: {} };
 
-async function minutesFor(eventTypeId: number, fetchImpl?: FetchLike): Promise<number> {
-  if (Date.now() - lengthCache.at > 3600e3) {
+/**
+ * slug -> the id that has open times. A "managed" team event (each attorney's own
+ * consultation, like the phone calls) never has open times itself; its one copy
+ * on the attorney's calendar does, so a parent with copies maps to its copy.
+ * Events with no copies map to themselves. Read loosely: the list's shape isn't
+ * documented.
+ */
+export function bookableIds(data: any): Record<string, number> {
+  const nodes: any[] = [];
+  const walk = (n: any) => {
+    if (Array.isArray(n)) return n.forEach(walk);
+    if (!n || typeof n !== 'object') return;
+    if (typeof n.id === 'number' && typeof n.slug === 'string' && n.slug) nodes.push(n);
+    Object.values(n).forEach((v) => typeof v === 'object' && walk(v));
+  };
+  walk(data);
+  const kidsOf = (n: any): number[] =>
+    (Array.isArray(n.children) ? n.children : []).map((c: any) => c?.id).filter((id: unknown) => typeof id === 'number');
+  const childIds = new Set(nodes.flatMap(kidsOf));
+  const ids: Record<string, number> = {};
+  for (const n of nodes) {
+    const kids = kidsOf(n);
+    if (kids.length) ids[n.slug] ??= kids[0];
+  }
+  for (const n of nodes) {
+    if (!kidsOf(n).length && !childIds.has(n.id)) ids[n.slug] ??= n.id;
+  }
+  // A copy listed on its own (no parent in the list) still counts.
+  for (const n of nodes) ids[n.slug] ??= n.id;
+  return ids;
+}
+
+async function eventTypes(fetchImpl?: FetchLike) {
+  if (Date.now() - eventCache.at > 3600e3) {
     try {
       const data = await call('event-types/list', {}, fetchImpl);
-      const map: Record<number, number> = {};
+      const lengths: Record<number, number> = {};
       const walk = (n: any) => {
         if (Array.isArray(n)) return n.forEach(walk);
         if (!n || typeof n !== 'object') return;
         const len = Number(n.length ?? n.lengthInMinutes);
-        if (typeof n.id === 'number' && n.slug && len > 0) map[n.id] = len;
+        if (typeof n.id === 'number' && n.slug && len > 0) lengths[n.id] = len;
         Object.values(n).forEach((v) => typeof v === 'object' && walk(v));
       };
       walk(data);
-      lengthCache.map = map;
-      lengthCache.at = Date.now();
+      Object.assign(eventCache, { at: Date.now(), lengths, ids: bookableIds(data) });
     } catch {
-      /* fall back to the default length */
+      /* fall back to the defaults below */
     }
   }
-  return lengthCache.map[eventTypeId] || DEFAULT_MINUTES;
+  return eventCache;
+}
+
+/** Forget the event-type list (tests). */
+export function resetEventCache() {
+  Object.assign(eventCache, { at: 0, lengths: {}, ids: {} });
+}
+
+async function eventTypeIdFor(key: ConsultKey, fetchImpl?: FetchLike): Promise<number> {
+  if (isCaseType(key)) return CONSULTS[key].eventTypeId;
+  const a = attorneyByKey(key);
+  const id = a ? (await eventTypes(fetchImpl)).ids[a.slug] : undefined;
+  if (!id) throw new BookingError("This attorney's calendar isn't available right now.", 503);
+  return id;
+}
+
+async function minutesFor(eventTypeId: number, fetchImpl?: FetchLike): Promise<number> {
+  return (await eventTypes(fetchImpl)).lengths[eventTypeId] || DEFAULT_MINUTES;
 }
 
 export type BookingRequest = {
-  caseType: CaseType;
+  caseType: ConsultKey;
   start: string;
   firstName: string;
   lastName: string;
@@ -149,17 +207,22 @@ export type BookingRequest = {
   phone: string;
   notes?: string;
   heardAbout?: string;
+  /** With an attorney: what it's about (one of ATTORNEY_TOPICS), optional. */
+  topic?: string;
 };
 
 /** Checks a booking request. Returns a message for the visitor, or null when it's fine. */
 export function problemWith(req: Partial<BookingRequest>): string | null {
   const text = (v: unknown, max: number) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
-  if (!isCaseType(req.caseType)) return 'Please choose a consultation type.';
+  if (!isConsultKey(req.caseType)) return 'Please choose a consultation type.';
   if (!text(req.start, 40) || isNaN(new Date(String(req.start)).getTime())) return 'Please choose a time.';
   if (!text(req.firstName, 100) || !text(req.lastName, 100)) return 'Please enter your first and last name.';
   if (!text(req.email, 254) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(req.email))) return 'Please enter a valid email address.';
   if (!e164(req.phone)) return 'Please enter a 10-digit phone number.';
   if (req.notes != null && (typeof req.notes !== 'string' || req.notes.length > 2000)) return 'Please shorten your note.';
+  if (req.topic != null && req.topic !== '' && !(ATTORNEY_TOPICS as readonly string[]).includes(String(req.topic))) {
+    return 'Please choose what the consultation is about.';
+  }
   return null;
 }
 
@@ -177,12 +240,13 @@ function hostName(b: any): string | null {
 }
 
 export async function bookConsult(req: BookingRequest, fetchImpl?: FetchLike): Promise<{ uid: string; start: string; attorney: string | null }> {
-  const c = CONSULTS[req.caseType];
+  const c = isCaseType(req.caseType) ? CONSULTS[req.caseType] : null;
   const startMs = new Date(req.start).getTime();
   if (startMs <= Date.now()) throw new BookingError('Please choose a time in the future.', 400);
+  const eventTypeId = await eventTypeIdFor(req.caseType, fetchImpl);
 
   const around = await call('availability', {
-    eventTypeId: c.eventTypeId,
+    eventTypeId,
     startTime: new Date(startMs - 12 * 3600e3).toISOString(),
     endTime: new Date(startMs + 12 * 3600e3).toISOString(),
     timeZone: TZ,
@@ -193,19 +257,21 @@ export async function bookConsult(req: BookingRequest, fetchImpl?: FetchLike): P
 
   const phone = e164(req.phone) as string;
   const name = `${req.firstName.trim()} ${req.lastName.trim()}`;
+  const topic = !c && req.topic && req.topic !== 'Not sure yet' ? `${TOPIC_NOTE_PREFIX} ${req.topic}` : '';
+  const note = [topic, (req.notes || '').trim()].filter(Boolean).join('\n').slice(0, 2000);
   const responses: Record<string, unknown> = {
     name, email: req.email.trim(), 'attendee-phone': phone, smsReminderNumber: phone,
-    notes: (req.notes || '').trim().slice(0, 2000) || 'Booked on the website.',
+    notes: note || 'Booked on the website.',
   };
-  if (c.matter) {
+  if (c?.matter) {
     responses[MATTER_FIELD] = c.matter;
     const heard = HEARD_OPTIONS.find((o) => o.toLowerCase() === String(req.heardAbout || '').trim().toLowerCase());
     responses[HEARD_FIELD] = heard || 'Other';
   }
-  const minutes = await minutesFor(c.eventTypeId, fetchImpl);
+  const minutes = await minutesFor(eventTypeId, fetchImpl);
   const start = new Date(startMs).toISOString();
   const data = await call('bookings/create', {
-    eventTypeId: c.eventTypeId, start, end: new Date(startMs + minutes * 60e3).toISOString(),
+    eventTypeId, start, end: new Date(startMs + minutes * 60e3).toISOString(),
     timeZone: TZ, language: 'en', responses, metadata: { source: 'Website time picker' }, bookingUids: [], slots: [],
   }, fetchImpl);
   const node = Array.isArray(data) ? data[0] : data;

@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
   }
   const request: Partial<BookingRequest> = {
     caseType: body.caseType, start: body.start, firstName: body.firstName, lastName: body.lastName,
-    email: body.email, phone: body.phone, notes: body.notes, heardAbout: body.heardAbout,
+    email: body.email, phone: body.phone, notes: body.notes, heardAbout: body.heardAbout, topic: body.topic,
   };
   const problem = problemWith(request);
   if (problem) return NextResponse.json({ error: problem }, { status: 400 });

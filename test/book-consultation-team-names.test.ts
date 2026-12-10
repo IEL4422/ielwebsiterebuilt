@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 
 // Mary, Dec 9 2026: the consultation booking page names a team for each
 // consultation type ("You'll be meeting with our probate team"), never an attorney.
+// Dec 10 2026: visitors can also choose to book with one attorney; those names
+// come from lib/booking-attorneys.ts, so the case-type path still names no one.
 describe('book consultation page', () => {
   // Comments are left out: only what the page shows or uses counts.
   const text = readFileSync('app/book-consultation/page.tsx', 'utf8')
