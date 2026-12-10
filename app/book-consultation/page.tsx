@@ -267,7 +267,8 @@ export default function BookConsultationPage() {
                       <div className="min-w-0">
                         <h3 className="text-xl font-bold text-[#33414E]">{a.name}</h3>
                         <p className="text-sm font-semibold text-[#4A708B]">{a.title}</p>
-                        <p className="mt-1 text-sm text-gray-500">{a.focus}</p>
+                        <p className="mt-1 text-sm text-gray-500">{a.caseTypes.length === 7 ? 'All of our case types' : a.caseTypes.join(' · ')}</p>
+                        {a.note && <p className="mt-0.5 text-xs font-semibold text-[#4A708B]">{a.note}</p>}
                       </div>
                     </div>
                     <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
@@ -393,7 +394,7 @@ export default function BookConsultationPage() {
                 caseType={attorney.key}
                 consultLabel={`Consultation with ${attorney.name}`}
                 askHeardAbout={false}
-                askTopic
+                topics={attorney.caseTypes}
                 onUnavailable={useEmbed}
               />
             </div>

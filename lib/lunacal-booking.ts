@@ -12,7 +12,7 @@
  * is still open, so every booking re-checks first.
  */
 
-import { ATTORNEY_TOPICS, TOPIC_NOTE_PREFIX, attorneyByKey, isAttorneyKey, type AttorneyKey } from './booking-attorneys';
+import { TOPIC_NOTE_PREFIX, attorneyByKey, isAttorneyKey, type AttorneyKey } from './booking-attorneys';
 
 export const LUNACAL_API = 'https://app.lunacal.ai/api';
 export const TZ = 'America/Chicago';
@@ -207,7 +207,7 @@ export type BookingRequest = {
   phone: string;
   notes?: string;
   heardAbout?: string;
-  /** With an attorney: what it's about (one of ATTORNEY_TOPICS), optional. */
+  /** With an attorney: what it's about, one of that attorney's case types (required). */
   topic?: string;
 };
 
@@ -220,8 +220,10 @@ export function problemWith(req: Partial<BookingRequest>): string | null {
   if (!text(req.email, 254) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(req.email))) return 'Please enter a valid email address.';
   if (!e164(req.phone)) return 'Please enter a 10-digit phone number.';
   if (req.notes != null && (typeof req.notes !== 'string' || req.notes.length > 2000)) return 'Please shorten your note.';
-  if (req.topic != null && req.topic !== '' && !(ATTORNEY_TOPICS as readonly string[]).includes(String(req.topic))) {
-    return 'Please choose what the consultation is about.';
+  if (isAttorneyKey(req.caseType)) {
+    const allowed: string[] = attorneyByKey(req.caseType)?.caseTypes || [];
+    if (!req.topic) return 'Please choose what the consultation is about.';
+    if (!allowed.includes(String(req.topic))) return 'Please choose one of the case types this attorney handles.';
   }
   return null;
 }
@@ -257,7 +259,7 @@ export async function bookConsult(req: BookingRequest, fetchImpl?: FetchLike): P
 
   const phone = e164(req.phone) as string;
   const name = `${req.firstName.trim()} ${req.lastName.trim()}`;
-  const topic = !c && req.topic && req.topic !== 'Not sure yet' ? `${TOPIC_NOTE_PREFIX} ${req.topic}` : '';
+  const topic = !c && req.topic ? `${TOPIC_NOTE_PREFIX} ${req.topic}` : '';
   const note = [topic, (req.notes || '').trim()].filter(Boolean).join('\n').slice(0, 2000);
   const responses: Record<string, unknown> = {
     name, email: req.email.trim(), 'attendee-phone': phone, smsReminderNumber: phone,

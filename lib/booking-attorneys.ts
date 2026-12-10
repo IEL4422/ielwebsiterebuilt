@@ -24,15 +24,35 @@ export interface BookingAttorney {
   name: string;
   firstName: string;
   title: string;
-  /** What they mostly handle, in a few words (from the About page). */
-  focus: string;
+  /** A short note under their name, if any. */
+  note?: string;
   photo: string;
   photoPosition?: string;
   /** The Lunacal event's slug. */
   slug: string;
   /** The attorney's own booking page on Lunacal (username/slug). */
   calLink: string;
+  /**
+   * The case types this attorney takes consultations for (Mary, Dec 10 2026: a
+   * visitor must pick one, and only the attorney's own case types are offered,
+   * so no one is booked for work the attorney doesn't do). Labels match the
+   * booking page's case-type cards. The staff portal keeps the same list in
+   * frontend/src/constants/attorneyLunacal.js; change both together.
+   */
+  caseTypes: CaseTopic[];
 }
+
+/** Every case type a consultation can be about, in the booking page's order. */
+export const CASE_TOPICS = [
+  'Estate Planning',
+  'Trust Administration',
+  'Real Estate',
+  'Uncontested Probate',
+  'Contested Probate',
+  'Guardianship',
+  'Small Business',
+] as const;
+export type CaseTopic = (typeof CASE_TOPICS)[number];
 
 export const BOOKING_ATTORNEYS: BookingAttorney[] = [
   {
@@ -40,40 +60,41 @@ export const BOOKING_ATTORNEYS: BookingAttorney[] = [
     name: 'Mary Liberty',
     firstName: 'Mary',
     title: 'Founding Attorney & Owner',
-    focus: 'Estate planning and probate',
     photo: 'https://i.imgur.com/6wIB2nu.jpeg',
     slug: 'initial-consultation-with-mary-liberty',
     calLink: 'illinoisestatelaw/initial-consultation-with-mary-liberty',
+    caseTypes: [...CASE_TOPICS],
   },
   {
     key: 'attorney-yassmin-koudmani',
     name: 'Yassmin Koudmani',
     firstName: 'Yassmin',
     title: 'Senior Attorney',
-    focus: 'Estate planning and real estate · Fluent in Arabic',
     photo: 'https://i.imgur.com/awwM5UZ.jpeg',
+    note: 'Fluent in Arabic',
     slug: 'initial-consultation-with-yassmin',
     calLink: 'yassmin/initial-consultation-with-yassmin',
+    caseTypes: ['Estate Planning', 'Trust Administration', 'Real Estate', 'Small Business'],
   },
   {
     key: 'attorney-alex-siciliano',
     name: 'Alex Siciliano',
     firstName: 'Alex',
     title: 'Senior Attorney',
-    focus: 'Probate, guardianship, estate planning and real estate',
     photo: '/attorneys/alex-siciliano.jpg',
     slug: 'initial-consultation-with-alex',
     calLink: 'alex-siciliano/initial-consultation-with-alex',
+    caseTypes: ['Estate Planning', 'Real Estate', 'Uncontested Probate', 'Guardianship'],
   },
   {
     key: 'attorney-arlo-harmon',
     name: 'Arlo Harmon',
     firstName: 'Arlo',
     title: 'Associate Attorney',
-    focus: 'Trusts, estates and probate',
     photo: '/attorneys/arlo-harmon.jpg',
     slug: 'initial-consultation-with-arlo',
     calLink: 'arlo-harmon/initial-consultation-with-arlo',
+    caseTypes: ['Estate Planning', 'Trust Administration', 'Uncontested Probate', 'Contested Probate'],
   },
 ];
 
@@ -87,20 +108,8 @@ export const attorneyByKey = (key: string): BookingAttorney | undefined =>
 export const attorneyEmbedId = (a: BookingAttorney) => `my-lunacal-inline-${a.slug}`;
 
 /**
- * What the visitor can say the consultation is about, when they book with an
- * attorney (the attorneys' consultations don't ask it themselves). It goes into
- * the booking's notes as "What it's about: <topic>", which the staff portal reads
- * to file the lead under the right matter type.
+ * What the consultation is about goes into the booking's notes as
+ * "What it's about: <case type>", which the staff portal reads to file the lead
+ * under the right matter type (the attorneys' Lunacal consultations don't ask it).
  */
-export const ATTORNEY_TOPICS = [
-  'Estate Planning',
-  'Trust Administration',
-  'Real Estate',
-  'Probate',
-  'Contested Probate',
-  'Guardianship',
-  'Small Business',
-  'Not sure yet',
-] as const;
-
 export const TOPIC_NOTE_PREFIX = "What it's about:";
