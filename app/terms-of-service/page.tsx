@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function TermsOfServicePage() {
-  const lastUpdated = 'January 30, 2026';
+  const lastUpdated = 'December 10, 2026';
 
   return (
     <main>
@@ -146,7 +146,7 @@ export default function TermsOfServicePage() {
             <section className="bg-gray-50 border-2 border-[#547298] rounded-lg p-6">
               <h2 className="text-2xl font-bold text-[#2d3e50] mb-4">9. SMS Text Message Communications</h2>
               <p className="text-gray-700 leading-relaxed mb-4">
-                By providing your mobile number to Illinois Estate Law, you consent to receive recurring SMS messages regarding your legal matter including appointment reminders, case updates, document requests, and court date notifications.
+                If you opt in by checking the text message box on our sign-up form, client portal or text-updates page, you agree to receive recurring text messages (SMS/RCS) regarding your legal matter including appointment reminders, case updates, document requests, and court date notifications. Consent is not a condition of hiring the firm.
               </p>
               <p className="text-gray-700 leading-relaxed mb-4">
                 Message frequency varies. Msg &amp; Data rates may apply. Reply STOP to opt out. Reply HELP for help or contact Illinois Estate Law at (312) 373-0731 or contact@illinoisestatelaw.com.

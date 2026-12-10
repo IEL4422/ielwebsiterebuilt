@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicyPage() {
-  const lastUpdated = 'January 30, 2026';
+  const lastUpdated = 'December 10, 2026';
 
   return (
     <main>
@@ -196,7 +196,7 @@ export default function PrivacyPolicyPage() {
             <section className="bg-gray-50 border-2 border-[#547298] rounded-lg p-6">
               <h2 className="text-2xl font-bold text-[#2d3e50] mb-4">10. SMS Communications and Mobile Data</h2>
               <p className="text-gray-700 leading-relaxed mb-4">
-                Illinois Estate Law collects mobile phone numbers via signed retainer agreements and intake forms for the purpose of sending clients SMS messages regarding their legal matters.
+                Illinois Estate Law sends text messages only to clients who opt in by checking the separate, optional text message box on our sign-up form, client portal or text-updates page, and only about their legal matters.
               </p>
               <p className="text-gray-700 leading-relaxed mb-4">
                 Mobile opt-in data and mobile phone numbers will never be shared with, sold to, or disclosed to third parties or affiliates for any purpose.
