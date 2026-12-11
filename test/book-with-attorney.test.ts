@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { BOOKING_ATTORNEYS, isAttorneyKey } from '../lib/booking-attorneys';
+import { BOOKING_ATTORNEYS, CASE_TOPICS, attorneyByKey, isAttorneyKey } from '../lib/booking-attorneys';
 import { bookConsult, bookableIds, isConsultKey, openTimes, problemWith, resetEventCache } from '../lib/lunacal-booking';
 
 // Mary (Dec 10 2026): each attorney has a general consultation in Lunacal, so the
@@ -42,7 +42,7 @@ function fakeLunacal(list: unknown = EVENT_LIST) {
 
 const REQUEST = {
   caseType: 'attorney-arlo-harmon' as const, start: SLOT, firstName: 'Pat', lastName: 'Fictional',
-  email: 'pat@example.test', phone: '(312) 555-0142', notes: 'About my aunt.', topic: 'Probate',
+  email: 'pat@example.test', phone: '(312) 555-0142', notes: 'About my aunt.', topic: 'Uncontested Probate',
 };
 
 beforeEach(() => { process.env.LUNACAL_API_KEY = 'test-key'; resetEventCache(); });
@@ -93,21 +93,35 @@ describe('booking with an attorney', () => {
     expect(made).toEqual({ uid: 'uid-9', start: SLOT, attorney: 'Arlo Harmon' });
     const create = calls.find((c) => c.path === 'bookings/create')!.body;
     expect(create.eventTypeId).toBe(901);
-    expect(create.responses.notes).toBe("What it's about: Probate\nAbout my aunt.");
+    expect(create.responses.notes).toBe("What it's about: Uncontested Probate\nAbout my aunt.");
     expect(create.responses['t-1773441261693-82wo']).toBeUndefined();
     expect(create.responses['h-1773934665677-zadn']).toBeUndefined();
   });
 
-  it('leaves the topic out when the visitor is not sure', async () => {
-    const { calls, impl } = fakeLunacal();
-    await bookConsult({ ...REQUEST, topic: 'Not sure yet', notes: '' }, impl);
-    expect(calls.find((c) => c.path === 'bookings/create')!.body.responses.notes).toBe('Booked on the website.');
+  it('needs a case type the attorney handles (Mary, Dec 10 2026)', () => {
+    expect(problemWith(REQUEST)).toBeNull();
+    expect(problemWith({ ...REQUEST, topic: '' })).toMatch(/what the consultation is about/);
+    expect(problemWith({ ...REQUEST, topic: 'Divorce' })).toMatch(/this attorney handles/);
+    expect(problemWith({ ...REQUEST, topic: 'Guardianship' })).toMatch(/this attorney handles/);
+    expect(problemWith({ ...REQUEST, caseType: 'attorney-mary-liberty', topic: 'Contested Probate' })).toMatch(/this attorney handles/);
+    expect(problemWith({ ...REQUEST, caseType: 'attorney-mary-liberty', topic: 'Estate Planning' })).toBeNull();
+    expect(problemWith({ ...REQUEST, caseType: 'attorney-yassmin-koudmani', topic: 'Guardianship' })).toMatch(/this attorney handles/);
+    expect(problemWith({ ...REQUEST, caseType: 'attorney-yassmin-koudmani', topic: 'Real Estate' })).toBeNull();
+    expect(problemWith({ ...REQUEST, caseType: 'attorney-anna-rafanelli' as any })).toMatch(/consultation type/);
   });
 
-  it('refuses a made-up topic or attorney', () => {
-    expect(problemWith(REQUEST)).toBeNull();
-    expect(problemWith({ ...REQUEST, topic: 'Divorce' })).toMatch(/about/);
-    expect(problemWith({ ...REQUEST, caseType: 'attorney-anna-rafanelli' as any })).toMatch(/consultation type/);
+  it('a team booking still needs no case type answer', () => {
+    expect(problemWith({ ...REQUEST, caseType: 'guardianship', topic: undefined })).toBeNull();
+  });
+
+  it('every attorney offers at least one case type, all from the page\'s case types', () => {
+    for (const a of BOOKING_ATTORNEYS) {
+      expect(a.caseTypes.length).toBeGreaterThan(0);
+      for (const t of a.caseTypes) expect(CASE_TOPICS).toContain(t);
+    }
+    expect(attorneyByKey('attorney-mary-liberty')!.caseTypes).toEqual(['Estate Planning', 'Uncontested Probate']);
+    expect(attorneyByKey('attorney-mary-liberty')!.caseTypes).not.toContain('Contested Probate');
+    expect(attorneyByKey('attorney-arlo-harmon')!.caseTypes).toContain('Real Estate');
   });
 });
 
@@ -118,7 +132,7 @@ describe('the booking page', () => {
     expect(page).toContain('By case type');
     expect(page).toContain('With a specific attorney');
     expect(page).toContain('BOOKING_ATTORNEYS.map');
-    expect(page).toContain('askTopic');
+    expect(page).toContain('topics={attorney.caseTypes}');
   });
 
   it('keeps a Lunacal calendar for each attorney in case the open times cannot load', () => {
