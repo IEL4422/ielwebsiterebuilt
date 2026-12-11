@@ -102,7 +102,9 @@ describe('booking with an attorney', () => {
     expect(problemWith(REQUEST)).toBeNull();
     expect(problemWith({ ...REQUEST, topic: '' })).toMatch(/what the consultation is about/);
     expect(problemWith({ ...REQUEST, topic: 'Divorce' })).toMatch(/this attorney handles/);
-    expect(problemWith({ ...REQUEST, topic: 'Real Estate' })).toMatch(/this attorney handles/);
+    expect(problemWith({ ...REQUEST, topic: 'Guardianship' })).toMatch(/this attorney handles/);
+    expect(problemWith({ ...REQUEST, caseType: 'attorney-mary-liberty', topic: 'Contested Probate' })).toMatch(/this attorney handles/);
+    expect(problemWith({ ...REQUEST, caseType: 'attorney-mary-liberty', topic: 'Estate Planning' })).toBeNull();
     expect(problemWith({ ...REQUEST, caseType: 'attorney-yassmin-koudmani', topic: 'Guardianship' })).toMatch(/this attorney handles/);
     expect(problemWith({ ...REQUEST, caseType: 'attorney-yassmin-koudmani', topic: 'Real Estate' })).toBeNull();
     expect(problemWith({ ...REQUEST, caseType: 'attorney-anna-rafanelli' as any })).toMatch(/consultation type/);
@@ -117,7 +119,9 @@ describe('booking with an attorney', () => {
       expect(a.caseTypes.length).toBeGreaterThan(0);
       for (const t of a.caseTypes) expect(CASE_TOPICS).toContain(t);
     }
-    expect(attorneyByKey('attorney-mary-liberty')!.caseTypes).toHaveLength(CASE_TOPICS.length);
+    expect(attorneyByKey('attorney-mary-liberty')!.caseTypes).toEqual(['Estate Planning', 'Uncontested Probate']);
+    expect(attorneyByKey('attorney-mary-liberty')!.caseTypes).not.toContain('Contested Probate');
+    expect(attorneyByKey('attorney-arlo-harmon')!.caseTypes).toContain('Real Estate');
   });
 });
 

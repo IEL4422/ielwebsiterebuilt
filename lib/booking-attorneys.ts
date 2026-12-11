@@ -63,7 +63,7 @@ export const BOOKING_ATTORNEYS: BookingAttorney[] = [
     photo: 'https://i.imgur.com/6wIB2nu.jpeg',
     slug: 'initial-consultation-with-mary-liberty',
     calLink: 'illinoisestatelaw/initial-consultation-with-mary-liberty',
-    caseTypes: [...CASE_TOPICS],
+    caseTypes: ['Estate Planning', 'Uncontested Probate'],
   },
   {
     key: 'attorney-yassmin-koudmani',
@@ -94,7 +94,7 @@ export const BOOKING_ATTORNEYS: BookingAttorney[] = [
     photo: '/attorneys/arlo-harmon.jpg',
     slug: 'initial-consultation-with-arlo',
     calLink: 'arlo-harmon/initial-consultation-with-arlo',
-    caseTypes: ['Estate Planning', 'Trust Administration', 'Uncontested Probate', 'Contested Probate'],
+    caseTypes: ['Estate Planning', 'Trust Administration', 'Real Estate', 'Uncontested Probate', 'Contested Probate'],
   },
 ];
 
