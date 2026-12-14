@@ -16,10 +16,10 @@ export const metadata: Metadata = {
     google: 'UQ33juRONgyBt2yOx3hbWYuGIe6uW2Q9bI-nB2cFtD4',
   },
   alternates: {
-    canonical: 'https://www.illinoisestatelaw.com/key-benefits-of-setting-up-a-trust/',
+    canonical: 'https://www.illinoisestatelaw.com/blog/what-are-the-key-benefits-of-setting-up-a-trust-in-illinois/',
   },
   openGraph: {
-    url: 'https://www.illinoisestatelaw.com/key-benefits-of-setting-up-a-trust/',
+    url: 'https://www.illinoisestatelaw.com/blog/what-are-the-key-benefits-of-setting-up-a-trust-in-illinois/',
     siteName: 'Illinois Estate Law',
     locale: 'en_US',
     type: 'article',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   other: {
     'dc.title': 'What Are the Key Benefits of Setting Up a Trust in Illinois? ⚖️ - Updated Dec 2025',
     'dc.description': 'Setting up a trust in Illinois can help you protect your assets, avoid probate, and ensure your wishes are honored. Learn how a trust can provide financial security and peace of mind for you and your loved ones.',
-    'dc.relation': 'https://www.illinoisestatelaw.com/key-benefits-of-setting-up-a-trust/',
+    'dc.relation': 'https://www.illinoisestatelaw.com/blog/what-are-the-key-benefits-of-setting-up-a-trust-in-illinois/',
     'dc.source': 'https://www.illinoisestatelaw.com/',
     'dc.language': 'en_US',
   },
@@ -574,7 +574,7 @@ export default function Page() {
               </span>
               <div className="flex gap-3">
                 <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/key-benefits-of-setting-up-a-trust/')}`}
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/what-are-the-key-benefits-of-setting-up-a-trust-in-illinois/')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -585,7 +585,7 @@ export default function Page() {
                   </svg>
                 </a>
                 <a
-                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/key-benefits-of-setting-up-a-trust/')}&text=${encodeURIComponent('What Are the Key Benefits of Setting Up a Trust in Illinois?')}`}
+                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/what-are-the-key-benefits-of-setting-up-a-trust-in-illinois/')}&text=${encodeURIComponent('What Are the Key Benefits of Setting Up a Trust in Illinois?')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -596,7 +596,7 @@ export default function Page() {
                   </svg>
                 </a>
                 <a
-                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/key-benefits-of-setting-up-a-trust/')}&title=${encodeURIComponent('What Are the Key Benefits of Setting Up a Trust in Illinois?')}`}
+                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/what-are-the-key-benefits-of-setting-up-a-trust-in-illinois/')}&title=${encodeURIComponent('What Are the Key Benefits of Setting Up a Trust in Illinois?')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"

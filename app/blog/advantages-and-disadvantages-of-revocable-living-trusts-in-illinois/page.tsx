@@ -18,10 +18,10 @@ export const metadata: Metadata = {
     'max-video-preview': -1,
   },
   alternates: {
-    canonical: 'https://www.illinoisestatelaw.com/advantages-and-disadvantages-of-revocable-living-trusts-in-illinois/',
+    canonical: 'https://www.illinoisestatelaw.com/blog/advantages-and-disadvantages-of-revocable-living-trusts-in-illinois/',
   },
   openGraph: {
-    url: 'https://www.illinoisestatelaw.com/advantages-and-disadvantages-of-revocable-living-trusts-in-illinois/',
+    url: 'https://www.illinoisestatelaw.com/blog/advantages-and-disadvantages-of-revocable-living-trusts-in-illinois/',
     siteName: 'Illinois Estate Law',
     locale: 'en_US',
     type: 'article',
@@ -602,7 +602,7 @@ export default function Page() {
               </span>
               <div className="flex gap-3">
                 <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/advantages-and-disadvantages-of-revocable-living-trusts-in-illinois/')}`}
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/advantages-and-disadvantages-of-revocable-living-trusts-in-illinois/')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -613,7 +613,7 @@ export default function Page() {
                   </svg>
                 </a>
                 <a
-                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/advantages-and-disadvantages-of-revocable-living-trusts-in-illinois/')}&text=${encodeURIComponent('Weighing the Advantages and Disadvantages of Revocable Living Trusts in Illinois')}`}
+                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/advantages-and-disadvantages-of-revocable-living-trusts-in-illinois/')}&text=${encodeURIComponent('Weighing the Advantages and Disadvantages of Revocable Living Trusts in Illinois')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -624,7 +624,7 @@ export default function Page() {
                   </svg>
                 </a>
                 <a
-                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/advantages-and-disadvantages-of-revocable-living-trusts-in-illinois/')}&title=${encodeURIComponent('Weighing the Advantages and Disadvantages of Revocable Living Trusts in Illinois')}`}
+                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/advantages-and-disadvantages-of-revocable-living-trusts-in-illinois/')}&title=${encodeURIComponent('Weighing the Advantages and Disadvantages of Revocable Living Trusts in Illinois')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"

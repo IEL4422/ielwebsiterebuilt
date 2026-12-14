@@ -15,10 +15,10 @@ export const metadata: Metadata = {
     google: 'UQ33juRONgyBt2yOx3hbWYuGIe6uW2Q9bI-nB2cFtD4',
   },
   alternates: {
-    canonical: 'https://www.illinoisestatelaw.com/what-is-a-simple-estate-plan-in-chicago-illinois/',
+    canonical: 'https://www.illinoisestatelaw.com/blog/what-is-a-simple-estate-plan-in-chicago-illinois/',
   },
   openGraph: {
-    url: 'https://www.illinoisestatelaw.com/what-is-a-simple-estate-plan-in-chicago-illinois/',
+    url: 'https://www.illinoisestatelaw.com/blog/what-is-a-simple-estate-plan-in-chicago-illinois/',
     siteName: 'Illinois Estate Law',
     locale: 'en_US',
     type: 'article',
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   other: {
     'dc.title': 'What Is a Simple Estate Plan in Chicago, Illinois? ⚖️',
     'dc.description': 'A simple estate plan in Chicago, Illinois, defines how to manage assets, health care, and legal affairs. This guide explains the essential documents and local considerations Illinois residents should understand to protect their families and avoid probate.',
-    'dc.relation': 'https://www.illinoisestatelaw.com/what-is-a-simple-estate-plan-in-chicago-illinois/',
+    'dc.relation': 'https://www.illinoisestatelaw.com/blog/what-is-a-simple-estate-plan-in-chicago-illinois/',
     'dc.source': 'https://www.illinoisestatelaw.com/',
     'dc.language': 'en_US',
   },
@@ -640,7 +640,7 @@ export default function SimpleEstatePlanPage() {
               <p className="text-sm font-semibold mb-3">SHARE POST ON:</p>
               <div className="flex gap-4">
                 <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/what-is-a-simple-estate-plan-in-chicago-illinois/')}`}
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/what-is-a-simple-estate-plan-in-chicago-illinois/')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#1877f2] flex items-center justify-center text-white hover:opacity-80 transition-opacity"
@@ -651,7 +651,7 @@ export default function SimpleEstatePlanPage() {
                   </svg>
                 </a>
                 <a
-                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/what-is-a-simple-estate-plan-in-chicago-illinois/')}`}
+                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/what-is-a-simple-estate-plan-in-chicago-illinois/')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#000000] flex items-center justify-center text-white hover:opacity-80 transition-opacity"
@@ -662,7 +662,7 @@ export default function SimpleEstatePlanPage() {
                   </svg>
                 </a>
                 <a
-                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://www.illinoisestatelaw.com/what-is-a-simple-estate-plan-in-chicago-illinois/')}`}
+                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/what-is-a-simple-estate-plan-in-chicago-illinois/')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#0077b5] flex items-center justify-center text-white hover:opacity-80 transition-opacity"

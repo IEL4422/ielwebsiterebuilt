@@ -15,10 +15,10 @@ export const metadata: Metadata = {
     google: 'UQ33juRONgyBt2yOx3hbWYuGIe6uW2Q9bI-nB2cFtD4',
   },
   alternates: {
-    canonical: 'https://www.illinoisestatelaw.com/selecting-a-trustee-for-your-illinois-revocable-trust/',
+    canonical: 'https://www.illinoisestatelaw.com/blog/selecting-a-trustee-for-your-illinois-revocable-trust/',
   },
   openGraph: {
-    url: 'https://www.illinoisestatelaw.com/selecting-a-trustee-for-your-illinois-revocable-trust/',
+    url: 'https://www.illinoisestatelaw.com/blog/selecting-a-trustee-for-your-illinois-revocable-trust/',
     siteName: 'Illinois Estate Law',
     locale: 'en_US',
     type: 'article',
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   other: {
     'dc.title': 'Illinois Revocable Trusts: Choosing the Right Trustee ⚖️',
     'dc.description': 'Choosing the right trustee for your Illinois revocable trust is a crucial step in protecting your assets and ensuring your wishes are carried out. This guide outlines trustee duties, common pitfalls, and best practices for effective trust administration.',
-    'dc.relation': 'https://www.illinoisestatelaw.com/selecting-a-trustee-for-your-illinois-revocable-trust/',
+    'dc.relation': 'https://www.illinoisestatelaw.com/blog/selecting-a-trustee-for-your-illinois-revocable-trust/',
     'dc.source': 'https://www.illinoisestatelaw.com/',
     'dc.language': 'en_US',
   },
@@ -678,7 +678,7 @@ export default function Page() {
             <span className="font-semibold text-gray-700">SHARE POST ON:</span>
             <div className="flex gap-3">
               <a
-                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/selecting-a-trustee-for-your-illinois-revocable-trust/')}`}
+                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/selecting-a-trustee-for-your-illinois-revocable-trust/')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-[#4A708B] flex items-center justify-center text-white hover:bg-[#3a5a6f] transition-colors"
@@ -689,7 +689,7 @@ export default function Page() {
                 </svg>
               </a>
               <a
-                href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/selecting-a-trustee-for-your-illinois-revocable-trust/')}`}
+                href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/selecting-a-trustee-for-your-illinois-revocable-trust/')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-[#4A708B] flex items-center justify-center text-white hover:bg-[#3a5a6f] transition-colors"
@@ -700,7 +700,7 @@ export default function Page() {
                 </svg>
               </a>
               <a
-                href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/selecting-a-trustee-for-your-illinois-revocable-trust/')}`}
+                href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/selecting-a-trustee-for-your-illinois-revocable-trust/')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-[#4A708B] flex items-center justify-center text-white hover:bg-[#3a5a6f] transition-colors"

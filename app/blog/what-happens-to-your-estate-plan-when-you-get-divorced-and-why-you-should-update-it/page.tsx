@@ -18,10 +18,10 @@ export const metadata: Metadata = {
     'max-video-preview': -1,
   },
   alternates: {
-    canonical: 'https://www.illinoisestatelaw.com/what-happens-to-your-estate-plan-when-you-get-divorced-and-why-you-should-update-it/',
+    canonical: 'https://www.illinoisestatelaw.com/blog/what-happens-to-your-estate-plan-when-you-get-divorced-and-why-you-should-update-it/',
   },
   openGraph: {
-    url: 'https://www.illinoisestatelaw.com/what-happens-to-your-estate-plan-when-you-get-divorced-and-why-you-should-update-it/',
+    url: 'https://www.illinoisestatelaw.com/blog/what-happens-to-your-estate-plan-when-you-get-divorced-and-why-you-should-update-it/',
     siteName: 'Illinois Estate Law',
     locale: 'en_US',
     type: 'article',

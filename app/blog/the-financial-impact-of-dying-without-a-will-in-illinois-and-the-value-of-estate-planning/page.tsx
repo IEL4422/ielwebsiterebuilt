@@ -18,10 +18,10 @@ export const metadata: Metadata = {
     'max-video-preview': -1,
   },
   alternates: {
-    canonical: 'https://www.illinoisestatelaw.com/the-financial-impact-of-dying-without-a-will-in-illinois-and-the-value-of-estate-planning/',
+    canonical: 'https://www.illinoisestatelaw.com/blog/the-financial-impact-of-dying-without-a-will-in-illinois-and-the-value-of-estate-planning/',
   },
   openGraph: {
-    url: 'https://www.illinoisestatelaw.com/the-financial-impact-of-dying-without-a-will-in-illinois-and-the-value-of-estate-planning/',
+    url: 'https://www.illinoisestatelaw.com/blog/the-financial-impact-of-dying-without-a-will-in-illinois-and-the-value-of-estate-planning/',
     siteName: 'Illinois Estate Law',
     locale: 'en_US',
     type: 'article',
@@ -259,7 +259,7 @@ export default function ImportanceOfWillPage() {
               </span>
               <div className="flex gap-3">
                 <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/the-financial-impact-of-dying-without-a-will-in-illinois-and-the-value-of-estate-planning/')}`}
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/the-financial-impact-of-dying-without-a-will-in-illinois-and-the-value-of-estate-planning/')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -270,7 +270,7 @@ export default function ImportanceOfWillPage() {
                   </svg>
                 </a>
                 <a
-                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/the-financial-impact-of-dying-without-a-will-in-illinois-and-the-value-of-estate-planning/')}&text=${encodeURIComponent("Protecting Your Family's Future: The Importance of Having a Will in Illinois")}`}
+                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/the-financial-impact-of-dying-without-a-will-in-illinois-and-the-value-of-estate-planning/')}&text=${encodeURIComponent("Protecting Your Family's Future: The Importance of Having a Will in Illinois")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -281,7 +281,7 @@ export default function ImportanceOfWillPage() {
                   </svg>
                 </a>
                 <a
-                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/the-financial-impact-of-dying-without-a-will-in-illinois-and-the-value-of-estate-planning/')}&title=${encodeURIComponent("Protecting Your Family's Future: The Importance of Having a Will in Illinois")}`}
+                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/the-financial-impact-of-dying-without-a-will-in-illinois-and-the-value-of-estate-planning/')}&title=${encodeURIComponent("Protecting Your Family's Future: The Importance of Having a Will in Illinois")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"

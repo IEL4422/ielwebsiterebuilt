@@ -11,10 +11,10 @@ export const metadata: Metadata = {
   description: "A Power of Attorney lets someone manage your affairs if you can't. Read this guide to learn why it's essential for Illinois residents.",
   robots: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
   alternates: {
-    canonical: 'https://www.illinoisestatelaw.com/do-you-really-need-a-power-of-attorney-in-illinois-understanding-the-importance-of-a-poa/',
+    canonical: 'https://www.illinoisestatelaw.com/blog/do-you-really-need-a-power-of-attorney-in-illinois/',
   },
   openGraph: {
-    url: 'https://www.illinoisestatelaw.com/do-you-really-need-a-power-of-attorney-in-illinois-understanding-the-importance-of-a-poa/',
+    url: 'https://www.illinoisestatelaw.com/blog/do-you-really-need-a-power-of-attorney-in-illinois/',
     siteName: 'Illinois Estate Law',
     locale: 'en_US',
     type: 'article',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   other: {
     'dc.title': 'Do You Need a Power of Attorney in Illinois? ⚖️ - Updated Nov 2025',
     'dc.description': "A Power of Attorney lets someone manage your affairs if you can't. Read this guide to learn why it's essential for Illinois residents.",
-    'dc.relation': 'https://www.illinoisestatelaw.com/do-you-really-need-a-power-of-attorney-in-illinois-understanding-the-importance-of-a-poa/',
+    'dc.relation': 'https://www.illinoisestatelaw.com/blog/do-you-really-need-a-power-of-attorney-in-illinois/',
     'dc.source': 'https://www.illinoisestatelaw.com/',
     'dc.language': 'en_US',
   },
@@ -151,8 +151,8 @@ export default function Page() {
   const jsonLdArticle = {
     "@context": "https://schema.org",
     "@type": "Article",
-    "@id": "https://www.illinoisestatelaw.com/do-you-really-need-a-power-of-attorney-in-illinois-understanding-the-importance-of-a-poa/",
-    "url": "https://www.illinoisestatelaw.com/do-you-really-need-a-power-of-attorney-in-illinois-understanding-the-importance-of-a-poa/",
+    "@id": "https://www.illinoisestatelaw.com/blog/do-you-really-need-a-power-of-attorney-in-illinois/",
+    "url": "https://www.illinoisestatelaw.com/blog/do-you-really-need-a-power-of-attorney-in-illinois/",
     "name": "Do You Really Need a Power of Attorney in Illinois? Understanding the Importance of a POA",
     "headline": "Life can change in an instant, and having a plan in place can make all the difference. In Illinois, a Power of Attorney (POA) is more than just a legal form; it's your safeguard against uncertainty. Residents of Chicago, Naperville, or Springfield, often with guidance from an estate planning lawyer in Chicago or their local area, can use this essential document to place their medical care, financial matters, and personal decisions in trusted hands, should they ever be unable to act for themselves.",
     "description": "Life can change unexpectedly, and having a plan in place can provide peace of mind. In Illinois, a Power of Attorney is more than a legal form; it allows residents in Chicago, Naperville, or Springfield to place their medical, financial, and personal decisions in trusted hands if they are unable to act for themselves. At Illinois Estate Law, our Chicago estate planning attorney helps clients create personalized Powers of Attorney that meet all legal requirements and ensure their agent's authority is recognized by banks, hospitals, and courts.",
@@ -163,7 +163,7 @@ export default function Page() {
       "jobTitle": "Owner",
       "url": "https://www.illinoisestatelaw.com/"
     },
-    "mainEntityOfPage": "https://www.illinoisestatelaw.com/do-you-really-need-a-power-of-attorney-in-illinois-understanding-the-importance-of-a-poa/",
+    "mainEntityOfPage": "https://www.illinoisestatelaw.com/blog/do-you-really-need-a-power-of-attorney-in-illinois/",
     "image": {
       "@type": "ImageObject",
       "@id": "https://www.illinoisestatelaw.com/wp-content/uploads/2025/05/estate-planning-lawyer-in-Chicago-Mary-Liberty.jpg",
@@ -178,7 +178,7 @@ export default function Page() {
         "@type": "ImageObject",
         "url": "https://www.illinoisestatelaw.com/wp-content/uploads/2025/08/Illinois-Estate-law-white-logo.png"
       },
-      "@id": "https://www.illinoisestatelaw.com/do-you-really-need-a-power-of-attorney-in-illinois-understanding-the-importance-of-a-poa/#WebPage",
+      "@id": "https://www.illinoisestatelaw.com/blog/do-you-really-need-a-power-of-attorney-in-illinois/#WebPage",
       "url": "https://www.illinoisestatelaw.com/"
     },
     "dateCreated": "2025-12-28",
