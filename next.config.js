@@ -94,7 +94,7 @@ const nextConfig = {
       { source: '/specialneeds-planning/', destination: '/', permanent: true },
       { source: '/elmhurst/', destination: '/', permanent: true },
       { source: '/_files/ugd/20efe8_28e07de1ce484511addb986e26765710.docx', destination: '/wp-content/uploads/2025/09/Personal-Property-Memorandum.docx', permanent: true },
-      { source: '/ook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/', destination: '/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/', permanent: true },
+      { source: '/ook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/', destination: '/blog/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/', permanent: true },
       { source: '/asset-protection/', destination: '/', permanent: true },
       { source: '/elder-law/', destination: '/blog/legal-considerations-for-aging-adults/', permanent: true },
       { source: '/estatetaxes/', destination: '/', permanent: true },
@@ -104,6 +104,28 @@ const nextConfig = {
       { source: '/guidebook-request/', destination: '/', permanent: true },
       { source: '/glossary/', destination: '/learning-center/', permanent: true },
       { source: '/glossary/:slug/', destination: '/learning-center/:slug/', permanent: true },
+
+      // Legacy WordPress blog URLs (2026-12). These posts now live under /blog/,
+      // but their old root URLs 404'd, and some posts still linked to them.
+      // The Cook County probate forms post was among them (reported via website chat).
+      { source: '/7-overlooked-steps-that-make-or-break-an-illinois-estate-plan/', destination: '/blog/7-overlooked-steps-that-make-or-break-an-illinois-estate-plan/', permanent: true },
+      { source: '/advantages-and-disadvantages-of-revocable-living-trusts-in-illinois/', destination: '/blog/advantages-and-disadvantages-of-revocable-living-trusts-in-illinois/', permanent: true },
+      { source: '/do-you-really-need-a-power-of-attorney-in-illinois-understanding-the-importance-of-a-poa/', destination: '/blog/do-you-really-need-a-power-of-attorney-in-illinois/', permanent: true },
+      { source: '/essential-clauses-for-your-illinois-revocable-living-trust/', destination: '/blog/essential-clauses-for-your-illinois-revocable-living-trust/', permanent: true },
+      { source: '/how-estate-taxes-work-in-illinois/', destination: '/blog/how-estate-taxes-work-in-illinois/', permanent: true },
+      { source: '/selecting-a-trustee-for-your-illinois-revocable-trust/', destination: '/blog/selecting-a-trustee-for-your-illinois-revocable-trust/', permanent: true },
+      { source: '/the-financial-impact-of-dying-without-a-will-in-illinois-and-the-value-of-estate-planning/', destination: '/blog/the-financial-impact-of-dying-without-a-will-in-illinois-and-the-value-of-estate-planning/', permanent: true },
+      { source: '/trust-funding-check-list/', destination: '/blog/trust-funding-check-list/', permanent: true },
+      { source: '/understanding-legal-authority-in-illinois/', destination: '/blog/understanding-legal-authority-in-illinois/', permanent: true },
+      { source: '/understanding-the-basics-of-estate-planning/', destination: '/blog/understanding-the-basics-of-estate-planning/', permanent: true },
+      { source: '/understanding-the-responsibilities-of-an-estate-executor-in-illinois/', destination: '/blog/understanding-the-responsibilities-of-an-estate-executor-in-illinois/', permanent: true },
+      { source: '/key-benefits-of-setting-up-a-trust/', destination: '/blog/what-are-the-key-benefits-of-setting-up-a-trust-in-illinois/', permanent: true },
+      { source: '/what-happens-to-your-estate-plan-when-you-get-divorced-and-why-you-should-update-it/', destination: '/blog/what-happens-to-your-estate-plan-when-you-get-divorced-and-why-you-should-update-it/', permanent: true },
+      { source: '/what-is-a-simple-estate-plan-in-chicago-illinois/', destination: '/blog/what-is-a-simple-estate-plan-in-chicago-illinois/', permanent: true },
+      { source: '/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/', destination: '/blog/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/', permanent: true },
+      { source: '/step-by-step-guide-to-probate-in-lake-county-illinois/', destination: '/probate/lake-county/', permanent: true },
+      { source: '/probate-procedures-in-dupage-cook-kane-and-lake-county-illinois/', destination: '/chicago-probate-lawyer/', permanent: true },
+      { source: '/estate-planning-probate-process/', destination: '/chicago-probate-lawyer/', permanent: true },
 
       // Retired Learning Center guides (2026-07): trademark guide removed and the
       // Prenuptial Agreements guide category retired. 301 the old guide URLs to the index.

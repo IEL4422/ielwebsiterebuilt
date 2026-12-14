@@ -12,10 +12,10 @@ export const metadata: Metadata = {
   description: 'Illinois estate plans often overlook crucial steps that can cause unnecessary delays, conflicts, or expenses. This post highlights commonly forgotten elements and how to address them for a more complete and effective estate plan.',
   robots: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
   alternates: {
-    canonical: 'https://www.illinoisestatelaw.com/7-overlooked-steps-that-make-or-break-an-illinois-estate-plan/',
+    canonical: 'https://www.illinoisestatelaw.com/blog/7-overlooked-steps-that-make-or-break-an-illinois-estate-plan/',
   },
   openGraph: {
-    url: 'https://www.illinoisestatelaw.com/7-overlooked-steps-that-make-or-break-an-illinois-estate-plan/',
+    url: 'https://www.illinoisestatelaw.com/blog/7-overlooked-steps-that-make-or-break-an-illinois-estate-plan/',
     siteName: 'Illinois Estate Law',
     locale: 'en_US',
     type: 'article',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   other: {
     'dc.title': 'What Are the Most Overlooked Steps in an Illinois Estate Plan? ⚖️ - Updated Dec 2025',
     'dc.description': 'Illinois estate plans often overlook crucial steps that can cause unnecessary delays, conflicts, or expenses. This post highlights commonly forgotten elements and how to address them for a more complete and effective estate plan.',
-    'dc.relation': 'https://www.illinoisestatelaw.com/7-overlooked-steps-that-make-or-break-an-illinois-estate-plan/',
+    'dc.relation': 'https://www.illinoisestatelaw.com/blog/7-overlooked-steps-that-make-or-break-an-illinois-estate-plan/',
     'dc.source': 'https://www.illinoisestatelaw.com/',
     'dc.language': 'en_US',
   },
@@ -437,7 +437,7 @@ export default function Page() {
           <p className="text-sm font-semibold text-gray-700 mb-4">SHARE POST ON:</p>
           <div className="flex gap-4">
             <a
-              href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/7-overlooked-steps-that-make-or-break-an-illinois-estate-plan/')}`}
+              href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/7-overlooked-steps-that-make-or-break-an-illinois-estate-plan/')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 rounded-full bg-[#4A708B] flex items-center justify-center text-white hover:bg-[#3a5a6f] transition-colors"
@@ -448,7 +448,7 @@ export default function Page() {
               </svg>
             </a>
             <a
-              href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/7-overlooked-steps-that-make-or-break-an-illinois-estate-plan/')}`}
+              href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/7-overlooked-steps-that-make-or-break-an-illinois-estate-plan/')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 rounded-full bg-[#4A708B] flex items-center justify-center text-white hover:bg-[#3a5a6f] transition-colors"
@@ -459,7 +459,7 @@ export default function Page() {
               </svg>
             </a>
             <a
-              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://www.illinoisestatelaw.com/7-overlooked-steps-that-make-or-break-an-illinois-estate-plan/')}`}
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/7-overlooked-steps-that-make-or-break-an-illinois-estate-plan/')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 rounded-full bg-[#4A708B] flex items-center justify-center text-white hover:bg-[#3a5a6f] transition-colors"

@@ -13,10 +13,10 @@ export const metadata: Metadata = {
   description: 'Legal authority in Illinois determines who can make decisions for someone else. Read this guide to learn how authority is granted and when it applies.',
   robots: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
   alternates: {
-    canonical: 'https://www.illinoisestatelaw.com/understanding-legal-authority-in-illinois/',
+    canonical: 'https://www.illinoisestatelaw.com/blog/understanding-legal-authority-in-illinois/',
   },
   openGraph: {
-    url: 'https://www.illinoisestatelaw.com/understanding-legal-authority-in-illinois/',
+    url: 'https://www.illinoisestatelaw.com/blog/understanding-legal-authority-in-illinois/',
     siteName: 'Illinois Estate Law',
     locale: 'en_US',
     type: 'article',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   other: {
     'dc.title': 'Legal Authority in Illinois Explained ⚖️ - Updated Dec 2025',
     'dc.description': 'Legal authority in Illinois determines who can make decisions for someone else. Read this guide to learn how authority is granted and when it applies.',
-    'dc.relation': 'https://www.illinoisestatelaw.com/understanding-legal-authority-in-illinois/',
+    'dc.relation': 'https://www.illinoisestatelaw.com/blog/understanding-legal-authority-in-illinois/',
     'dc.source': 'https://www.illinoisestatelaw.com/',
     'dc.language': 'en_US',
   },
@@ -462,7 +462,7 @@ export default function Page() {
               </span>
               <div className="flex gap-3">
                 <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/understanding-legal-authority-in-illinois/')}`}
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/understanding-legal-authority-in-illinois/')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -473,7 +473,7 @@ export default function Page() {
                   </svg>
                 </a>
                 <a
-                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/understanding-legal-authority-in-illinois/')}&text=${encodeURIComponent('Understanding Legal Authority in Illinois')}`}
+                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/understanding-legal-authority-in-illinois/')}&text=${encodeURIComponent('Understanding Legal Authority in Illinois')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -484,7 +484,7 @@ export default function Page() {
                   </svg>
                 </a>
                 <a
-                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/understanding-legal-authority-in-illinois/')}&title=${encodeURIComponent('Understanding Legal Authority in Illinois')}`}
+                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/understanding-legal-authority-in-illinois/')}&title=${encodeURIComponent('Understanding Legal Authority in Illinois')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"

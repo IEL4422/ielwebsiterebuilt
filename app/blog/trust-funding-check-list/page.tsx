@@ -16,10 +16,10 @@ export const metadata: Metadata = {
     'max-video-preview': -1,
   },
   alternates: {
-    canonical: 'https://www.illinoisestatelaw.com/trust-funding-check-list/',
+    canonical: 'https://www.illinoisestatelaw.com/blog/trust-funding-check-list/',
   },
   openGraph: {
-    url: 'https://www.illinoisestatelaw.com/trust-funding-check-list/',
+    url: 'https://www.illinoisestatelaw.com/blog/trust-funding-check-list/',
     siteName: 'Illinois Estate Law',
     locale: 'en_US',
     type: 'article',

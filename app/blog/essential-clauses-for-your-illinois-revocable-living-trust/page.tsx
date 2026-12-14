@@ -18,10 +18,10 @@ export const metadata: Metadata = {
     'max-video-preview': -1,
   },
   alternates: {
-    canonical: 'https://www.illinoisestatelaw.com/essential-clauses-for-your-illinois-revocable-living-trust/',
+    canonical: 'https://www.illinoisestatelaw.com/blog/essential-clauses-for-your-illinois-revocable-living-trust/',
   },
   openGraph: {
-    url: 'https://www.illinoisestatelaw.com/essential-clauses-for-your-illinois-revocable-living-trust/',
+    url: 'https://www.illinoisestatelaw.com/blog/essential-clauses-for-your-illinois-revocable-living-trust/',
     siteName: 'Illinois Estate Law',
     locale: 'en_US',
     type: 'article',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   other: {
     'dc.title': 'Essential Clauses for Your Illinois Revocable Living Trust ⚖️',
     'dc.description': 'Learn about the essential clauses that make an Illinois revocable living trust effective, from administrative provisions to modern asset planning. These key elements ensure flexibility, protection, and clarity for your estate plan.',
-    'dc.relation': 'https://www.illinoisestatelaw.com/essential-clauses-for-your-illinois-revocable-living-trust/',
+    'dc.relation': 'https://www.illinoisestatelaw.com/blog/essential-clauses-for-your-illinois-revocable-living-trust/',
     'dc.source': 'https://www.illinoisestatelaw.com/',
     'dc.language': 'en_US',
     'article:section': 'Illinois Estate Law',
@@ -285,7 +285,7 @@ export default function Page() {
             "headline": "Establishing a revocable living trust is a thoughtful way to protect your assets, provide clarity for your loved ones, and ensure your wishes are carried out. A well-drafted trust is built on a foundation of essential clauses that define how it will function, who will be involved, and how your estate will be handled in both expected and unexpected circumstances. These provisions give the trust its strength and make it an effective tool for long-term planning.",
             "description": "Creating a revocable living trust is a careful way to safeguard your assets, provide guidance for your family, and ensure your wishes are honored. A strong trust relies on key clauses that outline its operation, the people involved, and how your estate is managed in both routine and unexpected situations. At Illinois Estate Law Firm, an experienced Chicago revocable trust lawyer can help you design a plan that aligns with your goals and secures your family's future.",
             "disambiguatingDescription": "Setting up a revocable living trust is an effective way to protect your assets, offer clarity for your loved ones, and make sure your intentions are followed. The trust's effectiveness depends on essential clauses that specify how it works, who is involved, and how your estate is managed in various circumstances. At Illinois Estate Law Firm, a Chicago revocable trust lawyer can guide you in creating a plan that meets your needs and safeguards your family's future.",
-            "url": "https://www.illinoisestatelaw.com/essential-clauses-for-your-illinois-revocable-living-trust/",
+            "url": "https://www.illinoisestatelaw.com/blog/essential-clauses-for-your-illinois-revocable-living-trust/",
             "contentLocation": "Chicago, IL",
             "inLanguage": "en",
             "lastReviewed": "2025-11-10"
@@ -711,7 +711,7 @@ export default function Page() {
               </span>
               <div className="flex gap-3">
                 <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/essential-clauses-for-your-illinois-revocable-living-trust/')}`}
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/essential-clauses-for-your-illinois-revocable-living-trust/')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -722,7 +722,7 @@ export default function Page() {
                   </svg>
                 </a>
                 <a
-                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/essential-clauses-for-your-illinois-revocable-living-trust/')}&text=${encodeURIComponent('Essential Clauses for Your Illinois Revocable Living Trust')}`}
+                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/essential-clauses-for-your-illinois-revocable-living-trust/')}&text=${encodeURIComponent('Essential Clauses for Your Illinois Revocable Living Trust')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -733,7 +733,7 @@ export default function Page() {
                   </svg>
                 </a>
                 <a
-                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/essential-clauses-for-your-illinois-revocable-living-trust/')}&title=${encodeURIComponent('Essential Clauses for Your Illinois Revocable Living Trust')}`}
+                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/essential-clauses-for-your-illinois-revocable-living-trust/')}&title=${encodeURIComponent('Essential Clauses for Your Illinois Revocable Living Trust')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"

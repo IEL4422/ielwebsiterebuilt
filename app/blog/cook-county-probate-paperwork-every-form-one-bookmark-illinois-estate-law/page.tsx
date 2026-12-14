@@ -7,6 +7,11 @@ import BlogNavigation from '@/components/blog/BlogNavigation';
 import RelatedArticles from '@/components/blog/RelatedArticles';
 import { getBlogPost, getAdjacentPosts, getRelatedPosts } from '@/lib/blog-posts-data';
 
+// The Clerk's online form library (services.cookcountyclerkofcourt.org) has been
+// down since the Clerk's late-November 2026 cybersecurity incident. Set this to
+// false once the form links open again.
+const CLERK_FORMS_LIBRARY_OFFLINE = true;
+
 export const metadata: Metadata = {
   title: 'Cook County Probate Forms ⚖️ - Updated Nov 2025',
   description: 'Cook County probate requires specific forms for estates and guardianships. Read this guide to access the key forms and understand their uses.',
@@ -18,11 +23,11 @@ export const metadata: Metadata = {
     'max-video-preview': -1,
   },
   alternates: {
-    canonical: 'https://www.illinoisestatelaw.com/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/',
+    canonical: 'https://www.illinoisestatelaw.com/blog/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/',
   },
   openGraph: {
     type: 'article',
-    url: 'https://www.illinoisestatelaw.com/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/',
+    url: 'https://www.illinoisestatelaw.com/blog/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/',
     siteName: 'Illinois Estate Law',
     locale: 'en_US',
     title: 'Cook County Probate Forms ⚖️ - Updated Nov 2025',
@@ -45,7 +50,7 @@ export const metadata: Metadata = {
   other: {
     'dc.title': 'Cook County Probate Forms ⚖️ - Updated Nov 2025',
     'dc.description': 'Cook County probate requires specific forms for estates and guardianships. Read this guide to access the key forms and understand their uses.',
-    'dc.relation': 'https://www.illinoisestatelaw.com/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/',
+    'dc.relation': 'https://www.illinoisestatelaw.com/blog/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/',
     'dc.source': 'https://www.illinoisestatelaw.com/',
     'dc.language': 'en_US',
     'google-site-verification': 'UQ33juRONgyBt2yOx3hbWYuGIe6uW2Q9bI-nB2cFtD4',
@@ -185,8 +190,26 @@ export default function Page() {
             </p>
 
             <p className="mb-6">
-              While having the forms is a critical first step, the legal processes involved with filing can be challenging. Many people find it helpful to consult with an <a href="https://www.illinoisestatelaw.com/" target="_blank" rel="noreferrer noopener" className="text-[#4a708b] hover:underline">estate planning attorney in Chicago</a> to ensure everything is filed correctly. Whether you are in River North, Lincoln Park, Hyde Park, Bronzeville, Lakeview, Evanston, Skokie, Oak Park, Schaumburg, or Tinley Park, you will find the exact paperwork you need right here.<br /><br />Not sure which form to file or how to meet Cook County deadlines and bond or notice requirements? A skilled Chicago estate planning attorney at Illinois Estate Law can provide a <a href="https://www.illinoisestatelaw.com/step-by-step-guide-to-probate-in-lake-county-illinois/" target="_blank" rel="noreferrer noopener" className="text-[#4a708b] hover:underline">step-by-step guide to probate</a> and help you navigate <a href="https://www.illinoisestatelaw.com/probate-procedures-in-dupage-cook-kane-and-lake-county-illinois/" target="_blank" rel="noreferrer noopener" className="text-[#4a708b] hover:underline">probate procedures</a>, guiding you from opening the estate to closing the file. Call <a href="tel:3123730731" className="text-[#4a708b] hover:underline">(312) 373-0731</a> or contact us online to start today.
+              While having the forms is a critical first step, the legal processes involved with filing can be challenging. Many people find it helpful to consult with an <a href="https://www.illinoisestatelaw.com/" target="_blank" rel="noreferrer noopener" className="text-[#4a708b] hover:underline">estate planning attorney in Chicago</a> to ensure everything is filed correctly. Whether you are in River North, Lincoln Park, Hyde Park, Bronzeville, Lakeview, Evanston, Skokie, Oak Park, Schaumburg, or Tinley Park, you will find the exact paperwork you need right here.<br /><br />Not sure which form to file or how to meet Cook County deadlines and bond or notice requirements? A skilled Chicago estate planning attorney at Illinois Estate Law can provide a <a href="/probate/cook-county/" className="text-[#4a708b] hover:underline">step-by-step guide to probate</a> and help you navigate <a href="/chicago-probate-lawyer/" className="text-[#4a708b] hover:underline">probate procedures</a>, guiding you from opening the estate to closing the file. Call <a href="tel:3123730731" className="text-[#4a708b] hover:underline">(312) 373-0731</a> or contact us online to start today.
             </p>
+
+            {CLERK_FORMS_LIBRARY_OFFLINE && (
+              <div
+                id="clerk-forms-offline-notice"
+                role="note"
+                className="not-prose my-8 rounded-lg border border-amber-300 bg-amber-50 px-5 py-4 text-base text-gray-800"
+              >
+                <p className="font-bold mb-2">The Cook County form links below may not open right now.</p>
+                <p className="mb-2">
+                  Each form link on this page goes to the online form library of the Clerk of the Circuit Court of Cook County. The Clerk took many of its online systems offline after a cybersecurity incident in late November 2026, and that form library is still down, so the links may show an error until the Clerk restores it. We are keeping the links in place so they work again as soon as it is back.
+                </p>
+                <p>
+                  Need a form now? Contact the Clerk&apos;s Probate Division at the Daley Center, 50 W. Washington St., Room 1202, Chicago, at{' '}
+                  <a href="tel:3126036441" className="text-[#4a708b] hover:underline">(312) 603-6441</a>, or call us at{' '}
+                  <a href="tel:3123730731" className="text-[#4a708b] hover:underline">(312) 373-0731</a> and we can help.
+                </p>
+              </div>
+            )}
 
             <div className="my-8">
               <iframe
@@ -461,13 +484,13 @@ export default function Page() {
                 <tbody>
                   <tr>
                     <td className="border border-gray-300 px-4 py-2">
-                      <a href="https://services.cookcountyclerkofcourt.org/Forms/Forms/pdf_files/CCP0200.pdf" target="_blank" rel="noreferrer noopener nofollow" className="text-[#4a708b] hover:underline">CCP 0200 – Petition for Appointment of Guardian of a Person with a Disability</a>
+                      <a href="https://services.cookcountyclerkofcourt.org/forms/Forms/pdf_files/CCP0200.pdf" target="_blank" rel="noreferrer noopener nofollow" className="text-[#4a708b] hover:underline">CCP 0200 – Petition for Appointment of Guardian of a Person with a Disability</a>
                     </td>
                     <td className="border border-gray-300 px-4 py-2">This form starts an adult-guardianship case in the Probate Division.</td>
                   </tr>
                   <tr className="bg-gray-50">
                     <td className="border border-gray-300 px-4 py-2">
-                      <a href="https://services.cookcountyclerkofcourt.org/Forms/Forms/pdf_files/CCP0211.pdf" target="_blank" rel="noreferrer noopener nofollow" className="text-[#4a708b] hover:underline">CCP 0211 – Report of Physician</a>
+                      <a href="https://services.cookcountyclerkofcourt.org/forms/Forms/pdf_files/CCP0211.pdf" target="_blank" rel="noreferrer noopener nofollow" className="text-[#4a708b] hover:underline">CCP 0211 – Report of Physician</a>
                     </td>
                     <td className="border border-gray-300 px-4 py-2">Cook County's physician's report form; evaluations must have been performed within 3 months of the date the guardianship petition is filed.</td>
                   </tr>
@@ -764,7 +787,7 @@ export default function Page() {
               </span>
               <div className="flex gap-3">
                 <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/')}`}
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -775,7 +798,7 @@ export default function Page() {
                   </svg>
                 </a>
                 <a
-                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/')}&text=${encodeURIComponent('Cook County Probate Paperwork—Every Form, One Bookmark | Illinois Estate Law')}`}
+                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/')}&text=${encodeURIComponent('Cook County Probate Paperwork—Every Form, One Bookmark | Illinois Estate Law')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -786,7 +809,7 @@ export default function Page() {
                   </svg>
                 </a>
                 <a
-                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/')}&title=${encodeURIComponent('Cook County Probate Paperwork—Every Form, One Bookmark | Illinois Estate Law')}`}
+                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/cook-county-probate-paperwork-every-form-one-bookmark-illinois-estate-law/')}&title=${encodeURIComponent('Cook County Probate Paperwork—Every Form, One Bookmark | Illinois Estate Law')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"

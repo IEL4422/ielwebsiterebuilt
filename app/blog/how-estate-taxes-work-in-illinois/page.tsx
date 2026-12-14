@@ -17,10 +17,10 @@ export const metadata: Metadata = {
     'max-video-preview': -1,
   },
   alternates: {
-    canonical: 'https://www.illinoisestatelaw.com/how-estate-taxes-work-in-illinois/',
+    canonical: 'https://www.illinoisestatelaw.com/blog/how-estate-taxes-work-in-illinois/',
   },
   openGraph: {
-    url: 'https://www.illinoisestatelaw.com/how-estate-taxes-work-in-illinois/',
+    url: 'https://www.illinoisestatelaw.com/blog/how-estate-taxes-work-in-illinois/',
     siteName: 'Illinois Estate Law',
     locale: 'en_US',
     type: 'article',
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   other: {
     'dc.title': 'Illinois Estate Taxes Explained Clearly',
     'dc.description': "Explore estate taxes in Illinois. Understand estate taxes and how they apply. Estate taxes don't have to be confusing.",
-    'dc.relation': 'https://www.illinoisestatelaw.com/how-estate-taxes-work-in-illinois/',
+    'dc.relation': 'https://www.illinoisestatelaw.com/blog/how-estate-taxes-work-in-illinois/',
     'dc.source': 'https://www.illinoisestatelaw.com/',
     'dc.language': 'en_US',
     'article:section': 'Illinois Estate Law',
@@ -339,7 +339,7 @@ export default function Page() {
               </span>
               <div className="flex gap-3">
                 <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=https://www.illinoisestatelaw.com/how-estate-taxes-work-in-illinois/`}
+                  href={`https://www.facebook.com/sharer/sharer.php?u=https://www.illinoisestatelaw.com/blog/how-estate-taxes-work-in-illinois/`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#1877f2] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -350,7 +350,7 @@ export default function Page() {
                   </svg>
                 </a>
                 <a
-                  href={`https://twitter.com/intent/tweet?url=https://www.illinoisestatelaw.com/how-estate-taxes-work-in-illinois/&text=How Estate Taxes Work in Illinois`}
+                  href={`https://twitter.com/intent/tweet?url=https://www.illinoisestatelaw.com/blog/how-estate-taxes-work-in-illinois/&text=How Estate Taxes Work in Illinois`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#000000] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -361,7 +361,7 @@ export default function Page() {
                   </svg>
                 </a>
                 <a
-                  href={`https://www.linkedin.com/shareArticle?mini=true&url=https://www.illinoisestatelaw.com/how-estate-taxes-work-in-illinois/`}
+                  href={`https://www.linkedin.com/shareArticle?mini=true&url=https://www.illinoisestatelaw.com/blog/how-estate-taxes-work-in-illinois/`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#0077b5] flex items-center justify-center text-white hover:opacity-80 transition"

@@ -18,10 +18,10 @@ export const metadata: Metadata = {
     'max-video-preview': -1,
   },
   alternates: {
-    canonical: 'https://www.illinoisestatelaw.com/understanding-the-responsibilities-of-an-estate-executor-in-illinois/',
+    canonical: 'https://www.illinoisestatelaw.com/blog/understanding-the-responsibilities-of-an-estate-executor-in-illinois/',
   },
   openGraph: {
-    url: 'https://www.illinoisestatelaw.com/understanding-the-responsibilities-of-an-estate-executor-in-illinois/',
+    url: 'https://www.illinoisestatelaw.com/blog/understanding-the-responsibilities-of-an-estate-executor-in-illinois/',
     siteName: 'Illinois Estate Law',
     locale: 'en_US',
     type: 'article',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   other: {
     'dc.title': 'Understanding the Responsibilities of an Estate Executor in Illinois',
     'dc.description': 'When a loved one passes away, the weight of managing their estate often falls on the shoulders of an executor. This role is vital, yet it can feel daunting, especially when emotions are high. Knowing what it means to be an executor in Illinois can make this process clearer and…',
-    'dc.relation': 'https://www.illinoisestatelaw.com/understanding-the-responsibilities-of-an-estate-executor-in-illinois/',
+    'dc.relation': 'https://www.illinoisestatelaw.com/blog/understanding-the-responsibilities-of-an-estate-executor-in-illinois/',
     'dc.source': 'https://www.illinoisestatelaw.com/',
     'dc.language': 'en_US',
     'article:section': 'Illinois Estate Law',
@@ -319,7 +319,7 @@ export default function Page() {
               </span>
               <div className="flex gap-3">
                 <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/understanding-the-responsibilities-of-an-estate-executor-in-illinois/')}`}
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/understanding-the-responsibilities-of-an-estate-executor-in-illinois/')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -330,7 +330,7 @@ export default function Page() {
                   </svg>
                 </a>
                 <a
-                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/understanding-the-responsibilities-of-an-estate-executor-in-illinois/')}&text=${encodeURIComponent('Understanding the Responsibilities of an Estate Executor in Illinois')}`}
+                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/understanding-the-responsibilities-of-an-estate-executor-in-illinois/')}&text=${encodeURIComponent('Understanding the Responsibilities of an Estate Executor in Illinois')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
@@ -341,7 +341,7 @@ export default function Page() {
                   </svg>
                 </a>
                 <a
-                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/understanding-the-responsibilities-of-an-estate-executor-in-illinois/')}&title=${encodeURIComponent('Understanding the Responsibilities of an Estate Executor in Illinois')}`}
+                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://www.illinoisestatelaw.com/blog/understanding-the-responsibilities-of-an-estate-executor-in-illinois/')}&title=${encodeURIComponent('Understanding the Responsibilities of an Estate Executor in Illinois')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-[#4a708b] flex items-center justify-center text-white hover:opacity-80 transition"
