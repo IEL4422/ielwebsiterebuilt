@@ -33,7 +33,7 @@ function wrongfulDeathFee() {
 }
 
 const TOKENS = {
-  CONTESTED_INITIAL_FLAT_FEE: usd(num('probateInitialFlatFee')),
+  CONTESTED_PROBATE: usd(num('contestedProbateFlatFee')),
   CONTESTED_GUARDIANSHIP_FLAT_FEE: usd(num('guardianshipInitialFlatFee')),
   STANDARD_PROBATE: usd(num('standard')),
   PROBATE_GUARDIANSHIP: usd(num('probateGuardianship')),

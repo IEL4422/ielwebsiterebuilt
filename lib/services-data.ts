@@ -1,4 +1,4 @@
-import { A_LA_CARTE, BUSINESS, CONTESTED, CONTESTED_PROBATE_FEE_NOTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, ESTATE_PLANNING, GUARDIANSHIP_COMPLIANCE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_FLAT, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd } from './pricing';
+import { A_LA_CARTE, BUSINESS, CONTESTED, CONTESTED_PROBATE_FEE_NOTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, LITIGATION_OF_ESTATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, ESTATE_PLANNING, GUARDIANSHIP_COMPLIANCE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_FLAT, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd } from './pricing';
 
 export type StandardizedCaseType = 'Estate Planning' | 'Probate' | 'Bond in Lieu of Probate' | 'Trust Administration' | 'Real Estate' | 'Guardianship' | 'Small Business';
 
@@ -43,6 +43,7 @@ export type StandardizedServiceName =
   | 'Large Estate Probate'
   | 'Probate Reopening'
   | 'Contested Probate'
+  | 'Litigation of Estate'
   | 'Partial Probate'
   | 'Heir Representation'
   | 'Spousal Representation'
@@ -332,6 +333,18 @@ const probateIncludes = [
   'Attorney consultations related to the included scope'
 ];
 
+/** Contested Probate: everything in Standard Probate plus the negotiation. */
+const contestedProbateIncludes = [
+  'Negotiation with heirs and other attorneys',
+  ...probateIncludes
+];
+
+const litigationOfEstateIncludes = [
+  'Attorney representation in the estate litigation described in your written quote',
+  'Pleadings, motions and court appearances in the quoted scope',
+  'Negotiation with heirs, other parties and their attorneys'
+];
+
 const probateNote = 'Surety bond premium, if required, is paid directly to the bond provider and is NOT included in the flat fee.';
 
 /**
@@ -381,6 +394,32 @@ export const probatePackages: Service[] = [
     description: 'Full uncontested probate administration from opening through closing for estates valued at $4,000,000 or less. If the matter becomes contested, a separate written contested-matter scope applies.',
     includes: probateIncludes,
     note: probateNote,
+    addOns: []
+  },
+  {
+    id: 'contested-probate',
+    name: 'Contested Probate',
+    subtitle: 'Includes negotiation with heirs and other attorneys',
+    category: 'probate',
+    standardizedCaseType: 'Probate',
+    standardizedServiceName: 'Contested Probate',
+    fixedPrice: PROBATE.contestedProbateFlatFee,
+    description: `Full probate administration from opening through closing when heirs or other parties disagree. ${CONTESTED_PROBATE_FEE_NOTE}`,
+    includes: contestedProbateIncludes,
+    note: probateNote,
+    addOns: []
+  },
+  {
+    id: 'litigation-of-estate',
+    name: 'Litigation of Estate',
+    subtitle: 'Consultation required',
+    category: 'probate',
+    standardizedCaseType: 'Probate',
+    standardizedServiceName: 'Litigation of Estate',
+    pricingLabel: 'Varies',
+    requiresConsultation: true,
+    description: `For a will contest, disputed heirship, or another estate dispute that has to be litigated. ${LITIGATION_OF_ESTATE_FEE_NOTE}`,
+    includes: litigationOfEstateIncludes,
     addOns: []
   },
   {
@@ -473,23 +512,6 @@ export const probatePackages: Service[] = [
       'Filing of claims against the estate, including spousal claim for 50% of the estate if not otherwise provided for in that amount in the will',
       'Attendance at all court hearings on behalf of the spouse',
       'Attorney consultations related to the included scope'
-    ],
-    addOns: []
-  },
-  {
-    id: 'contested-probate',
-    name: 'Contested Probate',
-    subtitle: 'Starts with a flat fee',
-    category: 'probate',
-    standardizedCaseType: 'Probate',
-    standardizedServiceName: 'Contested Probate',
-    pricingLabel: `Starts with ${usd(CONTESTED.probateInitialFlatFee)}`,
-    description: `Applies when any probate matter becomes or is anticipated to be contested. ${CONTESTED_PROBATE_FEE_NOTE} The public event-fee list is available on the Services & Pricing page.`,
-    includes: [
-      `${usd(CONTESTED.probateInitialFlatFee)} initial flat fee`,
-      'Written scope for the initial contested work',
-      'Additional flat fees apply only when listed litigation events actually occur',
-      'Any additional amount is explained before it is incurred'
     ],
     addOns: []
   },

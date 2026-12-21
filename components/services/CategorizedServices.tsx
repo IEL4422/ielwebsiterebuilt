@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { A_LA_CARTE, CONTESTED, CONTESTED_PROBATE_FEE_NOTE, ESTATE_PLANNING, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd } from '@/lib/pricing';
+import { A_LA_CARTE, CONTESTED_PROBATE_FEE_NOTE, ESTATE_PLANNING, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd, LITIGATION_OF_ESTATE_FEE_NOTE } from '@/lib/pricing';
 import { ChevronDown } from 'lucide-react';
 interface DisplayService {
   id: string;
@@ -364,6 +364,30 @@ export function CategorizedServices({
           note: 'Uncontested matters only. Surety bond premium, if required, is paid directly to the bond provider and is NOT included in the flat fee.'
         },
         {
+          id: 'contested-probate',
+          name: 'Contested Probate',
+          subtitle: 'Includes negotiation with heirs and other attorneys',
+          category: 'probate',
+          fixedPrice: PROBATE.contestedProbateFlatFee,
+          description: `Full probate administration from opening through closing when heirs or other parties disagree. ${CONTESTED_PROBATE_FEE_NOTE}`,
+          includes: ['Negotiation with heirs and other attorneys', ...probateIncludes],
+          note: 'Surety bond premium, if required, is paid directly to the bond provider and is NOT included in the flat fee.'
+        },
+        {
+          id: 'litigation-of-estate',
+          name: 'Litigation of Estate',
+          subtitle: 'Consultation required',
+          category: 'probate',
+          pricingLabel: 'Varies',
+          requiresConsultation: true,
+          description: `For a will contest, disputed heirship, or another estate dispute that has to be litigated. ${LITIGATION_OF_ESTATE_FEE_NOTE}`,
+          includes: [
+            'Attorney representation in the estate litigation described in your written quote',
+            'Pleadings, motions and court appearances in the quoted scope',
+            'Negotiation with heirs, other parties and their attorneys'
+          ]
+        },
+        {
           id: 'large-estate-probate',
           name: 'Large Estate Probate',
           subtitle: 'Uncontested estates exceeding $4,000,000',
@@ -426,19 +450,6 @@ export function CategorizedServices({
             'Filing of claims against the estate, including spousal claim for 50% of the estate if not otherwise provided for in that amount in the will',
             'Attendance at all court hearings on behalf of the spouse',
             'Attorney consultations related to the included scope'
-          ]
-        },
-        {
-          id: 'contested-probate',
-          name: 'Contested Probate',
-          subtitle: 'Starts with a flat fee',
-          category: 'probate',
-          pricingLabel: `Starts with ${usd(CONTESTED.probateInitialFlatFee)}`,
-          description: `Applies when any probate matter becomes or is anticipated to be contested. ${CONTESTED_PROBATE_FEE_NOTE}`,
-          includes: [
-            `${usd(CONTESTED.probateInitialFlatFee)} initial flat fee`,
-            'Written scope for the initial contested work',
-            'Additional expenses only if defined contested events occur'
           ]
         }
       ],

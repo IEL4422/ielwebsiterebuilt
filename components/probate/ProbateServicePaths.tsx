@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, BadgeDollarSign, Building2, CircleCheck, FileSearch, Scale, Users } from 'lucide-react';
-import { CONTESTED, PROBATE, usd } from '@/lib/pricing';
+import { PROBATE, usd } from '@/lib/pricing';
 import { buyHref } from '@/lib/portal-handoff';
 import { PortalHandoffLink } from '@/components/ui/PortalHandoffLink';
 import { BuyButtonNotes } from '@/components/ui/BuyButtonNotes';
@@ -99,9 +99,9 @@ export function ProbateServicePaths() {
 
           <div className="rounded-2xl bg-[#33414E] p-6 text-white">
             <h3 className="text-xl font-bold">Is there a dispute?</h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/80">A will contest, competing representative, removal request, or filed objection is contested probate.</p>
-            <p className="mt-4 text-lg font-bold">Starts with a {usd(CONTESTED.probateInitialFlatFee)} flat fee</p>
-            <p className="mt-1 text-sm text-white/75">The initial fee is not the price for the entire contest. Contested cases may incur additional flat fees only when listed litigation events actually occur.</p>
+            <p className="mt-3 text-sm leading-relaxed text-white/80">When heirs or other parties disagree, Contested Probate covers the full administration and the negotiation with heirs and other attorneys.</p>
+            <p className="mt-4 text-lg font-bold">Contested Probate: {usd(PROBATE.contestedProbateFlatFee)} flat fee</p>
+            <p className="mt-1 text-sm text-white/75">Litigation of Estate, such as a will contest, varies. A consultation is required and the fee is quoted on a case by case basis.</p>
             <Link href="/book-consultation/" className="mt-5 inline-flex items-center gap-2 font-bold text-white underline underline-offset-4">Discuss a contested estate<ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>

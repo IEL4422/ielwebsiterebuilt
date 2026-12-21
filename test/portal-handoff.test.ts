@@ -86,7 +86,9 @@ describe('website to portal package mapping', () => {
     for (const service of allServices.filter((s) => s.requiresConsultation)) {
       expect(service.id in PORTAL_PACKAGES).toBe(false);
     }
-    expect('contested-probate' in PORTAL_PACKAGES).toBe(false);
+    expect('litigation-of-estate' in PORTAL_PACKAGES).toBe(false);
+    // Contested Probate is a flat $6,250 package the portal sells online.
+    expect('contested-probate' in PORTAL_PACKAGES).toBe(true);
   });
 });
 
@@ -118,7 +120,7 @@ describe('hand-off URL', () => {
 
   it('falls back to the website review page for unmapped services', () => {
     expect(portalHandoffUrl('adult-guardianship')).toBeNull();
-    expect(buyHref('contested-probate', { source: 'test' })).toBe('/start-online/?service=contested-probate&clientType=individual&source=test');
+    expect(buyHref('litigation-of-estate', { source: 'test' })).toBe('/start-online/?service=litigation-of-estate&clientType=individual&source=test');
   });
 
   it('sends the ILIT and Document Review to the portal to start online', () => {

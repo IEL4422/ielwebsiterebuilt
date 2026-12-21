@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Gavel, FileText, Users, UserCheck, CreditCard, Search } from 'lucide-react';
 import { countyProbateLocations, CountyProbateLocation } from '@/lib/locations-data';
-import { CONTESTED, PROBATE, usd } from '@/lib/pricing';
+import { PROBATE, usd, DISPUTED_PROBATE_FEE_NOTE } from '@/lib/pricing';
 import { LocationHero } from '@/components/geo/LocationHero';
 import { ServiceCard } from '@/components/geo/ServiceCard';
 import { PricingCard } from '@/components/geo/PricingCard';
@@ -89,7 +89,7 @@ function getCountyFAQs(county: string) {
     },
     {
       question: `How much does a probate lawyer cost in ${county}?`,
-      answer: `Illinois Estate Law handles uncontested probate on a flat fee: ${usd(PROBATE.standard)} for standard probate. An estate that qualifies to skip probate is handled as Small Estate Administration for ${usd(PROBATE.smallEstateAdministration)} — a Small Estate Affidavit and Attorney Letter of Direction, with no probate case opened. Standard and Large Estate Probate packages include all filing fees, publication costs, asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. Recording fees are also covered rather than billed on top of the fee. The only exclusion is the surety bond premium, if the court requires a bond, which is paid directly to the bond provider. Contested probate starts with a ${usd(CONTESTED.probateInitialFlatFee)} flat fee for a defined initial scope—not the entire contest. Additional flat fees apply only when listed litigation events actually occur. Payment plans are available for all services.`,
+      answer: `Illinois Estate Law handles uncontested probate on a flat fee: ${usd(PROBATE.standard)} for standard probate. An estate that qualifies to skip probate is handled as Small Estate Administration for ${usd(PROBATE.smallEstateAdministration)} — a Small Estate Affidavit and Attorney Letter of Direction, with no probate case opened. Standard and Large Estate Probate packages include all filing fees, publication costs, asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. Recording fees are also covered rather than billed on top of the fee. The only exclusion is the surety bond premium, if the court requires a bond, which is paid directly to the bond provider. ${DISPUTED_PROBATE_FEE_NOTE} Payment plans are available for all services.`,
     },
     {
       question: 'Can probate be avoided in Illinois?',
@@ -199,7 +199,7 @@ export default function CountyProbatePage({
                   Probate cases in {loc.county} are filed at the {countyCourtName} located at {loc.courthouseAddress}. {loc.filingSystems} Our firm has extensive experience navigating {loc.county}&apos;s probate system and can guide you through every step.
                 </p>
                 <p>
-                  Whether you are an executor named in a will, an heir seeking representation, or a family member trying to understand the process, Illinois Estate Law offers transparent flat-fee pricing. Contested matters &mdash; will contests and estate litigation &mdash; start with a {usd(CONTESTED.probateInitialFlatFee)} flat fee for a defined initial scope—not the entire contest. Additional flat fees apply only when listed litigation events actually occur. We serve all of {loc.county} from {loc.seat} and every community in the county.
+                  Whether you are an executor named in a will, an heir seeking representation, or a family member trying to understand the process, Illinois Estate Law offers transparent flat-fee pricing. {DISPUTED_PROBATE_FEE_NOTE} We serve all of {loc.county} from {loc.seat} and every community in the county.
                 </p>
               </div>
             </div>

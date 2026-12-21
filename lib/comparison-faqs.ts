@@ -1,10 +1,5 @@
 import type { QA } from '@/lib/seo';
-import {
-  PROBATE,
-  CONTESTED,
-  ESTATE_PLANNING,
-  usd,
-} from '@/lib/pricing';
+import { PROBATE, ESTATE_PLANNING, usd, DISPUTED_PROBATE_FEE_NOTE } from '@/lib/pricing';
 
 /**
  * FAQ content for the two comparison pages:
@@ -25,7 +20,7 @@ export const flatFeeVsHourlyFAQs: QA[] = [
   {
     question: 'Is probate in Illinois billed hourly or as a flat fee?',
     answer:
-      `Both models are used in Illinois — probate fees are not standardized by statute, so it depends entirely on the firm you hire. This firm quotes a flat fee for uncontested probate (${usd(PROBATE.standard)} for a standard estate; an estate that qualifies to skip probate is handled as Small Estate Administration for ${usd(PROBATE.smallEstateAdministration)}). Contested probate starts with a ${usd(CONTESTED.probateInitialFlatFee)} flat fee for a defined initial scope. Additional flat fees apply only when listed litigation events actually occur. Many Illinois firms bill hourly, so get the applicable model in writing before engaging counsel.`,
+      `Both models are used in Illinois — probate fees are not standardized by statute, so it depends entirely on the firm you hire. This firm quotes a flat fee for uncontested probate (${usd(PROBATE.standard)} for a standard estate; an estate that qualifies to skip probate is handled as Small Estate Administration for ${usd(PROBATE.smallEstateAdministration)}). ${DISPUTED_PROBATE_FEE_NOTE} Many Illinois firms bill hourly, so get the applicable model in writing before engaging counsel.`,
   },
   {
     question: 'What does a flat probate fee include in Illinois?',
@@ -35,7 +30,7 @@ export const flatFeeVsHourlyFAQs: QA[] = [
   {
     question: 'How is contested probate priced?',
     answer:
-      `Contested probate, will contests, and estate litigation start with a ${usd(CONTESTED.probateInitialFlatFee)} flat fee covering a defined initial scope—not the entire contest. Additional flat fees apply only when listed litigation events actually occur, such as motions, discovery, depositions, hearings, or trial preparation. Each additional scope and fee is explained in writing before it is incurred.`,
+      `${DISPUTED_PROBATE_FEE_NOTE} A will contest or another dispute that has to be tried in court is Litigation of Estate.`,
   },
   {
     question: 'Is a flat fee cheaper than hourly for Illinois probate?',
@@ -45,7 +40,7 @@ export const flatFeeVsHourlyFAQs: QA[] = [
   {
     question: 'What happens if a flat-fee probate becomes contested?',
     answer:
-      'A formal objection, appearance in opposition, or competing petition changes the matter into contested litigation. The firm then provides the applicable initial contested flat-fee scope and explains in writing how the amount already paid applies. Additional flat fees apply only when listed litigation events actually occur; they are not automatically required merely because the matter is contested.',
+      `A formal objection, appearance in opposition, or competing petition makes the matter contested. The firm explains in writing which package then applies and how the amount already paid applies before that work begins. ${DISPUTED_PROBATE_FEE_NOTE}`,
   },
   {
     question: 'Do Illinois probate attorney fees have to be approved by the court?',

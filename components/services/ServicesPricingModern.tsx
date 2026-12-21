@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Check } from 'lucide-react';
-import { A_LA_CARTE, BUSINESS, CONTESTED, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, GUARDIANSHIP_COMPLIANCE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_FLAT, PROBATE, usd } from '@/lib/pricing';
+import { A_LA_CARTE, BUSINESS, CONTESTED, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, GUARDIANSHIP_COMPLIANCE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_FLAT, PROBATE, usd, DISPUTED_PROBATE_FEE_NOTE } from '@/lib/pricing';
 import { FEE_STRUCTURE_NOTE } from '@/lib/fee-structure';
 import { trackFunnelEvent } from '@/lib/gtag';
 import { ONLINE_DISCOUNT_LINE, buyButtonLabel } from '@/lib/online-signup';
@@ -47,6 +47,7 @@ const SERVICE_IDS: Record<string, string> = {
   'Partial Probate': 'partial-probate',
   'Spousal Representation': 'spousal-representation',
   'Contested Probate': 'contested-probate',
+  'Litigation of Estate': 'litigation-of-estate',
   'Trust Administration Consulting': 'trust-admin-consulting',
   'Sale Representation': 'residential-closing',
   'For Sale By Owner (FSBO) Representation': 'fsbo-representation',
@@ -298,7 +299,7 @@ const priceGroups: Array<{ label: string; rows: Row[] }> = [
 
 const included = [
   ['In-Scope Consultations', 'Attorney consultations reasonably needed to complete the written package scope.'],
-  ['Clear Written Fees', `Uncontested probate and estate planning have flat fees. Uncontested guardianship uses a retainer with hourly billing. Contested matters start with a ${usd(CONTESTED.probateInitialFlatFee)} initial flat fee and may incur additional event-based flat fees.`],
+  ['Clear Written Fees', `Uncontested probate and estate planning have flat fees. Uncontested guardianship uses a retainer with hourly billing. Contested Probate is a flat fee, and Litigation of Estate is quoted after a consultation.`],
   ['Notarization Included', 'Online or mobile notarization included on all packages.'],
   ['Client Portal Access', 'Track status, message your attorney, and access documents 24/7.'],
   ['Physical & Digital Portfolio', 'Your finished plan delivered both ways.'],
@@ -319,7 +320,7 @@ export function ServicesPricingModern() {
             ['Estate Planning', '#estate-planning'],
             ['Trusts & Administration', '#trusts'],
             ['Probate & Administration', '#probate'],
-            ['Contested Fees', '#contested-event-fees'],
+            ['Contested Guardianship Fees', '#contested-event-fees'],
             ['Real Estate & Deeds', '#realestate'],
             ['POA & Guardianship', '#guardianship'],
             ['Small Business', '#small-business'],
@@ -398,7 +399,7 @@ export function ServicesPricingModern() {
           <CatHead kick="03" title="Probate &amp; Administration" />
           <p className="mb-7 max-w-[820px] text-[16px] text-[#5f6b76]">
             Flat-fee guidance for executors and families through Illinois probate — from opening through closing.
-            Uncontested matters are flat-fee. Contested matters start with a {usd(CONTESTED.probateInitialFlatFee)} flat fee for the initial scope—not the entire contest. Additional flat fees apply only when listed litigation events actually occur. Surety bond
+            Standard Probate is {usd(PROBATE.standard)}. {DISPUTED_PROBATE_FEE_NOTE} Surety bond
             premiums, if required, are paid directly to the bond provider and are not included.
           </p>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -410,13 +411,6 @@ export function ServicesPricingModern() {
               />
             ))}
           </div>
-          <p className="mt-5 text-sm text-[#5f6b76]">
-            Review the complete{' '}
-            <Link href="#contested-event-fees" className="font-bold text-[#547298] underline hover:text-[#33414E]">
-              contested-matter event fee list
-            </Link>{' '}
-            for the specific motions, discovery, depositions, hearings, will-contest phases, and trial work that may create an additional flat fee.
-          </p>
           <div className="mt-6 rounded-xl border border-[#E3EAF1] bg-[#F6F9FC] p-5">
             <p className="text-[15px] text-[#33414E]">
               <strong>Wrongful Death Cases:</strong> Wrongful death probate is a {usd(WRONGFUL_DEATH_PROBATE_FEE)} flat fee, including filing and publication fees, when a personal injury attorney refers the case.{' '}

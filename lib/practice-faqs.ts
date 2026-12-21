@@ -1,13 +1,5 @@
 import type { QA } from '@/lib/seo';
-import {
-  PROBATE,
-  GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_FLAT,
-  GUARDIANSHIP_COMPLIANCE,
-  CONTESTED,
-  CONTESTED_PROBATE_FEE_NOTE,
-  EMERGENCY_GUARDIANSHIP_FILING_TIMELINE,
-  usd,
-} from '@/lib/pricing';
+import { PROBATE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_FLAT, GUARDIANSHIP_COMPLIANCE, CONTESTED, CONTESTED_PROBATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, usd, LITIGATION_OF_ESTATE_FEE_NOTE } from '@/lib/pricing';
 
 /**
  * Answer-first FAQs for the consolidated practice-area pages.
@@ -43,12 +35,12 @@ export const contestedProbateFAQs: QA[] = [
   {
     question: 'How much does it cost to contest a will in Illinois?',
     answer:
-      `Contested probate starts with a ${usd(CONTESTED.probateInitialFlatFee)} flat fee for a defined initial scope—not the entire contest. Contested cases may incur additional flat fees only when listed litigation events actually occur, including motions, discovery, depositions, hearings, and trial preparation. Each additional scope and fee is explained in writing before it is incurred.`,
+      `A will contest is Litigation of Estate. ${LITIGATION_OF_ESTATE_FEE_NOTE} When the disagreement can be worked out without litigation, Contested Probate is a ${usd(PROBATE.contestedProbateFlatFee)} flat fee that includes negotiation with heirs and other attorneys.`,
   },
   {
-    question: 'Why can a contested probate have additional flat fees?',
+    question: 'What is the difference between Contested Probate and Litigation of Estate?',
     answer:
-      `The initial ${usd(CONTESTED.probateInitialFlatFee)} flat fee covers a defined opening scope, not the entire contest. A separate additional flat fee applies only when a listed litigation event actually occurs, such as a deposition, contested motion, evidentiary hearing, full will-contest pretrial phase, or trial. Component fees are not charged again for work already included in an accepted broader phase.`,
+      `Contested Probate is a full probate administration in which heirs or other parties disagree. It is a ${usd(PROBATE.contestedProbateFlatFee)} flat fee and includes negotiation with heirs and other attorneys. Litigation of Estate is for a dispute that has to be litigated, such as a will contest, a disputed heirship, or a trial. ${LITIGATION_OF_ESTATE_FEE_NOTE}`,
   },
   {
     question: 'Do attorney fees in a contested Illinois probate need court approval?',
@@ -68,7 +60,7 @@ export const contestedProbateFAQs: QA[] = [
   {
     question: 'Do you take will contests on a contingency fee?',
     answer:
-      'No. Some Illinois firms do take will contests on contingency (typically one third of any recovery, rising to around 40% if the case goes deep into litigation). We do not, because we believe it is the wrong deal for most clients: a 40% contingency is a very large fee, and it puts the firm’s financial interest ahead of the family’s. We bill honestly for the hours we work, and we offer payment plans.',
+      'No. Some Illinois firms do take will contests on contingency (typically one third of any recovery, rising to around 40% if the case goes deep into litigation). We do not, because we believe it is the wrong deal for most clients: a 40% contingency is a very large fee, and it puts the firm’s financial interest ahead of the family’s. We quote will contests on a case by case basis after a consultation, and we offer payment plans.',
   },
   {
     question: 'What happens if my uncontested probate suddenly becomes contested?',

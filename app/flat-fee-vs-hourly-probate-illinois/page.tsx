@@ -1,11 +1,7 @@
 import Link from 'next/link';
 import { InnerPageHero } from '@/components/layout/InnerPageHero';
 import { flatFeeVsHourlyFAQs } from '@/lib/comparison-faqs';
-import {
-  PROBATE,
-  CONTESTED,
-  usd,
-} from '@/lib/pricing';
+import { PROBATE, usd } from '@/lib/pricing';
 import { BOOKING_UNCONTESTED_PROBATE } from '@/lib/booking';
 
 /**
@@ -39,8 +35,7 @@ export default function FlatFeeVsHourlyProbatePage() {
               Which model you get depends entirely on the firm you hire, and the difference is
               not cosmetic — it decides who carries the risk when an estate turns out to be more
               work than anyone expected. This page explains both models, what an all-inclusive
-              flat fee does and does not cover, and why contested matters are the one place a
-              pricing can change when defined litigation events occur.
+              flat fee does and does not cover, and how a contested estate is priced.
             </p>
 
             <h2>The short answer</h2>
@@ -48,8 +43,8 @@ export default function FlatFeeVsHourlyProbatePage() {
               At this firm, <strong>uncontested probate is a flat fee</strong> — {usd(PROBATE.standard)} for
               a standard estate — and that fee is all-inclusive of court costs. A small estate that
               qualifies to skip probate entirely is handled as Small Estate Administration for{' '}
-              {usd(PROBATE.smallEstateAdministration)}. <strong>Contested matters start with a flat fee</strong> of{' '}
-              {usd(CONTESTED.probateInitialFlatFee)} for a defined initial scope. Contested cases may incur additional event-based flat fees. Large Estate Probate is {usd(PROBATE.largeEstateBase)}
+              {usd(PROBATE.smallEstateAdministration)}. <strong>Contested Probate is also a flat fee</strong>,{' '}
+              {usd(PROBATE.contestedProbateFlatFee)}, and includes negotiation with heirs and other attorneys. Litigation of Estate varies: a consultation is required and the fee is quoted on a case by case basis. Large Estate Probate is {usd(PROBATE.largeEstateBase)}
               plus {PROBATE.largeEstatePercent}% of estate value, charged during administration
               only if the estate exceeds $4,000,000 due to estate-tax complexity.
             </p>
@@ -61,49 +56,49 @@ export default function FlatFeeVsHourlyProbatePage() {
                   <tr className="bg-slate-50">
                     <th className="border border-slate-200 px-4 py-3 font-bold text-slate-800">&nbsp;</th>
                     <th className="border border-slate-200 px-4 py-3 font-bold text-slate-800">Flat fee (uncontested)</th>
-                    <th className="border border-slate-200 px-4 py-3 font-bold text-slate-800">Staged flat fee (contested)</th>
+                    <th className="border border-slate-200 px-4 py-3 font-bold text-slate-800">Contested Probate (flat fee)</th>
                   </tr>
                 </thead>
                 <tbody className="text-slate-700">
                   <tr>
                     <th className="border border-slate-200 px-4 py-3 text-left font-semibold">What you pay</th>
                     <td className="border border-slate-200 px-4 py-3">{usd(PROBATE.standard)} standard estate; {usd(PROBATE.largeEstateBase)} + {PROBATE.largeEstatePercent}% for estates exceeding $4,000,000 due to estate-tax complexity; {usd(PROBATE.smallEstateAdministration)} small estate administration</td>
-                    <td className="border border-slate-200 px-4 py-3">Starts with {usd(CONTESTED.probateInitialFlatFee)} for the initial scope; additional flat fees only when listed litigation events occur</td>
+                    <td className="border border-slate-200 px-4 py-3">{usd(PROBATE.contestedProbateFlatFee)}, including negotiation with heirs and other attorneys. Litigation of Estate is separate and quoted on a case by case basis</td>
                   </tr>
                   <tr>
                     <th className="border border-slate-200 px-4 py-3 text-left font-semibold">Known in advance?</th>
                     <td className="border border-slate-200 px-4 py-3">Base fee and percentage formula disclosed before engagement; percentage charged during administration only if estate value exceeds $4,000,000</td>
-                    <td className="border border-slate-200 px-4 py-3">Initial scope is known; conditional later expenses are identified in the agreement</td>
+                    <td className="border border-slate-200 px-4 py-3">Yes. Litigation of Estate is quoted after a consultation, before that work begins</td>
                   </tr>
                   <tr>
                     <th className="border border-slate-200 px-4 py-3 text-left font-semibold">Court filing fees</th>
                     <td className="border border-slate-200 px-4 py-3">Included in the fee</td>
-                    <td className="border border-slate-200 px-4 py-3">Billed to the client as incurred</td>
+                    <td className="border border-slate-200 px-4 py-3">Included in the fee</td>
                   </tr>
                   <tr>
                     <th className="border border-slate-200 px-4 py-3 text-left font-semibold">Creditor publication</th>
                     <td className="border border-slate-200 px-4 py-3">Included in the fee</td>
-                    <td className="border border-slate-200 px-4 py-3">Billed to the client as incurred</td>
+                    <td className="border border-slate-200 px-4 py-3">Included in the fee</td>
                   </tr>
                   <tr>
                     <th className="border border-slate-200 px-4 py-3 text-left font-semibold">Recording fees</th>
                     <td className="border border-slate-200 px-4 py-3">Included in the fee</td>
-                    <td className="border border-slate-200 px-4 py-3">Billed to the client as incurred</td>
+                    <td className="border border-slate-200 px-4 py-3">Included in the fee</td>
                   </tr>
                   <tr>
                     <th className="border border-slate-200 px-4 py-3 text-left font-semibold">Paid separately</th>
                     <td className="border border-slate-200 px-4 py-3">Surety bond premium only, if the court requires a bond</td>
-                    <td className="border border-slate-200 px-4 py-3">Applicable third-party charges, such as a bond premium, service, transcripts, experts, mediators, or guardian ad litem fees</td>
+                    <td className="border border-slate-200 px-4 py-3">Surety bond premium only, if the court requires a bond</td>
                   </tr>
                   <tr>
                     <th className="border border-slate-200 px-4 py-3 text-left font-semibold">Charged for phone calls?</th>
                     <td className="border border-slate-200 px-4 py-3">No</td>
-                    <td className="border border-slate-200 px-4 py-3">Included when within the applicable flat-fee scope</td>
+                    <td className="border border-slate-200 px-4 py-3">No</td>
                   </tr>
                   <tr>
                     <th className="border border-slate-200 px-4 py-3 text-left font-semibold">Who carries overrun risk</th>
                     <td className="border border-slate-200 px-4 py-3">The firm</td>
-                    <td className="border border-slate-200 px-4 py-3">Shared through defined event-based scopes</td>
+                    <td className="border border-slate-200 px-4 py-3">The firm</td>
                   </tr>
                 </tbody>
               </table>
@@ -127,29 +122,24 @@ export default function FlatFeeVsHourlyProbatePage() {
               flat {usd(PROBATE.bondInLieu)}.
             </p>
 
-            <h2>How staged flat fees work in contested probate</h2>
+            <h2>How contested estates are priced</h2>
             <p>
-              <strong>
-                Contested probate starts with a defined flat-fee scope.
-              </strong>{' '}
-              The initial agreement identifies the work covered by the starting fee. The opposing
-              party may later create additional work through motions, discovery, hearings, or trial
-              preparation, so the agreement also identifies events that may trigger additional flat fees.
+              <strong>Contested Probate is one flat fee: {usd(PROBATE.contestedProbateFlatFee)}.</strong>{' '}
+              It covers the probate administration from opening through closing when heirs or other
+              parties disagree, including negotiation with heirs and other attorneys.
             </p>
             <p>
-              Contested matters here start with a {usd(CONTESTED.probateInitialFlatFee)} flat fee.
-              That fee covers a defined initial scope—not the entire contest. Contested cases may incur
-              additional flat fees only when a listed litigation event actually occurs. Each additional
-              scope and fee is explained in writing before it is incurred. Review the{' '}
-              <Link href="/services-pricing/#contested-event-fees">event-based contested-matter fee list</Link>.
+              <strong>Litigation of Estate varies.</strong> When a dispute has to be litigated, such as
+              a will contest or a trial, a consultation is required and the fee is quoted on a case by
+              case basis before that work begins.
             </p>
 
             <h2>When an uncontested matter becomes contested</h2>
             <p>
               <strong>Only a formal contest converts a matter — not mere difficulty.</strong> If someone
               files an objection, an appearance in opposition, or a competing petition, the matter
-              becomes contested litigation and a separate contested flat-fee scope applies. The firm
-              explains how the amount already paid applies before the contested engagement begins.
+              becomes contested, and Contested Probate or Litigation of Estate applies instead. The firm
+              explains how the amount already paid applies before that work begins.
               An estate that is simply slow, disorganized, or tense does not convert. That distinction
               is in the engagement agreement rather than left to judgment after the fact.
             </p>
@@ -196,7 +186,7 @@ export default function FlatFeeVsHourlyProbatePage() {
               </h2>
               <p className="text-slate-700 mb-4">
                 Consultations are free, and we will tell you before you engage us whether your
-                estate uses a standard flat fee or a staged contested flat fee.
+                estate is Standard Probate, Contested Probate, or Litigation of Estate.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a

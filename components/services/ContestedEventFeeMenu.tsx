@@ -1,17 +1,16 @@
 import Link from 'next/link';
-import { CONTESTED, CONTESTED_CUSTOM_FEE, CONTESTED_EVENT_FEES, usd } from '@/lib/pricing';
+import { CONTESTED, CONTESTED_CUSTOM_FEE, CONTESTED_EVENT_FEES, PROBATE, usd } from '@/lib/pricing';
 
 export function ContestedEventFeeMenu() {
   return (
     <section id="contested-event-fees" className="scroll-mt-[150px] border-y border-[#DCE5ED] bg-[#F6F9FC] py-14">
       <div className="mx-auto max-w-[1180px] px-5 font-['Plus_Jakarta_Sans']">
-        <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#547298]">Event-based contested fees</p>
-        <h2 className="mt-2 text-3xl font-bold text-[#33414E] md:text-4xl">Additional contested-matter flat fees</h2>
+        <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#547298]">Contested guardianship fees</p>
+        <h2 className="mt-2 text-3xl font-bold text-[#33414E] md:text-4xl">Additional contested guardianship flat fees</h2>
         <p className="mt-4 max-w-4xl text-base leading-relaxed text-[#5f6b76]">
-          Contested cases may incur additional flat fees, but a contested case does not automatically incur every fee
-          below. Contested probate starts with {usd(CONTESTED.probateInitialFlatFee)} and contested guardianship starts with {usd(CONTESTED.guardianshipInitialFlatFee)}. Each base fee covers a defined
-          opening scope—not the entire contest. An additional flat fee applies only when the listed event actually
-          occurs, after the work and fee are explained in writing. Fees are shown from least expensive to most expensive.
+          Contested guardianship starts with {usd(CONTESTED.guardianshipInitialFlatFee)} for a defined opening scope—not the entire contest.
+          Contested cases may incur additional flat fees, but a contested case does not automatically incur every fee below. An additional flat fee applies only when the listed event actually
+          occurs, after the work and fee are explained in writing. Fees are shown from least expensive to most expensive. These fees do not apply to Contested Probate, which is one {usd(PROBATE.contestedProbateFlatFee)} flat fee.
         </p>
 
         <div className="mt-8 overflow-hidden rounded-2xl border border-[#DCE5ED] bg-white shadow-sm">
@@ -53,12 +52,12 @@ export function ContestedEventFeeMenu() {
           <div className="rounded-xl border border-[#DCE5ED] bg-white p-5 text-sm leading-relaxed text-[#5f6b76]">
             <strong className="block text-[#33414E]">Third-party costs</strong>
             Court reporters, transcripts, experts, mediators, guardian ad litem fees, and similar third-party costs are
-            separate when applicable. Court approval may be required when fees are paid from an estate or ward’s assets.
+            separate when applicable. Court approval may be required when fees are paid from a ward’s assets.
           </div>
         </div>
 
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/get-started/?service=contested-probate" className="rounded-full bg-[#547298] px-6 py-3 font-bold text-white hover:bg-[#33414E]">
+          <Link href="/get-started/?service=contested-guardianship" className="rounded-full bg-[#547298] px-6 py-3 font-bold text-white hover:bg-[#33414E]">
             Get Started
           </Link>
           <Link href="/book-consultation/" className="rounded-full border-2 border-[#7E9CC0] bg-white px-6 py-3 font-bold text-[#33414E] hover:border-[#547298] hover:text-[#547298]">

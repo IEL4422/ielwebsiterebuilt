@@ -10,12 +10,12 @@ describe('contested event-based flat fees', () => {
     expect(amounts).toEqual([...amounts].sort((a, b) => a - b));
   });
 
-  it('publishes the requested will-contest, trial, deposition, and formal-proof entries', () => {
+  it('is the contested guardianship list, and no longer prices will contests', () => {
     const html = renderToStaticMarkup(<ContestedEventFeeMenu />);
-    expect(html).toContain('Full Will Contest — Pretrial Litigation');
-    expect(html).toContain('Will Contest Trial Preparation and Trial');
+    expect(html).toContain('Contested guardianship starts with $5,000');
+    expect(html).toContain('do not apply to Contested Probate');
+    expect(html).not.toMatch(/Will Contest|Formal Proof of Will|Contested Heirship/);
     expect(html).toContain('Deposition');
-    expect(html).toContain('Formal Proof of Will');
     expect(html).toContain('Contested cases may incur additional flat fees');
     expect(html).toContain('No automatic or duplicate charges');
   });
