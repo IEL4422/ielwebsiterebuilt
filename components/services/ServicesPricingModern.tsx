@@ -111,12 +111,16 @@ const SERVICE_CTAS: Cta[] = [
   { label: 'Book a Consult', href: BOOK, variant: 'ghost' },
 ];
 
+/** Quoted case by case after a consultation (Mary, Dec 21 2026), so its card has no online start. */
+const CONSULT_REQUIRED_ID = 'litigation-of-estate';
+
 /**
  * `priced` puts the price in the main button label (package cards). Small
  * à la carte cards keep the short "Get Started" label so it fits on phones.
  */
 function ctasFor(serviceName: string, { priced = false }: { priced?: boolean } = {}): Cta[] {
   const id = SERVICE_IDS[serviceName];
+  if (id === CONSULT_REQUIRED_ID) return [{ label: 'Book a Consult', href: BOOK, variant: 'ghost' }];
   const label = priced && id ? buyButtonLabel(id, { fallback: 'Get Started' }) : 'Get Started';
   return [
     { label, href: serviceStartHref(serviceName), variant: 'primary' },
@@ -154,7 +158,9 @@ function CardCtas({ ctas, serviceName }: { ctas: Cta[]; serviceName: string }) {
       </div>
       {serviceId && <BuyButtonNotes serviceId={serviceId} />}
       <p className="mt-2 text-center text-[11px] leading-relaxed text-[#6b7782]">
-        Start online without a consultation, or talk with us first—free and no obligation.
+        {serviceId === CONSULT_REQUIRED_ID
+          ? 'A consultation is required before we can quote your fee.'
+          : 'Start online without a consultation, or talk with us first—free and no obligation.'}
       </p>
     </div>
   );
