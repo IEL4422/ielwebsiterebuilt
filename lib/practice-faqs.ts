@@ -1,5 +1,5 @@
 import type { QA } from '@/lib/seo';
-import { PROBATE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_FLAT, GUARDIANSHIP_COMPLIANCE, CONTESTED, CONTESTED_PROBATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, usd, LITIGATION_OF_ESTATE_FEE_NOTE } from '@/lib/pricing';
+import { PROBATE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_FLAT, GUARDIANSHIP_COMPLIANCE, CONTESTED_PROBATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, usd, LITIGATION_OF_ESTATE_FEE_NOTE } from '@/lib/pricing';
 
 /**
  * Answer-first FAQs for the consolidated practice-area pages.
@@ -93,7 +93,7 @@ export const adultGuardianshipFAQs: QA[] = [
   {
     question: 'Is adult guardianship a flat fee?',
     answer:
-      `No. An uncontested adult guardianship of the person and estate is a ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer with hourly billing, including all court filing fees. Bond premiums and court-appointed GAL fees are separate third-party charges. A contested guardianship starts with a ${usd(CONTESTED.guardianshipInitialFlatFee)} flat fee for a defined initial scope and may incur additional flat fees only when listed litigation events actually occur.`,
+      `No. An uncontested adult guardianship of the person and estate is a ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer with hourly billing, including all court filing fees. Bond premiums and court-appointed GAL fees are separate third-party charges. A contested guardianship uses the same ${usd(GUARDIANSHIP_RETAINER.contested)} retainer and hourly rates, and usually takes more time.`,
   },
   {
     question: 'What is the difference between guardianship of the person and guardianship of the estate?',
@@ -131,12 +131,12 @@ export const minorGuardianshipFAQs: QA[] = [
   {
     question: 'How much does minor guardianship cost in Illinois?',
     answer:
-      `Illinois Estate Law charges a ${usd(GUARDIANSHIP_RETAINER.minorUncontested)} retainer with hourly billing for an uncontested minor guardianship. ${GUARDIANSHIP_HOURLY_NOTE} This engagement comes with court filing fees included. The retainer is not a fixed total fee. Illinois eliminated minor-guardianship filing and appearance fees on October 1, 2025, so there is no separate court fee to pass through to you. If the guardianship becomes contested, representation starts with a ${usd(CONTESTED.guardianshipInitialFlatFee)} flat fee for a defined initial scope. Additional flat fees apply only when listed litigation events actually occur.`,
+      `Illinois Estate Law charges a ${usd(GUARDIANSHIP_RETAINER.minorUncontested)} retainer with hourly billing for an uncontested minor guardianship. ${GUARDIANSHIP_HOURLY_NOTE} This engagement comes with court filing fees included. The retainer is not a fixed total fee. Illinois eliminated minor-guardianship filing and appearance fees on October 1, 2025, so there is no separate court fee to pass through to you. If the guardianship becomes contested, the same hourly rates apply and the case usually takes more time.`,
   },
   {
     question: 'What if a parent objects to the guardianship?',
     answer:
-      `If a parent objects or files a competing petition, the guardianship is contested and becomes litigation. It starts with a ${usd(CONTESTED.guardianshipInitialFlatFee)} flat fee for a defined initial scope—not the entire contest. Additional flat fees apply only when listed litigation events actually occur, and the firm explains how the amount already paid applies before contested representation begins.`,
+      `If a parent objects or files a competing petition, the guardianship is contested and becomes litigation. A contested guardianship uses a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing at the same rates. A retainer you already paid keeps being applied to your hourly legal work.`,
   },
   {
     question: 'What is the difference between guardianship and adoption?',

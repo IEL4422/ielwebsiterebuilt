@@ -21,7 +21,7 @@ import BlogNavigation from '@/components/blog/BlogNavigation';
 import RelatedArticles from '@/components/blog/RelatedArticles';
 import BlogContactForm from '@/components/blog/BlogContactForm';
 import { getBlogPost, getAdjacentPosts, getRelatedPosts } from '@/lib/blog-posts-data';
-import { CONTESTED, usd } from '@/lib/pricing';
+import { GUARDIANSHIP_RATES, GUARDIANSHIP_RETAINER, usd } from '@/lib/pricing';
 
 const SLUG = 'what-happens-when-guardianship-is-contested-illinois';
 
@@ -60,12 +60,12 @@ export default function Page() {
     {
       question: 'How much does a contested guardianship cost?',
       answer:
-        `A contested guardianship starts with a ${usd(CONTESTED.guardianshipInitialFlatFee)} flat fee covering a defined initial scope. If specified contested events occur — such as additional motions, discovery, hearings, or trial preparation — additional expenses may apply under the written engagement agreement. Those expenses are conditional and are explained before they are incurred. Third-party costs, including a guardian ad litem fee when applicable, remain separate.`,
+        `Illinois Estate Law handles a contested guardianship on a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing, at ${usd(GUARDIANSHIP_RATES.guardianshipAttorneyHourly)} per attorney hour and ${usd(GUARDIANSHIP_RATES.guardianshipParalegalHourly)} per paralegal hour. The retainer is applied to hourly legal work and is not a fixed total fee. The total depends on how much time the dispute takes, including motions, discovery, hearings, and trial preparation. Third-party costs, including a guardian ad litem fee when applicable, remain separate.`,
     },
     {
       question: 'What happens to my retainer if my guardianship becomes contested?',
       answer:
-        `If a matter accepted as uncontested later becomes contested, a separate contested flat-fee scope applies, starting at ${usd(CONTESTED.guardianshipInitialFlatFee)}. The firm explains in writing how the amount already paid applies. The engagement agreement also identifies defined contested events that may create additional expenses, so those expenses are not treated as automatically required.`,
+        `If a matter accepted as uncontested later becomes contested, the hourly rates stay the same and your retainer keeps being applied to your legal work. The written engagement agreement explains when the retainer has to be replenished. A contested case usually costs more because it takes more time.`,
     },
     {
       question: 'Can a guardian be removed in Illinois?',
@@ -186,7 +186,7 @@ export default function Page() {
                     Once that opposition is on file, the matter stops being a routine court appointment and becomes litigation. That means discovery, a guardian ad litem investigating and reporting to the judge, a physician&apos;s report, and an evidentiary hearing before the court rules.
                   </p>
                   <p className="mb-0 font-['Plus_Jakarta_Sans']">
-                    A contested guardianship starts with a {usd(CONTESTED.guardianshipInitialFlatFee)} flat fee. Because the opposing party may expand the work, defined contested events can create additional expenses under the written engagement. This guide explains the process and fee structure from start to finish.
+                    A contested guardianship uses a {usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing. Because the opposing party can expand the work, the total depends on how much time the dispute takes. This guide explains the process and fee structure from start to finish.
                   </p>
                 </div>
               </div>
@@ -201,7 +201,7 @@ export default function Page() {
                 {[
                   { label: 'An objection, a competing petition, or a removal request', type: 'What Triggers It', color: 'amber' },
                   { label: 'Discovery, a guardian ad litem, and an evidentiary hearing', type: 'What It Becomes', color: 'blue' },
-                  { label: `Starts with a ${usd(CONTESTED.guardianshipInitialFlatFee)} flat fee; defined events may add expense`, type: 'How Fees Work', color: 'green' },
+                  { label: `${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing`, type: 'How Fees Work', color: 'green' },
                 ].map((item, i) => (
                   <div
                     key={i}
@@ -489,11 +489,11 @@ export default function Page() {
             </h2>
 
             <p className="mb-6 font-['Plus_Jakarta_Sans']">
-              Contested guardianship begins with a <strong>{usd(CONTESTED.guardianshipInitialFlatFee)} flat fee</strong> covering a defined initial scope. Because the opposing party may create additional work through motions, discovery, hearings, or trial preparation, the written engagement identifies events that may create additional expenses. Those expenses are conditional rather than automatically required.
+              Contested guardianship uses a <strong>{usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing</strong>, at {usd(GUARDIANSHIP_RATES.guardianshipAttorneyHourly)} per attorney hour and {usd(GUARDIANSHIP_RATES.guardianshipParalegalHourly)} per paralegal hour. The retainer is applied to hourly legal work and is not a fixed total fee. Because the opposing party can create additional work through motions, discovery, hearings, or trial preparation, the total depends on how the dispute unfolds.
             </p>
 
             <p className="mb-6 font-['Plus_Jakarta_Sans']">
-              Third-party costs remain separate from the firm&apos;s fee. The largest is often the <strong>guardian ad litem&apos;s fee</strong>, which the court sets and allocates among the parties, but costs can also include filing fees, deposition transcripts, and an independent evaluation. The firm explains the applicable scope and possible event-based expenses before work begins.
+              Third-party costs remain separate from the firm&apos;s fee. The largest is often the <strong>guardian ad litem&apos;s fee</strong>, which the court sets and allocates among the parties, but costs can also include filing fees, deposition transcripts, and an independent evaluation. The firm explains the rates and anticipated costs before work begins.
             </p>
 
             <div className="bg-[#33414E] rounded-xl p-8 my-10 text-white">
@@ -501,7 +501,7 @@ export default function Page() {
                 Facing a Contested Guardianship?
               </h3>
               <p className="text-white/80 mb-5 text-sm font-['Plus_Jakarta_Sans'] leading-relaxed">
-                Illinois Estate Law helps Chicago-area families navigate contested guardianships — from objections and competing petitions to removal and surcharge claims. We explain the initial flat-fee scope and any conditional event-based expenses before you commit.
+                Illinois Estate Law helps Chicago-area families navigate contested guardianships — from objections and competing petitions to removal and surcharge claims. We explain the retainer, hourly rates and anticipated costs before you commit.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
@@ -525,7 +525,7 @@ export default function Page() {
               <Link href="/guardianship/#contested" className="text-[#4a708b] hover:underline font-medium font-['Plus_Jakarta_Sans']">
                 contested guardianship page
               </Link>
-              . The important takeaway is that the initial flat fee covers a defined scope, while specified litigation events may create additional expenses under the written agreement.
+              . The important takeaway is that the retainer is a starting deposit applied to hourly work, not a cap on the cost of the case.
             </p>
 
             {/* 8. Flat to Contested */}
@@ -538,23 +538,23 @@ export default function Page() {
             </p>
 
             <p className="mb-6 font-['Plus_Jakarta_Sans']">
-              If a matter accepted as uncontested later becomes contested, the firm provides a <strong>separate contested flat-fee scope</strong>. It explains in writing how the amount already paid applies before contested representation begins. Defined contested events may create additional expenses under the engagement agreement, but those expenses are not automatically required.
+              If a matter accepted as uncontested later becomes contested, <strong>the hourly rates stay the same</strong> and your retainer keeps being applied to your legal work. The written engagement agreement explains when the retainer has to be replenished. A contested case usually costs more because it takes more time.
             </p>
 
             <div className="bg-green-50 border-l-4 border-green-500 p-5 my-8 rounded-r-lg">
               <div className="flex items-start gap-3">
                 <ShieldCheck className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-green-800 mb-1 font-['Plus_Jakarta_Sans']">The scope is explained in writing</p>
+                  <p className="font-semibold text-green-800 mb-1 font-['Plus_Jakarta_Sans']">The billing is explained in writing</p>
                   <p className="text-green-700 text-sm font-['Plus_Jakarta_Sans'] leading-relaxed">
-                    Before contested representation begins, the firm explains how the amount already paid applies, what the initial contested flat fee covers, and which defined events could create additional expenses.
+                    The engagement agreement states the hourly rates, how the retainer is applied, and when it has to be replenished.
                   </p>
                 </div>
               </div>
             </div>
 
             <p className="mb-6 font-['Plus_Jakarta_Sans']">
-              None of this is a surprise, either. We explain the conversion <strong>up front</strong> and write it directly into the engagement agreement, so you know before you ever sign exactly how a flat fee will be treated if the matter becomes contested. The goal is simple: to make sure a change in the nature of your case never becomes a change you did not see coming.
+              None of this is a surprise, either. We explain the billing <strong>up front</strong> and write it directly into the engagement agreement, so you know before you ever sign how your retainer is used if the matter becomes contested. The goal is simple: to make sure a change in the nature of your case never becomes a change you did not see coming.
             </p>
 
             {/* 9. Protecting Your Family */}
@@ -576,7 +576,7 @@ export default function Page() {
                     'Relatives can fight over who should serve',
                     'The process becomes public litigation',
                     'Discovery, a GAL, and a hearing all take time',
-                    'Defined litigation events may create additional expenses',
+                    'More motions, discovery and hearings mean more hourly fees',
                     'Family relationships are strained for years',
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-2">

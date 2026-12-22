@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ServicesPricingModern } from '@/components/services/ServicesPricingModern'
-import { ContestedEventFeeMenu } from '@/components/services/ContestedEventFeeMenu'
 import { LunacalBookingEmbed } from '@/components/services/LunacalBookingEmbed'
-import { A_LA_CARTE, CONTESTED, CONTESTED_EVENT_FEES, DISPUTED_PROBATE_FEE_NOTE, usd } from '@/lib/pricing'
+import { A_LA_CARTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, DISPUTED_PROBATE_FEE_NOTE, usd } from '@/lib/pricing'
 
 export const metadata: Metadata = {
   title: 'Illinois Estate Planning, POA & Probate Prices',
@@ -55,7 +54,7 @@ const faqSchema = {
       "name": "What Are the Costs Associated With Your Services?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": `Concrete prices are published on this page. ${DISPUTED_PROBATE_FEE_NOTE} Contested guardianship starts with ${usd(CONTESTED.guardianshipInitialFlatFee)} for a defined initial scope—not the entire contest—and additional flat fees apply only when listed litigation events actually occur.`
+        "text": `Concrete prices are published on this page. ${DISPUTED_PROBATE_FEE_NOTE} ${CONTESTED_GUARDIANSHIP_FEE_NOTE}`
       }
     },
     {
@@ -197,37 +196,12 @@ const faqSchema = {
   ]
 }
 
-const contestedFeeSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'Illinois Estate Law contested guardianship event-based flat fees',
-  description: 'Additional flat fees that apply only when the listed litigation event actually occurs.',
-  itemListOrder: 'https://schema.org/ItemListOrderAscending',
-  numberOfItems: CONTESTED_EVENT_FEES.length,
-  itemListElement: CONTESTED_EVENT_FEES.map((fee, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    item: {
-      '@type': 'Offer',
-      name: fee.label,
-      description: fee.trigger,
-      price: fee.amount,
-      priceCurrency: 'USD',
-      url: `https://www.illinoisestatelaw.com/services-pricing/#contested-event-fees`,
-    },
-  })),
-}
-
 export default function ServicesPage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contestedFeeSchema) }}
       />
       {/* Modernized services & pricing hero */}
       <div className="bg-gradient-to-b from-[#F6F9FC] to-white">
@@ -257,8 +231,6 @@ export default function ServicesPage() {
       </div>
 
       <ServicesPricingModern />
-
-      <ContestedEventFeeMenu />
 
       <div className="container mx-auto px-5 max-w-[1240px] pb-[60px] sm:px-4">
         <h2 className="font-['Plus_Jakarta_Sans'] font-bold text-[40px] text-[#2d3e50] mb-8 sm:text-[28px] sm:mb-6">
@@ -298,7 +270,7 @@ export default function ServicesPage() {
               </svg>
             </summary>
             <div className="pb-4 text-[#2d3e50]">
-              <p>Concrete prices are published on this page. {DISPUTED_PROBATE_FEE_NOTE} Contested guardianship starts with {usd(CONTESTED.guardianshipInitialFlatFee)} for a defined initial scope, and additional flat fees apply only when a listed litigation event actually occurs. See the contested guardianship fee list above.</p>
+              <p>Concrete prices are published on this page. {DISPUTED_PROBATE_FEE_NOTE} {CONTESTED_GUARDIANSHIP_FEE_NOTE}</p>
             </div>
           </details>
 

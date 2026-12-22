@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { CONTESTED, CONTESTED_EVENT_FEES, CONTESTED_FEE_NOTE, CONTESTED_PROBATE_FEE_NOTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, DISPUTED_PROBATE_FEE_NOTE, LITIGATION_OF_ESTATE_FEE_NOTE, PROBATE, usd } from '../lib/pricing';
+import { CONTESTED_FEE_NOTE, CONTESTED_PROBATE_FEE_NOTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, DISPUTED_PROBATE_FEE_NOTE, GUARDIANSHIP_RETAINER, LITIGATION_OF_ESTATE_FEE_NOTE, PROBATE, usd } from '../lib/pricing';
 import { hasOnlineDiscount, packagePriceText } from '../lib/online-signup';
 import { buyHref, portalHandoffUrl } from '../lib/portal-handoff';
 import { RESULT_RULES, recommend } from '../lib/service-quiz';
@@ -28,24 +28,17 @@ describe('prospective probate base pricing', () => {
     expect(PROBATE.largeEstateBase).toBe(5000);
     expect(PROBATE.largeEstatePercent).toBe(0.5);
     expect(PROBATE.largeEstateThreshold).toBe(4000000);
-    expect(CONTESTED.guardianshipInitialFlatFee).toBe(5000);
-    expect(guardianshipServices.find(service => service.id === 'contested-guardianship')?.pricingLabel).toBe('Starts with $5,000');
+    expect(GUARDIANSHIP_RETAINER.contested).toBe(5000);
+    expect(guardianshipServices.find(service => service.id === 'contested-guardianship')?.pricingLabel).toBe('$5,000 retainer; hourly billing');
   });
 
-  it('keeps the contested guardianship event amounts, and no will or estate event fees', () => {
-    expect(CONTESTED_EVENT_FEES.map(fee => [fee.id, fee.amount])).toEqual([
-      ['subpoena', 750], ['nonroutine-unopposed-motion', 1250], ['discovery-citation', 3500],
-      ['deposition', 3500], ['contested-motion', 3500], ['mediation', 3500],
-      ['initial-contested-scope', 5000], ['written-discovery', 5000], ['extended-expert-deposition', 5000],
-      ['dispositive-motion', 5000], ['evidentiary-hearing', 5000],
-      ['asset-recovery-title-citation', 20000], ['fiduciary-removal-surcharge', 25000],
-    ]);
+  it('states one fee for contested probate and hourly billing for contested guardianship', () => {
     for (const note of [CONTESTED_PROBATE_FEE_NOTE, DISPUTED_PROBATE_FEE_NOTE, CONTESTED_FEE_NOTE]) {
       expect(note).toContain('$6,250 flat fee that includes negotiation with heirs and other attorneys');
       expect(note).not.toContain('$5,500');
     }
     expect(LITIGATION_OF_ESTATE_FEE_NOTE).toContain('case by case basis');
-    expect(CONTESTED_GUARDIANSHIP_FEE_NOTE).toContain('$5,000');
+    expect(CONTESTED_GUARDIANSHIP_FEE_NOTE).toContain('$5,000 retainer with hourly billing, at $375 per attorney hour and $175 per paralegal hour');
   });
 
   it('sells Contested Probate online but sends Litigation of Estate and any quiz dispute to a consultation', () => {
@@ -76,7 +69,7 @@ describe('prospective probate base pricing', () => {
     expect(sheet).toMatch(/Contested Probate<\/div>[\s\S]*?<td class="price">\$6,250<\/td>/);
     expect(sheet).toMatch(/Litigation of Estate<\/div>[\s\S]*?<td class="price">Varies<\/td>/);
     for (const text of [sheet, source('public/llms.txt')]) expect(text).not.toContain('$5,500');
-    expect(sheet).toMatch(/Contested Guardianship<\/div>[\s\S]*?Starts with \$5,000/);
+    expect(sheet).toMatch(/Contested Guardianship<\/div>[\s\S]*?<td class="price">\$5,000<span class="price-note">retainer; hourly billing/);
     expect(source('public/llms.txt')).toContain('**$5,000** Standard Probate');
   });
 });

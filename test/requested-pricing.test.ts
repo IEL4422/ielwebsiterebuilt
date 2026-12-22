@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { guardianshipServices, probatePackages, trustAdministrationServices } from '@/lib/services-data';
-import { GUARDIANSHIP_HOURLY_NOTE } from '@/lib/pricing';
+import { CONTESTED_GUARDIANSHIP_FEE_NOTE, GUARDIANSHIP_HOURLY_NOTE } from '@/lib/pricing';
 import { adultGuardianshipFAQs, minorGuardianshipFAQs } from '@/lib/practice-faqs';
 
 describe('requested service pricing', () => {
   it('routes guardianship retainers to review without representing them as fixed purchase prices', () => {
-    for (const id of ['adult-guardianship', 'minor-guardianship', 'emergency-temporary-adult-guardianship']) {
+    for (const id of ['adult-guardianship', 'minor-guardianship', 'emergency-temporary-adult-guardianship', 'contested-guardianship']) {
       const service = guardianshipServices.find(service => service.id === id)!;
       expect(service.fixedPrice).toBeUndefined();
       expect(service.requiresConsultation).toBe(true);
-      expect(service.note).toContain(GUARDIANSHIP_HOURLY_NOTE);
+      expect(service.note).toContain(id === 'contested-guardianship' ? CONTESTED_GUARDIANSHIP_FEE_NOTE : GUARDIANSHIP_HOURLY_NOTE);
       expect(service.pricingLabel).toContain('$5,000 retainer; hourly billing');
     }
   });
@@ -32,7 +32,7 @@ describe('requested service pricing', () => {
     }
     const sheet = readFileSync('public/pricing-sheet.html', 'utf8');
     expect(sheet).toContain('Medicaid Asset Protection Trust');
-    expect(sheet.match(/retainer; hourly billing/g)).toHaveLength(2);
+    expect(sheet.match(/retainer; hourly billing/g)).toHaveLength(3);
     expect(sheet).not.toContain('Flat fee includes the firm');
   });
 });

@@ -3,7 +3,7 @@ import { ArrowRight, Brain, Building2, CircleAlert, CircleCheck, Clock3, HeartPu
 import { FAQAccordion } from '@/components/geo/FAQAccordion';
 import { LegalServiceDepthGuide } from '@/components/seo/LegalServiceDepthGuide';
 import { InnerPageHero } from '@/components/layout/InnerPageHero';
-import { CONTESTED, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_FLAT, usd } from '@/lib/pricing';
+import { EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_FLAT, usd } from '@/lib/pricing';
 import { adultGuardianshipFAQs } from '@/lib/practice-faqs';
 
 const standardFee = GUARDIANSHIP_RETAINER.adultUncontested;
@@ -114,7 +114,7 @@ export default function AdultGuardianshipLawyerPage() {
 
           <div className="mt-6 rounded-2xl border border-[#DCE5ED] bg-[#F6F9FC] p-6">
             <h3 className="text-lg font-bold text-[#33414E]">If the matter becomes contested</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">An objection, competing petition, or dispute over the proposed guardian changes the case into contested litigation. Contested representation starts with a {usd(CONTESTED.guardianshipInitialFlatFee)} flat fee for a defined initial scope—not the entire contest. Additional flat fees apply only when listed litigation events actually occur.</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">An objection, competing petition, or dispute over the proposed guardian changes the case into contested litigation. The case stays on the same hourly rates, billed against the {usd(GUARDIANSHIP_RETAINER.contested)} retainer, and usually takes more time.</p>
           </div>
         </div>
       </section>

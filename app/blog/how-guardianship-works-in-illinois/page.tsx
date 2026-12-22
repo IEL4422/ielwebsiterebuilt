@@ -21,7 +21,7 @@ import BlogNavigation from '@/components/blog/BlogNavigation';
 import RelatedArticles from '@/components/blog/RelatedArticles';
 import BlogContactForm from '@/components/blog/BlogContactForm';
 import { getBlogPost, getAdjacentPosts, getRelatedPosts } from '@/lib/blog-posts-data';
-import { CONTESTED, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_FLAT, usd } from '@/lib/pricing';
+import { EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_FLAT, usd } from '@/lib/pricing';
 
 const SLUG = 'how-guardianship-works-in-illinois';
 
@@ -64,7 +64,7 @@ export default function Page() {
     {
       question: 'How much does guardianship cost in Illinois?',
       answer:
-        `Illinois Estate Law requires a ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer with hourly billing for an uncontested adult guardianship and a ${usd(GUARDIANSHIP_RETAINER.minorUncontested)} retainer with hourly billing for an uncontested minor guardianship. All court filing fees are included. Bond premiums and court-appointed guardian ad litem fees are separate third-party charges. If temporary emergency authority is needed in addition to the full adult case, the emergency add-on is ${usd(GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)}, for a ${usd(GUARDIANSHIP_RETAINER.adultUncontested + GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)} initial retainer plus add-on (not a fixed total fee). ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} A contested guardianship starts with a ${usd(CONTESTED.guardianshipInitialFlatFee)} flat fee; defined contested events may create additional expenses under the written engagement agreement. For details, see our ` +
+        `Illinois Estate Law requires a ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer with hourly billing for an uncontested adult guardianship and a ${usd(GUARDIANSHIP_RETAINER.minorUncontested)} retainer with hourly billing for an uncontested minor guardianship. All court filing fees are included. Bond premiums and court-appointed guardian ad litem fees are separate third-party charges. If temporary emergency authority is needed in addition to the full adult case, the emergency add-on is ${usd(GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)}, for a ${usd(GUARDIANSHIP_RETAINER.adultUncontested + GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)} initial retainer plus add-on (not a fixed total fee). ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} A contested guardianship also uses a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing. For details, see our ` +
         'guardianship page or book a consultation.',
     },
     {

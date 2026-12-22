@@ -7,24 +7,24 @@
  * schema block, llms.txt entry, county page, comparison table, portal surface,
  * or CSA may hardcode a dollar figure. They all import from this file.
  *
- * Current requested pricing: adult and minor guardianship use a $5,000 retainer
- * with hourly billing. Three base probate packages (Mary 2026-12-21): Standard
+ * Current requested pricing: every standalone guardianship, adult or minor,
+ * contested or uncontested, uses a $5,000 retainer with hourly billing (Mary
+ * 2026-12-22). Three base probate packages (Mary 2026-12-21): Standard
  * Probate $5,000; Contested Probate $6,250, including negotiation with heirs and
  * other attorneys; Litigation of Estate varies (consultation required, quoted on a
  * case by case basis). The large-estate base remains $5,000.
  * Probate + Guardianship (uncontested probate plus an uncontested minor or adult
  * guardianship for an heir) is a $7,500 flat fee.
- * Trust Administration Consulting is $3,500 per year. The public event fees apply
- * to contested guardianship only; contested probate has no event fees.
+ * Trust Administration Consulting is $3,500 per year. There are no event fees.
  * The retainer is not a fixed total fee. Rates and replenishment terms belong
  * in the written engagement; no statewide hourly-billing mandate is asserted.
  */
 
-export type BillingModel = 'flat_all_inclusive' | 'flat_staged' | 'flat_annual';
+export type BillingModel = 'flat_all_inclusive' | 'hourly_retainer' | 'flat_annual';
 
 export const BILLING_MODEL_LABEL: Record<BillingModel, string> = {
   flat_all_inclusive: 'Fixed legal fee (listed third-party costs excluded)',
-  flat_staged: 'Starts with a flat fee (additional event-based flat fees may apply)',
+  hourly_retainer: 'Retainer with hourly billing',
   flat_annual: 'Flat annual fee',
 };
 
@@ -38,7 +38,7 @@ export const BILLING_MODEL_LABEL: Record<BillingModel, string> = {
 export const RATES = {
   /**
    * Retained for historical compatibility with internal code and tests. Public
-   * contested-package copy must use CONTESTED and CONTESTED_FEE_NOTE below.
+   * guardianship copy must use GUARDIANSHIP_RATES below.
    */
   attorneyHourly: 425,
   /** Confirmed 2026-08-06 (StaffPortal PR #345) and unchanged. */
@@ -47,7 +47,7 @@ export const RATES = {
 
 /**
  * Legacy compatibility aliases. Do not use these values in public package copy;
- * use CONTESTED below, which reflects the firm's staged flat-fee model.
+ * use GUARDIANSHIP_RETAINER and PROBATE below.
  */
 export const RETAINERS = {
   /** Contested guardianship — competing petition, objection, removal. */
@@ -55,51 +55,6 @@ export const RETAINERS = {
   /** Historical contested-probate retainer. Contested Probate is now PROBATE.contestedProbateFlatFee. */
   contestedProbate: 5000,
 } as const;
-
-/** Public contested-guardianship pricing. Contested Probate is PROBATE.contestedProbateFlatFee. */
-export const CONTESTED = {
-  guardianshipInitialFlatFee: 5000,
-} as const;
-
-export type ContestedEventFee = {
-  id: string;
-  label: string;
-  amount: number;
-  unit?: string;
-  trigger: string;
-};
-
-/**
- * Public additional flat fees for contested guardianships, ordered from least to
- * most expensive. They do not apply to Contested Probate (one $6,250 flat fee) or
- * Litigation of Estate (quoted case by case). A listed fee is triggered by the event described; it is not charged
- * merely because a case is contested and is not stacked on work already included
- * in a broader accepted phase.
- */
-export const CONTESTED_EVENT_FEES: readonly ContestedEventFee[] = [
-  { id: 'subpoena', label: 'Subpoena', amount: 750, unit: 'per recipient', trigger: 'A subpoena is prepared and issued.' },
-  { id: 'nonroutine-unopposed-motion', label: 'Nonroutine Unopposed Motion', amount: 1250, trigger: 'A substantive motion is required and no party opposes it.' },
-  { id: 'discovery-citation', label: 'Discovery Citation', amount: 3500, unit: 'per respondent', trigger: 'A citation proceeding is initiated against a person or institution.' },
-  { id: 'deposition', label: 'Deposition', amount: 3500, unit: 'per deposition', trigger: 'Preparation and attendance for one deposition lasting up to four hours.' },
-  { id: 'contested-motion', label: 'Contested Motion', amount: 3500, trigger: 'Briefing and argument are required on a contested, non-dispositive motion.' },
-  { id: 'mediation', label: 'Mediation', amount: 3500, trigger: 'Preparation for and attendance at one mediation session; mediator fees are separate.' },
-  { id: 'initial-contested-scope', label: 'Initial Contested Matter Scope', amount: 5000, trigger: 'Contested representation begins. Covers initial review, appearance, strategy, and case planning—not the entire contest.' },
-  { id: 'written-discovery', label: 'Written Discovery Phase', amount: 5000, trigger: 'Interrogatories, document requests, or requests to admit are served or answered.' },
-  { id: 'extended-expert-deposition', label: 'Extended or Expert Deposition', amount: 5000, unit: 'per deposition', trigger: 'A deposition exceeds four hours or involves an expert witness; expert fees are separate.' },
-  { id: 'dispositive-motion', label: 'Dispositive Motion', amount: 5000, trigger: 'A motion to dismiss, summary judgment motion, or comparable case-dispositive motion is prepared or defended.' },
-  { id: 'evidentiary-hearing', label: 'Evidentiary Hearing', amount: 5000, unit: 'per hearing day', trigger: 'Witness testimony or evidence is presented outside the final trial.' },
-  { id: 'asset-recovery-title-citation', label: 'Asset Recovery or Title Citation', amount: 20000, trigger: 'Litigation is required to recover the ward’s property or determine title.' },
-  { id: 'fiduciary-removal-surcharge', label: 'Fiduciary Removal or Surcharge', amount: 25000, trigger: 'Removal, breach-of-duty, or surcharge litigation begins.' },
-] as const;
-
-export const CONTESTED_CUSTOM_FEE = {
-  label: 'Appeal',
-  price: 'Individually quoted flat fee',
-  trigger: 'A notice of appeal is filed or appellate representation is requested.',
-} as const;
-
-export const CONTESTED_GUARDIANSHIP_FEE_NOTE =
-  'Starts with a $5,000 flat fee for the initial contested scope—not the entire contest. Contested cases may incur additional flat fees only when listed litigation events actually occur. Each additional scope and fee is explained in writing before it is incurred.';
 
 /** Legacy compatibility values. Not part of the public contested-package offer. */
 export const RETAINER_FLOORS = {
@@ -111,9 +66,11 @@ export const RETAINER_FLOORS = {
 export const GUARDIANSHIP_RETAINER = {
   adultUncontested: 5000,
   minorUncontested: 5000,
+  /** Objection, competing petition or guardian removal, adult or minor. */
+  contested: 5000,
 } as const;
 
-/** Rates for new hourly adult and minor guardianship engagements only (Mary, Dec 22 2026). */
+/** Rates for new hourly guardianship engagements only, contested or not (Mary, Dec 22 2026). */
 export const GUARDIANSHIP_RATES = {
   guardianshipAttorneyHourly: 375,
   guardianshipParalegalHourly: 175,
@@ -122,12 +79,13 @@ export const GUARDIANSHIP_RATES = {
 export const GUARDIANSHIP_HOURLY_NOTE =
   `New hourly adult and minor guardianship engagements are billed at ${usd(GUARDIANSHIP_RATES.guardianshipAttorneyHourly)} per attorney hour and ${usd(GUARDIANSHIP_RATES.guardianshipParalegalHourly)} per paralegal hour. Existing signed engagements are honored.`;
 
-/** Existing discrete guardianship fees; emergency add-on policy needs review. */
+export const CONTESTED_GUARDIANSHIP_FEE_NOTE =
+  `Contested guardianship uses a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing, at ${usd(GUARDIANSHIP_RATES.guardianshipAttorneyHourly)} per attorney hour and ${usd(GUARDIANSHIP_RATES.guardianshipParalegalHourly)} per paralegal hour. The retainer is applied to hourly legal work and is not a fixed total fee. Existing signed engagements are honored.`;
+
+/** Emergency amount added to the retainer. Interim petitions and terminations are billed hourly. */
 export const GUARDIANSHIP_FLAT = {
   /** Priority temporary-guardianship petition and hearing added to a full adult guardianship. */
   emergencyTemporaryAddOn: 2500,
-  interimPetition: 1500,
-  terminationUncontested: 2000,
 } as const;
 
 /** Public timing promise for the emergency/rush adult-guardianship package. */
@@ -209,7 +167,7 @@ export const DISPUTED_PROBATE_FEE_NOTE =
 
 /** Mixed-practice surfaces must distinguish probate from guardianship. */
 export const CONTESTED_FEE_NOTE =
-  `${DISPUTED_PROBATE_FEE_NOTE} Contested guardianship starts with ${usd(CONTESTED.guardianshipInitialFlatFee)} for a defined initial scope, and additional flat fees apply only when listed litigation events occur and are explained in writing before they are incurred.`;
+  `${DISPUTED_PROBATE_FEE_NOTE} ${CONTESTED_GUARDIANSHIP_FEE_NOTE}`;
 
 /** Estate planning — unchanged, live and approved. */
 export const ESTATE_PLANNING = {
@@ -277,8 +235,8 @@ export const BUSINESS = {
 
 /**
  * The conversion clause. Required in every uncontested guardianship engagement
- * (adult and minor, billed hourly). If anyone objects, the matter moves to
- * a separate contested-matter scope beginning with the contested flat fee.
+ * (adult and minor, billed hourly). If anyone objects, the matter becomes
+ * contested and stays on the same retainer and hourly rates.
  *
  * NOTE: this protects against a FORMAL objection or competing petition — the
  * event that moves an uncontested matter into contested litigation.
@@ -286,8 +244,8 @@ export const BUSINESS = {
 export const CONVERSION_CLAUSE =
   'This hourly engagement covers an uncontested proceeding. If any person files an objection, ' +
   'an appearance in opposition, or a competing petition, the matter becomes contested. ' +
-  'Contested representation starts with a $5,000 flat fee for a defined initial scope. If listed litigation events occur, ' +
-  'additional flat fees may apply under the written engagement agreement and will be explained before they are incurred.';
+  'Contested guardianship is billed at the same hourly rates against the retainer, so a contested case usually costs more ' +
+  'because it takes more time.';
 
 /** Court-approval disclosure. 755 ILCS 5/27-2; ISBA Ethics Op. 13-01. */
 export const COURT_APPROVAL_DISCLOSURE =
@@ -309,15 +267,14 @@ export function hourly(n: number): string {
 export function usdRange(low: number, high: number): string {
   return `${usd(low)}–${usd(high)}`;
 }
-/** Standard contested-matter pricing label. */
+/** Standard hourly-matter pricing label. */
 export function retainerLabel(retainer: number): string {
-  return `Starts with a ${usd(retainer)} flat fee`;
+  return `${usd(retainer)} retainer; hourly billing`;
 }
 
 /**
- * PAYMENT ROUTING. Standard flat-fee matters use Stripe. Staged contested
- * matters retain the firm's existing LawPay routing until the intake and
- * accounting policy is updated separately.
+ * PAYMENT ROUTING. Flat-fee matters use Stripe. Hourly guardianship retainers
+ * go to the client trust account through LawPay.
  */
 export const PAYMENT_METHOD = {
   lawpay_trust: 'Paid via LawPay (client trust)',
@@ -325,15 +282,14 @@ export const PAYMENT_METHOD = {
 } as const;
 export type PaymentMethod = keyof typeof PAYMENT_METHOD;
 
-/** Staged contested matter -> LawPay; other flat models -> Stripe. */
+/** Hourly retainer -> LawPay trust; flat models -> Stripe. */
 export function paymentMethodFor(billingModel: BillingModel): PaymentMethod {
-  return billingModel === 'flat_staged' ? 'lawpay_trust' : 'stripe';
+  return billingModel === 'hourly_retainer' ? 'lawpay_trust' : 'stripe';
 }
 
 export const PRICING = {
   RATES,
   RETAINERS,
-  CONTESTED,
   RETAINER_FLOORS,
   GUARDIANSHIP_RETAINER,
   GUARDIANSHIP_RATES,

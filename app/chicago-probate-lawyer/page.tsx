@@ -10,7 +10,7 @@ import RelatedServices from '@/components/services/RelatedServices';
 import { InnerPageHero } from '@/components/layout/InnerPageHero';
 import { ServiceCard } from '@/components/geo/ServiceCard';
 import { FAQAccordion } from '@/components/geo/FAQAccordion';
-import { CONTESTED, CONTESTED_PROBATE_FEE_NOTE, PROBATE, usd } from '@/lib/pricing';
+import { CONTESTED_PROBATE_FEE_NOTE, PROBATE, usd } from '@/lib/pricing';
 import { buyButtonLabel } from '@/lib/online-signup';
 import { PortalHandoffLink } from '@/components/ui/PortalHandoffLink';
 import { buyHref } from '@/lib/portal-handoff';
