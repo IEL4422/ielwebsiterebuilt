@@ -115,7 +115,7 @@ const estatePlanningAddOns = [
     name: 'Annual Maintenance Membership',
     price: ESTATE_PLANNING.annualReviewMembership,
     isSubscription: true,
-    description: 'Annual attorney review meeting and up to two simple document amendments each year.'
+    description: 'Annual attorney review meeting and one limited trust amendment each year, notarization included.'
   }
 ];
 
@@ -305,10 +305,10 @@ export const estatePlanningPackages: Service[] = [
     standardizedCaseType: 'Estate Planning',
     standardizedServiceName: 'Annual Review Membership',
     fixedPrice: ESTATE_PLANNING.annualReviewMembership,
-    description: 'Annual review meeting to ensure your estate plan stays current, plus up to two simple amendments to existing documents during the membership year.',
+    description: 'Annual review meeting to ensure your estate plan stays current, plus one limited trust amendment during the membership year, notarization included.',
     includes: [
       'Annual review meeting with attorney',
-      'Up to two simple amendments to existing estate planning documents',
+      'One limited trust amendment each year, notarization included',
       'Priority scheduling',
       'Phone and email support',
       'Document storage and access'

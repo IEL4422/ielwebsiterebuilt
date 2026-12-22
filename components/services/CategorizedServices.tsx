@@ -240,7 +240,7 @@ export function CategorizedServices({
           description: 'One year of plan-maintenance support with a defined amendment allowance.',
           includes: [
             'Annual attorney review meeting',
-            'Up to two simple amendments to existing documents',
+            'One limited trust amendment each year, notarization included',
             'Priority scheduling and document storage'
           ],
           note: 'New planning strategies or replacement documents require a separate fixed-fee service.'
