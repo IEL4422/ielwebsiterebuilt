@@ -151,7 +151,7 @@ export const serviceCategories: ServiceCategory[] = [
         fixedPrice: ESTATE_PLANNING.annualReviewMembership,
         includes: [
           'Annual attorney review meeting',
-          'Up to two simple amendments to existing documents',
+          'One limited trust amendment each year, notarization included',
           'Priority scheduling and document storage'
         ],
         note: 'Covers one membership year. New planning strategies or replacement documents require a separate fixed-fee service.'
