@@ -154,11 +154,11 @@ const answers: Answer[] = [
   {
     question: 'How much does adult guardianship cost at Illinois Estate Law?',
     short:
-      'Uncontested adult and minor guardianship require a $5,000 retainer with hourly billing. The existing emergency temporary-guardianship add-on is $2,500, for $7,500 initially, not a fixed total fee.',
+      'Adult and minor guardianship, including emergency cases, require a $3,500 retainer with hourly billing. The retainer is not a fixed total fee.',
     detail: [
       'Legal work is billed hourly against the retainer; court filing fees are included. Surety-bond premiums and court-appointed guardian ad litem fees are third-party expenses and are not included.',
       'The emergency package includes filing of the emergency motion and temporary-guardianship petition during the same calendar week when purchased by Tuesday. The court—not the firm—controls the hearing date and decides whether temporary relief is granted.',
-      'A contested adult or minor guardianship also uses a $5,000 retainer with hourly billing at the same rates. It usually costs more because it takes more time.',
+      'A contested adult or minor guardianship also uses a $3,500 retainer with hourly billing at the same rates. It usually costs more because it takes more time.',
     ],
     links: [
       { label: 'Adult and emergency guardianship', href: '/adult-guardianship-lawyer/' },

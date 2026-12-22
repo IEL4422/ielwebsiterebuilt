@@ -8,8 +8,8 @@
  * or CSA may hardcode a dollar figure. They all import from this file.
  *
  * Current requested pricing: every standalone guardianship, adult or minor,
- * contested or uncontested, uses a $5,000 retainer with hourly billing (Mary
- * 2026-12-22). Three base probate packages (Mary 2026-12-21): Standard
+ * contested, uncontested or emergency, uses a $3,500 retainer with hourly billing,
+ * replenished to $3,500 when the balance reaches $1,500 (Mary 2026-12-22). Three base probate packages (Mary 2026-12-21): Standard
  * Probate $5,000; Contested Probate $6,250, including negotiation with heirs and
  * other attorneys; Litigation of Estate varies (consultation required, quoted on a
  * case by case basis). The large-estate base remains $5,000.
@@ -64,10 +64,12 @@ export const RETAINER_FLOORS = {
 
 /** Adult and minor guardianship retainers; hourly billing, not fixed total fees. */
 export const GUARDIANSHIP_RETAINER = {
-  adultUncontested: 5000,
-  minorUncontested: 5000,
+  adultUncontested: 3500,
+  minorUncontested: 3500,
   /** Objection, competing petition or guardian removal, adult or minor. */
-  contested: 5000,
+  contested: 3500,
+  /** The client replenishes back to the full retainer when the balance reaches this. */
+  replenishAt: 1500,
 } as const;
 
 /** Rates for new hourly guardianship engagements only, contested or not (Mary, Dec 22 2026). */
@@ -77,16 +79,10 @@ export const GUARDIANSHIP_RATES = {
 } as const;
 
 export const GUARDIANSHIP_HOURLY_NOTE =
-  `New hourly adult and minor guardianship engagements are billed at ${usd(GUARDIANSHIP_RATES.guardianshipAttorneyHourly)} per attorney hour and ${usd(GUARDIANSHIP_RATES.guardianshipParalegalHourly)} per paralegal hour. Existing signed engagements are honored.`;
+  `New hourly adult and minor guardianship engagements are billed at ${usd(GUARDIANSHIP_RATES.guardianshipAttorneyHourly)} per attorney hour and ${usd(GUARDIANSHIP_RATES.guardianshipParalegalHourly)} per paralegal hour. When the retainer balance reaches ${usd(GUARDIANSHIP_RETAINER.replenishAt)}, it is replenished to ${usd(GUARDIANSHIP_RETAINER.adultUncontested)}. Existing signed engagements are honored.`;
 
 export const CONTESTED_GUARDIANSHIP_FEE_NOTE =
-  `Contested guardianship uses a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing, at ${usd(GUARDIANSHIP_RATES.guardianshipAttorneyHourly)} per attorney hour and ${usd(GUARDIANSHIP_RATES.guardianshipParalegalHourly)} per paralegal hour. The retainer is applied to hourly legal work and is not a fixed total fee. Existing signed engagements are honored.`;
-
-/** Emergency amount added to the retainer. Interim petitions and terminations are billed hourly. */
-export const GUARDIANSHIP_FLAT = {
-  /** Priority temporary-guardianship petition and hearing added to a full adult guardianship. */
-  emergencyTemporaryAddOn: 2500,
-} as const;
+  `Contested guardianship uses a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing, at ${usd(GUARDIANSHIP_RATES.guardianshipAttorneyHourly)} per attorney hour and ${usd(GUARDIANSHIP_RATES.guardianshipParalegalHourly)} per paralegal hour. The retainer is applied to hourly legal work and is not a fixed total fee. When the balance reaches ${usd(GUARDIANSHIP_RETAINER.replenishAt)}, it is replenished to ${usd(GUARDIANSHIP_RETAINER.contested)}. Existing signed engagements are honored.`;
 
 /** Public timing promise for the emergency/rush adult-guardianship package. */
 export const EMERGENCY_GUARDIANSHIP_FILING_TIMELINE =
@@ -293,7 +289,6 @@ export const PRICING = {
   RETAINER_FLOORS,
   GUARDIANSHIP_RETAINER,
   GUARDIANSHIP_RATES,
-  GUARDIANSHIP_FLAT,
   GUARDIANSHIP_COMPLIANCE,
   GUARDIANSHIP_COSTS,
   PROBATE,

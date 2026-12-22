@@ -59,7 +59,7 @@ export default function Page() {
     {
       question: 'Does adult guardianship cost more than minor guardianship in Illinois?',
       answer:
-        `No — Illinois Estate Law charges the same $5,000 retainer with hourly billing for an uncontested adult guardianship and an uncontested minor guardianship, even though an adult case involves more built-in work. Adult guardianship requires a physician's report, personal service, and usually a guardian ad litem investigation. Because that scope is known up front, both are handled for a retainer applied to hourly legal work, not a fixed total fee. A contested matter uses the same ${usd(GUARDIANSHIP_RETAINER.contested)} retainer and hourly billing, and usually takes more time.`,
+        `No — Illinois Estate Law charges the same $3,500 retainer with hourly billing for an uncontested adult guardianship and an uncontested minor guardianship, even though an adult case involves more built-in work. Adult guardianship requires a physician's report, personal service, and usually a guardian ad litem investigation. Because that scope is known up front, both are handled for a retainer applied to hourly legal work, not a fixed total fee. A contested matter uses the same ${usd(GUARDIANSHIP_RETAINER.contested)} retainer and hourly billing, and usually takes more time.`,
     },
     {
       question: 'Can the same person be guardian of both an adult and a minor?',
@@ -442,7 +442,7 @@ export default function Page() {
             </h2>
 
             <p className="mb-6 font-['Plus_Jakarta_Sans']">
-              Cost follows directly from the work involved. Adult and minor guardianship are handled for the <em>same</em> $5,000 retainer with hourly billing. A contested matter uses the same retainer and hourly rates; motions, discovery, hearings, and trial preparation take more time, so it usually costs more.
+              Cost follows directly from the work involved. Adult and minor guardianship are handled for the <em>same</em> $3,500 retainer with hourly billing. A contested matter uses the same retainer and hourly rates; motions, discovery, hearings, and trial preparation take more time, so it usually costs more.
             </p>
 
             <div className="grid md:grid-cols-2 gap-6 my-8">
@@ -469,7 +469,7 @@ export default function Page() {
                 <h3 className="font-bold text-lg mb-4 font-['Plus_Jakarta_Sans']">Uncontested Adult Guardianship</h3>
                 <div className="space-y-3 text-sm font-['Plus_Jakarta_Sans']">
                   {[
-                    'Handled with the same $5,000 retainer with hourly billing as a minor case',
+                    'Handled with the same $3,500 retainer with hourly billing as a minor case',
                     'Adult cases require a physician\'s report',
                     'Personal service on the respondent',
                     'Guardian ad litem investigation and report',
@@ -485,7 +485,7 @@ export default function Page() {
             </div>
 
             <p className="mb-6 font-['Plus_Jakarta_Sans']">
-              Even though an adult case involves more built-in work — the physician&apos;s report, personal service, and guardian ad litem investigation are part of every adult matter — Illinois Estate Law charges the <strong>same $5,000 retainer with hourly billing</strong> for an uncontested adult guardianship as for an uncontested minor one. A <strong>contested</strong> matter uses the same retainer and hourly rates and usually takes more time. For current pricing on each type, visit our{' '}
+              Even though an adult case involves more built-in work — the physician&apos;s report, personal service, and guardian ad litem investigation are part of every adult matter — Illinois Estate Law charges the <strong>same $3,500 retainer with hourly billing</strong> for an uncontested adult guardianship as for an uncontested minor one. A <strong>contested</strong> matter uses the same retainer and hourly rates and usually takes more time. For current pricing on each type, visit our{' '}
               <Link href="/guardianship/" className="text-[#4a708b] hover:underline font-medium font-['Plus_Jakarta_Sans']">
                 guardianship page
               </Link>{' '}

@@ -1,5 +1,5 @@
 import type { QA } from '@/lib/seo';
-import { PROBATE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_FLAT, GUARDIANSHIP_COMPLIANCE, CONTESTED_PROBATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, usd, LITIGATION_OF_ESTATE_FEE_NOTE } from '@/lib/pricing';
+import { PROBATE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_COMPLIANCE, CONTESTED_PROBATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, usd, LITIGATION_OF_ESTATE_FEE_NOTE } from '@/lib/pricing';
 
 /**
  * Answer-first FAQs for the consolidated practice-area pages.
@@ -83,12 +83,12 @@ export const adultGuardianshipFAQs: QA[] = [
   {
     question: 'How much does adult guardianship cost in Illinois?',
     answer:
-      `Illinois Estate Law charges a ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer with hourly billing for an uncontested adult guardianship of the person and estate. ${GUARDIANSHIP_HOURLY_NOTE} Legal work is billed hourly against the retainer; all court filing fees are included. Bond premiums and guardian ad litem (GAL) fees are not included because they are third-party charges. If temporary emergency authority is also needed, the emergency add-on is ${usd(GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)}, making the initial retainer plus add-on (not a fixed total fee) ${usd(GUARDIANSHIP_RETAINER.adultUncontested + GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)}. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE}`,
+      `Illinois Estate Law charges a ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer with hourly billing for an uncontested adult guardianship of the person and estate. ${GUARDIANSHIP_HOURLY_NOTE} Legal work is billed hourly against the retainer; all court filing fees are included. Bond premiums and guardian ad litem (GAL) fees are not included because they are third-party charges. If temporary emergency authority is also needed, the same retainer and hourly rates apply. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE}`,
   },
   {
     question: 'How much does emergency adult guardianship cost in Illinois?',
     answer:
-      `Illinois Estate Law charges a concrete ${usd(GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)} emergency temporary-guardianship add-on to the ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer for hourly uncontested adult-guardianship work, for an initial retainer plus add-on (not a fixed total fee) of ${usd(GUARDIANSHIP_RETAINER.adultUncontested + GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)}. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} The engagement covers priority preparation of the proposed order, one temporary-guardianship hearing, the full guardianship case, and all court filing fees. Bond premiums and court-appointed GAL fees are not included. The court controls whether temporary guardianship is granted and when a hearing occurs.`,
+      `Illinois Estate Law charges a ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer with hourly billing for an emergency adult guardianship, the same retainer as a standard case and not a fixed total fee. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} The engagement covers priority preparation of the proposed order, one temporary-guardianship hearing, the full guardianship case, and all court filing fees. Bond premiums and court-appointed GAL fees are not included. The court controls whether temporary guardianship is granted and when a hearing occurs.`,
   },
   {
     question: 'Is adult guardianship a flat fee?',

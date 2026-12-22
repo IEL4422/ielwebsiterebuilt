@@ -16,7 +16,7 @@ import { FAQAccordion } from '@/components/geo/FAQAccordion';
 import { CTABanner } from '@/components/geo/CTABanner';
 import {
   CONTESTED_GUARDIANSHIP_FEE_NOTE,
-  GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_FLAT,
+  GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE,
   GUARDIANSHIP_COMPLIANCE,
   usd,
 } from '@/lib/pricing';
@@ -32,7 +32,7 @@ const adultOfferings = [
   { icon: UserCheck, title: 'GAL & Physician’s Report', description: 'We coordinate the court-appointed guardian ad litem and the physician’s report (CCP 0211 / CIC-2) required to establish disability.' },
   { icon: ClipboardCheck, title: 'Personal Annual Report', description: 'Preparation and filing of the personal annual report on the ward is $750 each year it is filed. Estate accounting is not included in this fee; applicable court reporting duties still apply.' },
   { icon: FileText, title: 'Interim Petitions & Termination', description: 'Sale of real estate, extraordinary expenditures, change of placement, and restoration of the ward’s rights.' },
-  { icon: Clock, title: 'Emergency Temporary Guardianship', description: `Includes filing of the emergency motion and temporary-guardianship petition during the same calendar week when purchased by Tuesday, plus one emergency hearing and the full uncontested case. ${usd(GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)} add-on — ${usd(GUARDIANSHIP_RETAINER.adultUncontested + GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)} initially, with legal work billed hourly.` },
+  { icon: Clock, title: 'Emergency Temporary Guardianship', description: `Includes filing of the emergency motion and temporary-guardianship petition during the same calendar week when purchased by Tuesday, plus one emergency hearing and the full uncontested case. ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer with hourly billing.` },
 ];
 
 const minorOfferings = [
@@ -115,13 +115,13 @@ export default function GuardianshipPage() {
             <p className="text-sm font-bold uppercase tracking-wider text-[#9A3E38]">Immediate welfare or asset protection</p>
             <h2 className="mt-2 font-['Plus_Jakarta_Sans'] text-2xl font-bold text-[#33414E] md:text-3xl">Emergency Temporary Adult Guardianship</h2>
             <p className="mt-4 leading-relaxed text-slate-600">When a decision cannot safely wait for the regular hearing, Illinois law allows the court to appoint a temporary guardian with specifically limited powers. The temporary petition must be filed with or after the full guardianship petition, and the court decides whether immediate protection is necessary.</p>
-            <p className="mt-4 leading-relaxed text-slate-600">Our emergency add-on is <strong>{usd(GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)}</strong> in addition to the <strong>{usd(GUARDIANSHIP_RETAINER.adultUncontested)}</strong> retainer for hourly uncontested adult guardianship work, for an initial retainer plus add-on of <strong>{usd(GUARDIANSHIP_RETAINER.adultUncontested + GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)}</strong>, not a fixed total fee. It includes filing of the emergency motion and temporary-guardianship petition during the same calendar week when purchased by Tuesday. All court filing fees are included. Bond premiums and GAL fees are not included.</p>
+            <p className="mt-4 leading-relaxed text-slate-600">Emergency cases use the same <strong>{usd(GUARDIANSHIP_RETAINER.adultUncontested)}</strong> retainer with hourly billing, not a fixed total fee. It includes filing of the emergency motion and temporary-guardianship petition during the same calendar week when purchased by Tuesday. All court filing fees are included. Bond premiums and GAL fees are not included.</p>
             <Link href="/adult-guardianship-lawyer/#emergency" className="mt-5 inline-flex items-center rounded-full bg-[#B44B43] px-6 py-3 text-sm font-bold text-white hover:bg-[#963C36]">Review Emergency Guardianship</Link>
           </div>
           <div className="rounded-2xl border border-[#F0C7C3] bg-white p-6 shadow-sm">
             <p className="text-xs font-bold uppercase tracking-wide text-[#9A3E38]">Emergency + full case</p>
-            <p className="mt-2 text-4xl font-extrabold text-[#33414E]">{usd(GUARDIANSHIP_RETAINER.adultUncontested + GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)}</p>
-            <p className="mt-2 text-sm text-slate-500">{usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer (hourly billing) + {usd(GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)} emergency add-on</p>
+            <p className="mt-2 text-4xl font-extrabold text-[#33414E]">{usd(GUARDIANSHIP_RETAINER.adultUncontested)}</p>
+            <p className="mt-2 text-sm text-slate-500">Retainer with hourly billing; not a fixed total fee</p>
             <ul className="mt-5 space-y-2 text-sm text-slate-700"><li>• Same-week filing of the emergency motion and temporary petition when purchased by Tuesday</li><li>• Proposed temporary order</li><li>• One temporary-guardianship hearing</li><li>• Full uncontested guardianship through regular appointment</li><li>• All court filing fees included</li></ul>
             <p className="mt-4 text-xs leading-relaxed text-slate-500">No result or hearing date is guaranteed. If the matter becomes contested, contested-matter billing applies.</p>
           </div>

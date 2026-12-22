@@ -1,4 +1,4 @@
-import { A_LA_CARTE, BUSINESS, CONTESTED_PROBATE_FEE_NOTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, LITIGATION_OF_ESTATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, ESTATE_PLANNING, GUARDIANSHIP_COMPLIANCE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_FLAT, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd } from './pricing';
+import { A_LA_CARTE, BUSINESS, CONTESTED_PROBATE_FEE_NOTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, LITIGATION_OF_ESTATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, ESTATE_PLANNING, GUARDIANSHIP_COMPLIANCE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd } from './pricing';
 
 export type StandardizedCaseType = 'Estate Planning' | 'Probate' | 'Bond in Lieu of Probate' | 'Trust Administration' | 'Real Estate' | 'Guardianship' | 'Small Business';
 
@@ -765,7 +765,7 @@ export const guardianshipServices: Service[] = [
     category: 'guardianship',
     standardizedCaseType: 'Guardianship',
     standardizedServiceName: 'Emergency Temporary Adult Guardianship',
-    pricingLabel: `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing + ${usd(GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)} emergency add-on`,
+    pricingLabel: `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing`,
     requiresConsultation: true,
     description: `For an uncontested adult guardianship requiring immediate, court-ordered temporary authority while the full guardianship petition is pending. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} The court—not the firm—decides whether an emergency exists and when a hearing will occur.`,
     includes: [
@@ -776,7 +776,7 @@ export const guardianshipServices: Service[] = [
       'All court filing fees for the temporary and full guardianship petitions',
       'Coordination of notice requirements and supporting documentation'
     ],
-    note: `${GUARDIANSHIP_HOURLY_NOTE} The ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer is applied to hourly legal work and is not a fixed total fee. The existing emergency add-on is ${usd(GUARDIANSHIP_FLAT.emergencyTemporaryAddOn)}; confirm the scope and billing terms at consultation. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} Bond premiums and guardian ad litem fees are not included. The court controls the hearing date and whether relief is granted. If the matter becomes contested, the same hourly rates apply.`
+    note: `${GUARDIANSHIP_HOURLY_NOTE} The ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer is applied to hourly legal work and is not a fixed total fee. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} Bond premiums and guardian ad litem fees are not included. The court controls the hearing date and whether relief is granted. If the matter becomes contested, the same hourly rates apply.`
   },
   {
     id: 'minor-guardianship',

@@ -28,8 +28,8 @@ describe('prospective probate base pricing', () => {
     expect(PROBATE.largeEstateBase).toBe(5000);
     expect(PROBATE.largeEstatePercent).toBe(0.5);
     expect(PROBATE.largeEstateThreshold).toBe(4000000);
-    expect(GUARDIANSHIP_RETAINER.contested).toBe(5000);
-    expect(guardianshipServices.find(service => service.id === 'contested-guardianship')?.pricingLabel).toBe('$5,000 retainer; hourly billing');
+    expect(GUARDIANSHIP_RETAINER).toEqual({ adultUncontested: 3500, minorUncontested: 3500, contested: 3500, replenishAt: 1500 });
+    expect(guardianshipServices.find(service => service.id === 'contested-guardianship')?.pricingLabel).toBe('$3,500 retainer; hourly billing');
   });
 
   it('states one fee for contested probate and hourly billing for contested guardianship', () => {
@@ -38,7 +38,7 @@ describe('prospective probate base pricing', () => {
       expect(note).not.toContain('$5,500');
     }
     expect(LITIGATION_OF_ESTATE_FEE_NOTE).toContain('case by case basis');
-    expect(CONTESTED_GUARDIANSHIP_FEE_NOTE).toContain('$5,000 retainer with hourly billing, at $375 per attorney hour and $175 per paralegal hour');
+    expect(CONTESTED_GUARDIANSHIP_FEE_NOTE).toContain('$3,500 retainer with hourly billing, at $375 per attorney hour and $175 per paralegal hour');
   });
 
   it('sells Contested Probate online but sends Litigation of Estate and any quiz dispute to a consultation', () => {
@@ -69,7 +69,7 @@ describe('prospective probate base pricing', () => {
     expect(sheet).toMatch(/Contested Probate<\/div>[\s\S]*?<td class="price">\$6,250<\/td>/);
     expect(sheet).toMatch(/Litigation of Estate<\/div>[\s\S]*?<td class="price">Varies<\/td>/);
     for (const text of [sheet, source('public/llms.txt')]) expect(text).not.toContain('$5,500');
-    expect(sheet).toMatch(/Contested Guardianship<\/div>[\s\S]*?<td class="price">\$5,000<span class="price-note">retainer; hourly billing/);
+    expect(sheet).toMatch(/Contested Guardianship<\/div>[\s\S]*?<td class="price">\$3,500<span class="price-note">retainer; hourly billing/);
     expect(source('public/llms.txt')).toContain('**$5,000** Standard Probate');
   });
 });

@@ -28,10 +28,19 @@ describe('guardianship is hourly with a retainer (Mary, Dec 22 2026)', () => {
     }
   });
 
+  it('publishes no old guardianship retainer or emergency add-on', () => {
+    // Mary, Dec 22 2026: $3,500 for every guardianship, replenished at $1,500.
+    const files = [...walk('app'), ...walk('components'), ...walk('lib')].filter((path) => /\.tsx?$/.test(path));
+    for (const path of [...files, 'public/llms.txt', 'public/pricing-sheet.html']) {
+      expect(readFileSync(path, 'utf8'), path).not.toMatch(/\$5,000(?:\*\*)? retainer|emergency (?:temporary-guardianship )?add-on|emergencyTemporaryAddOn|\$7,500 (?:initially|initial retainer)/i);
+    }
+  });
+
   it('shows the retainer and hourly rates on the pricing page', async () => {
     const { default: PricingPage } = await import('@/app/services-pricing/page');
     const html = renderToStaticMarkup(<PricingPage />);
-    expect(html).toContain('$5,000 retainer; hourly billing');
+    expect(html).toContain('$3,500 retainer; hourly billing');
     expect(html).toContain('$375 per attorney hour and $175 per paralegal hour');
+    expect(html).toContain('When the balance reaches $1,500, it is replenished to $3,500');
   });
 });

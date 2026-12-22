@@ -33,7 +33,7 @@ export const homeFAQs: QA[] = [
   },
   {
     question: "What makes Illinois Estate Law's pricing structure different?",
-    answer: `The firm uses fixed fees for estate planning and uncontested probate. Adult and minor guardianship, contested or uncontested, use a $5,000 retainer with hourly billing; rates and anticipated costs are explained before representation begins. ${DISPUTED_PROBATE_FEE_NOTE}`,
+    answer: `The firm uses fixed fees for estate planning and uncontested probate. Adult and minor guardianship, contested or uncontested, use a $3,500 retainer with hourly billing; rates and anticipated costs are explained before representation begins. ${DISPUTED_PROBATE_FEE_NOTE}`,
   },
   {
     question: 'What types of documents are typically included in an estate plan?',
