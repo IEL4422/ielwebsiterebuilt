@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ServicesPricingModern } from '@/components/services/ServicesPricingModern'
 import { ContestedEventFeeMenu } from '@/components/services/ContestedEventFeeMenu'
 import { LunacalBookingEmbed } from '@/components/services/LunacalBookingEmbed'
-import { A_LA_CARTE, CONTESTED, CONTESTED_EVENT_FEES, usd } from '@/lib/pricing'
+import { A_LA_CARTE, CONTESTED, CONTESTED_EVENT_FEES, DISPUTED_PROBATE_FEE_NOTE, usd } from '@/lib/pricing'
 
 export const metadata: Metadata = {
   title: 'Illinois Estate Planning, POA & Probate Prices',
@@ -55,7 +55,7 @@ const faqSchema = {
       "name": "What Are the Costs Associated With Your Services?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": `Concrete prices are published on this page. Contested matters start with a ${usd(CONTESTED.probateInitialFlatFee)} flat fee for a defined initial scope—not the entire contest. Contested cases may incur additional flat fees only when listed litigation events actually occur and after the additional scope and fee are explained in writing.`
+        "text": `Concrete prices are published on this page. ${DISPUTED_PROBATE_FEE_NOTE} Contested guardianship starts with ${usd(CONTESTED.guardianshipInitialFlatFee)} for a defined initial scope—not the entire contest—and additional flat fees apply only when listed litigation events actually occur.`
       }
     },
     {
@@ -200,7 +200,7 @@ const faqSchema = {
 const contestedFeeSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Illinois Estate Law contested-matter event-based flat fees',
+  name: 'Illinois Estate Law contested guardianship event-based flat fees',
   description: 'Additional flat fees that apply only when the listed litigation event actually occurs.',
   itemListOrder: 'https://schema.org/ItemListOrderAscending',
   numberOfItems: CONTESTED_EVENT_FEES.length,
@@ -298,7 +298,7 @@ export default function ServicesPage() {
               </svg>
             </summary>
             <div className="pb-4 text-[#2d3e50]">
-              <p>Concrete prices are published on this page. Contested matters start with a {usd(CONTESTED.probateInitialFlatFee)} flat fee for a defined initial scope—not the entire contest. Contested cases may incur additional flat fees only when a listed litigation event actually occurs. Each additional scope and fee is explained in writing before it is incurred. See the event-based fee list above.</p>
+              <p>Concrete prices are published on this page. {DISPUTED_PROBATE_FEE_NOTE} Contested guardianship starts with {usd(CONTESTED.guardianshipInitialFlatFee)} for a defined initial scope, and additional flat fees apply only when a listed litigation event actually occurs. See the contested guardianship fee list above.</p>
             </div>
           </details>
 

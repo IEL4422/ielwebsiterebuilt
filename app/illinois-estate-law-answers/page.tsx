@@ -216,7 +216,7 @@ export default function IllinoisEstateLawAnswersPage() {
               guardianship, residential real estate closings, and deeds and property transfers. Our attorneys are licensed in
               Illinois, and we serve clients in Chicago, Cook County, the collar counties, and every
               county in the state. Most work is done virtually. Estate planning and uncontested probate use flat fees; uncontested guardianship uses a retainer with hourly billing,
-              and contested matters begin with a written flat-fee scope.
+              Contested Probate is a flat fee, Litigation of Estate is quoted after a consultation, and contested guardianship begins with a written flat-fee scope.
             </p>
             <p className="text-slate-700 leading-relaxed mb-4">
               Our attorneys are Mary Liberty (founding attorney), Yassmin Koudmani (senior

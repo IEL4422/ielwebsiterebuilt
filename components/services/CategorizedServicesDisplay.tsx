@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { A_LA_CARTE, CONTESTED, CONTESTED_PROBATE_FEE_NOTE, ESTATE_PLANNING, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd } from '@/lib/pricing';
+import { A_LA_CARTE, CONTESTED_PROBATE_FEE_NOTE, ESTATE_PLANNING, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd, LITIGATION_OF_ESTATE_FEE_NOTE } from '@/lib/pricing';
 import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { probatePackages, smallBusinessServices } from '@/lib/services-data';
@@ -267,6 +267,24 @@ export const serviceCategories: ServiceCategory[] = [
         note: probateGuardianship.note
       },
       {
+        name: 'Contested Probate',
+        subtitle: 'Includes negotiation with heirs and other attorneys',
+        fixedPrice: PROBATE.contestedProbateFlatFee,
+        includes: ['Negotiation with heirs and other attorneys', ...probateIncludes],
+        note: CONTESTED_PROBATE_FEE_NOTE
+      },
+      {
+        name: 'Litigation of Estate',
+        subtitle: 'Consultation required',
+        pricingLabel: 'Varies',
+        includes: [
+          'Attorney representation in the estate litigation described in your written quote',
+          'Pleadings, motions and court appearances in the quoted scope',
+          'Negotiation with heirs, other parties and their attorneys'
+        ],
+        note: LITIGATION_OF_ESTATE_FEE_NOTE
+      },
+      {
         name: 'Large Estate Probate',
         subtitle: 'Uncontested estates exceeding $4,000,000',
         fixedPrice: PROBATE.largeEstateBase,
@@ -317,17 +335,6 @@ export const serviceCategories: ServiceCategory[] = [
           'Attendance at all court hearings on behalf of the spouse',
           'Attorney consultations related to the included scope'
         ]
-      },
-      {
-        name: 'Contested Probate',
-        subtitle: 'Starts with a flat fee',
-        pricingLabel: `Starts with ${usd(CONTESTED.probateInitialFlatFee)}`,
-        includes: [
-          `${usd(CONTESTED.probateInitialFlatFee)} initial flat fee`,
-          'Written scope for the initial contested work',
-          'Additional expenses only if defined contested events occur'
-        ],
-        note: CONTESTED_PROBATE_FEE_NOTE
       }
     ],
     aLaCarte: [],

@@ -8,11 +8,14 @@
  * or CSA may hardcode a dollar figure. They all import from this file.
  *
  * Current requested pricing: adult and minor guardianship use a $5,000 retainer
- * with hourly billing. Standard probate is $5,000; the large-estate base remains $5,000.
+ * with hourly billing. Three base probate packages (Mary 2026-12-21): Standard
+ * Probate $5,000; Contested Probate $6,250, including negotiation with heirs and
+ * other attorneys; Litigation of Estate varies (consultation required, quoted on a
+ * case by case basis). The large-estate base remains $5,000.
  * Probate + Guardianship (uncontested probate plus an uncontested minor or adult
  * guardianship for an heir) is a $7,500 flat fee.
- * Trust Administration Consulting is $3,500 per year. Existing contested event
- * fees and discrete service prices are unchanged pending scope confirmation.
+ * Trust Administration Consulting is $3,500 per year. The public event fees apply
+ * to contested guardianship only; contested probate has no event fees.
  * The retainer is not a fixed total fee. Rates and replenishment terms belong
  * in the written engagement; no statewide hourly-billing mandate is asserted.
  */
@@ -49,13 +52,12 @@ export const RATES = {
 export const RETAINERS = {
   /** Contested guardianship — competing petition, objection, removal. */
   contestedGuardianship: 5000,
-  /** Contested probate / will contests / estate litigation. */
+  /** Historical contested-probate retainer. Contested Probate is now PROBATE.contestedProbateFlatFee. */
   contestedProbate: 5000,
 } as const;
 
-/** Public contested-matter pricing. Kept separate from legacy retainer constants. */
+/** Public contested-guardianship pricing. Contested Probate is PROBATE.contestedProbateFlatFee. */
 export const CONTESTED = {
-  probateInitialFlatFee: 5500,
   guardianshipInitialFlatFee: 5000,
 } as const;
 
@@ -68,8 +70,9 @@ export type ContestedEventFee = {
 };
 
 /**
- * Public additional flat fees for contested matters, ordered from least to most
- * expensive. A listed fee is triggered by the event described; it is not charged
+ * Public additional flat fees for contested guardianships, ordered from least to
+ * most expensive. They do not apply to Contested Probate (one $6,250 flat fee) or
+ * Litigation of Estate (quoted case by case). A listed fee is triggered by the event described; it is not charged
  * merely because a case is contested and is not stacked on work already included
  * in a broader accepted phase.
  */
@@ -85,15 +88,7 @@ export const CONTESTED_EVENT_FEES: readonly ContestedEventFee[] = [
   { id: 'extended-expert-deposition', label: 'Extended or Expert Deposition', amount: 5000, unit: 'per deposition', trigger: 'A deposition exceeds four hours or involves an expert witness; expert fees are separate.' },
   { id: 'dispositive-motion', label: 'Dispositive Motion', amount: 5000, trigger: 'A motion to dismiss, summary judgment motion, or comparable case-dispositive motion is prepared or defended.' },
   { id: 'evidentiary-hearing', label: 'Evidentiary Hearing', amount: 5000, unit: 'per hearing day', trigger: 'Witness testimony or evidence is presented outside the final trial.' },
-  { id: 'additional-trial-day', label: 'Additional Will Contest Trial Day', amount: 5000, unit: 'per day', trigger: 'A will-contest trial continues beyond the first three trial days included in the trial phase.' },
-  { id: 'formal-proof-will', label: 'Formal Proof of Will', amount: 5500, trigger: 'An interested person demands formal proof of the will.' },
-  { id: 'contested-creditor-claim', label: 'Contested Creditor Claim', amount: 10000, trigger: 'A creditor claim requires an evidentiary dispute or trial.' },
-  { id: 'contested-accounting', label: 'Contested Accounting', amount: 12500, trigger: 'An estate or trust accounting is formally challenged.' },
-  { id: 'will-trust-construction', label: 'Will or Trust Construction', amount: 12500, trigger: 'Court interpretation of a will or trust becomes necessary.' },
-  { id: 'contested-heirship', label: 'Contested Heirship', amount: 15000, trigger: 'Competing or disputed heirship claims require litigation.' },
-  { id: 'asset-recovery-title-citation', label: 'Asset Recovery or Title Citation', amount: 20000, trigger: 'Litigation is required to recover estate property or determine title.' },
-  { id: 'full-will-contest-pretrial', label: 'Full Will Contest — Pretrial Litigation', amount: 25000, trigger: 'A will contest proceeds beyond initial pleadings into full pretrial litigation. Covers pleadings, case management, standard written discovery, and pretrial conferences; depositions, experts, mediation, and trial are separate.' },
-  { id: 'will-contest-trial', label: 'Will Contest Trial Preparation and Trial', amount: 25000, trigger: 'The court sets the will contest for trial. Covers motions in limine, witness and exhibit preparation, pretrial submissions, and the first three trial days.' },
+  { id: 'asset-recovery-title-citation', label: 'Asset Recovery or Title Citation', amount: 20000, trigger: 'Litigation is required to recover the ward’s property or determine title.' },
   { id: 'fiduciary-removal-surcharge', label: 'Fiduciary Removal or Surcharge', amount: 25000, trigger: 'Removal, breach-of-duty, or surcharge litigation begins.' },
 ] as const;
 
@@ -105,14 +100,6 @@ export const CONTESTED_CUSTOM_FEE = {
 
 export const CONTESTED_GUARDIANSHIP_FEE_NOTE =
   'Starts with a $5,000 flat fee for the initial contested scope—not the entire contest. Contested cases may incur additional flat fees only when listed litigation events actually occur. Each additional scope and fee is explained in writing before it is incurred.';
-
-/** Prospective probate scope only; existing signed engagements are honored. */
-export const CONTESTED_PROBATE_FEE_NOTE =
-  `Starts with a ${usd(CONTESTED.probateInitialFlatFee)} flat fee for the initial contested probate scope, not the entire contest. Existing signed engagements are honored. Additional event fees are unchanged and apply only when the listed event occurs under a separate written scope. Work included in the initial scope is not charged again as an initial-contested-scope event fee.`;
-
-/** Mixed-practice surfaces must distinguish probate from guardianship. */
-export const CONTESTED_FEE_NOTE =
-  `Contested probate starts with ${usd(CONTESTED.probateInitialFlatFee)}; contested guardianship starts with ${usd(CONTESTED.guardianshipInitialFlatFee)}. Each flat fee covers a defined initial scope, not the entire contest. Additional flat fees apply only when listed litigation events occur and are explained in writing before they are incurred.`;
 
 /** Legacy compatibility values. Not part of the public contested-package offer. */
 export const RETAINER_FLOORS = {
@@ -189,6 +176,9 @@ export const PROBATE = {
    *  the retired standalone Small Estate Affidavit. Mary 2026-09-08. */
   smallEstateAdministration: 1000,
   standard: 5000,
+  /** Contested Probate: everything in Standard Probate plus negotiation with heirs
+   *  and other attorneys, for one flat fee. Mary 2026-12-21. */
+  contestedProbateFlatFee: 6250,
   /** Probate + Guardianship: uncontested probate plus an uncontested minor OR adult
    *  guardianship for an heir who is a minor or an adult with a disability. One flat
    *  fee, unlike the standalone guardianship retainers. Client picks minor or adult
@@ -204,6 +194,22 @@ export const PROBATE = {
   partialProbate: 3500,
   documentReview: 500,
 } as const;
+
+/** Contested Probate: one flat fee. Existing signed engagements keep their own terms. */
+export const CONTESTED_PROBATE_FEE_NOTE =
+  `Contested Probate is a ${usd(PROBATE.contestedProbateFlatFee)} flat fee that includes negotiation with heirs and other attorneys. If the dispute has to be litigated, such as a will contest or a trial, that work is Litigation of Estate, which is quoted separately after a consultation.`;
+
+/** Litigation of Estate has no list price. */
+export const LITIGATION_OF_ESTATE_FEE_NOTE =
+  'The fee for Litigation of Estate varies. A consultation is required, and each matter is quoted on a case by case basis before work begins.';
+
+/** The two disputed-estate packages in one line, for mixed surfaces. */
+export const DISPUTED_PROBATE_FEE_NOTE =
+  `Contested Probate is a ${usd(PROBATE.contestedProbateFlatFee)} flat fee that includes negotiation with heirs and other attorneys. Litigation of Estate varies: a consultation is required and the fee is quoted on a case by case basis.`;
+
+/** Mixed-practice surfaces must distinguish probate from guardianship. */
+export const CONTESTED_FEE_NOTE =
+  `${DISPUTED_PROBATE_FEE_NOTE} Contested guardianship starts with ${usd(CONTESTED.guardianshipInitialFlatFee)} for a defined initial scope, and additional flat fees apply only when listed litigation events occur and are explained in writing before they are incurred.`;
 
 /** Estate planning — unchanged, live and approved. */
 export const ESTATE_PLANNING = {

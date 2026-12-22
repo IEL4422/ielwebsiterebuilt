@@ -1,5 +1,5 @@
 import type { QA } from '@/lib/seo';
-import { CONTESTED, usd } from '@/lib/pricing';
+import { CONTESTED, usd, DISPUTED_PROBATE_FEE_NOTE } from '@/lib/pricing';
 
 /**
  * Homepage FAQ content — SINGLE SOURCE OF TRUTH.
@@ -33,7 +33,7 @@ export const homeFAQs: QA[] = [
   },
   {
     question: "What makes Illinois Estate Law's pricing structure different?",
-    answer: `The firm uses fixed fees for estate planning and uncontested probate. Uncontested adult and minor guardianship use a $5,000 retainer with hourly billing; rates and anticipated costs are explained before representation begins. Contested probate starts with a ${usd(CONTESTED.probateInitialFlatFee)} flat fee and contested guardianship starts with a ${usd(CONTESTED.guardianshipInitialFlatFee)} flat fee for a defined initial scope—not the entire contest. Contested cases may incur additional flat fees only when listed litigation events actually occur.`,
+    answer: `The firm uses fixed fees for estate planning and uncontested probate. Uncontested adult and minor guardianship use a $5,000 retainer with hourly billing; rates and anticipated costs are explained before representation begins. ${DISPUTED_PROBATE_FEE_NOTE} Contested guardianship starts with ${usd(CONTESTED.guardianshipInitialFlatFee)} for a defined initial scope—not the entire contest—and additional flat fees apply only when listed litigation events actually occur.`,
   },
   {
     question: 'What types of documents are typically included in an estate plan?',

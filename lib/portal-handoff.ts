@@ -61,6 +61,7 @@ export const PORTAL_PACKAGES: Record<string, PortalPackage> = {
   // Probate
   'small-estate-administration': { category: 'probate', individual: 'small-estate-administration', catalogId: 'small-estate-administration' },
   'standard-probate': { category: 'probate', individual: 'standard-probate', catalogId: 'standard-probate' },
+  'contested-probate': { category: 'probate', individual: 'contested-probate', catalogId: 'contested-probate' },
   // Group option: the portal resolves it to Probate + Guardianship ($7,500) and then
   // has the client choose minor or adult guardianship, which selects the real catalog
   // entry (probate-minor-guardianship or probate-adult-guardianship, both $7,500).
@@ -90,7 +91,7 @@ export const PORTAL_PACKAGES: Record<string, PortalPackage> = {
 
 /** Website services deliberately NOT deep-linked, and why. They keep /start-online/. */
 export const UNMAPPED_REASONS: Record<string, string> = {
-  'contested-probate': 'Court matter; starts with a consultation, no fixed-price checkout.',
+  'litigation-of-estate': 'Consultation only; quoted on a case by case basis.',
   'adult-guardianship': 'Consultation only.',
   'emergency-temporary-adult-guardianship': 'Consultation only.',
   'minor-guardianship': 'Consultation only.',

@@ -16,6 +16,7 @@ describe('buy-button labels and the online-purchase line', () => {
     expect(buyButtonLabel('trust-package', { clientType: 'joint' })).toBe(`Start my trust, ${usd(ESTATE_PLANNING.trustPackageJoint)}`);
     expect(buyButtonLabel('will-package')).toBe(`Start my will, from ${usd(ESTATE_PLANNING.willPackageIndividual)}`);
     expect(buyButtonLabel('standard-probate')).toBe(`Start probate, ${usd(PROBATE.standard)}`);
+    expect(buyButtonLabel('contested-probate')).toBe('Start contested probate, $6,250');
   });
 
   it('agrees with every fixed price the service catalog shows', () => {
@@ -28,7 +29,7 @@ describe('buy-button labels and the online-purchase line', () => {
   });
 
   it('keeps a plain label for services without one fixed price', () => {
-    for (const id of ['adult-guardianship', 'minor-guardianship', 'contested-guardianship', 'contested-probate', 'large-estate-probate']) {
+    for (const id of ['adult-guardianship', 'minor-guardianship', 'contested-guardianship', 'litigation-of-estate', 'large-estate-probate']) {
       expect(packagePriceText(id)).toBeNull();
       expect(buyButtonLabel(id, { fallback: 'Get Started' })).toBe('Get Started');
     }
@@ -50,7 +51,7 @@ describe('buy-button labels and the online-purchase line', () => {
       expect(hasOnlineDiscount(id, tier), key).toBe(false);
     }
     for (const service of allServices.filter((s) => s.requiresConsultation)) expect(hasOnlineDiscount(service.id), service.id).toBe(false);
-    for (const id of ['contested-probate', 'adult-guardianship', 'minor-guardianship']) {
+    for (const id of ['litigation-of-estate', 'adult-guardianship', 'minor-guardianship']) {
       expect(hasOnlineDiscount(id), id).toBe(false);
     }
   });
