@@ -113,10 +113,10 @@ export const GUARDIANSHIP_RETAINER = {
   minorUncontested: 5000,
 } as const;
 
-/** Approved rates for new hourly adult and minor guardianship engagements only. */
+/** Rates for new hourly adult and minor guardianship engagements only (Mary, Dec 22 2026). */
 export const GUARDIANSHIP_RATES = {
-  guardianshipAttorneyHourly: 325,
-  guardianshipParalegalHourly: 150,
+  guardianshipAttorneyHourly: 375,
+  guardianshipParalegalHourly: 175,
 } as const;
 
 export const GUARDIANSHIP_HOURLY_NOTE =
@@ -233,7 +233,7 @@ export const ESTATE_PLANNING = {
   irrevocableLifeInsuranceTrust: 4000,
   /** Legacy compatibility value for other advanced irrevocable-trust references. */
   irrevocableTrust: 4000,
-  annualReviewMembership: 499,
+  annualReviewMembership: 199,
 } as const;
 
 /** A la carte — unchanged. */

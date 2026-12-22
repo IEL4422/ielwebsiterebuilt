@@ -51,8 +51,8 @@ describe('hourly rates live in exactly one place', () => {
   it('lib/pricing.ts holds the confirmed figures', () => {
     // Mary 2026-09-09 ($425) and StaffPortal PR #345 2026-08-06 ($175).
     expect(RATES.attorneyHourly).toBe(425);
-    expect(GUARDIANSHIP_RATES.guardianshipAttorneyHourly).toBe(325);
-    expect(GUARDIANSHIP_RATES.guardianshipParalegalHourly).toBe(150);
+    expect(GUARDIANSHIP_RATES.guardianshipAttorneyHourly).toBe(375);
+    expect(GUARDIANSHIP_RATES.guardianshipParalegalHourly).toBe(175);
     expect(RATES.paralegalHourly).toBe(175);
     expect(RETAINERS.contestedProbate).toBe(5000);
     expect(RETAINERS.contestedGuardianship).toBe(5000);
