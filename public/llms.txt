@@ -38,7 +38,7 @@ The firm's fee structure depends on the type and posture of the matter.
 
 **3. Guardianship, contested or uncontested.**
 
-- Every standalone guardianship uses a **$3,500 retainer with hourly billing**: **$375** per attorney hour and **$175** per paralegal hour. The retainer is applied to hourly legal work and is not a fixed total fee. When the balance reaches **$1,500**, it is replenished to $3,500.
+- Every standalone guardianship uses a **$3,500 retainer with hourly billing**, at the attorney and paralegal rates published at https://www.illinoisestatelaw.com/services-pricing/. The retainer is applied to hourly legal work and is not a fixed total fee. When the balance reaches **$1,500**, it is replenished to $3,500.
 - A contested guardianship (an objection, a competing petition, or a guardian removal) uses the same retainer and hourly rates, and usually costs more because it takes more time. There is no list of event fees.
 - Third-party costs such as guardian ad litem fees, transcripts, and other court costs may remain separate when applicable.
 - Existing signed engagements are honored.

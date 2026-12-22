@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { feeStructureFor } from '@/lib/fee-structure';
+import { GUARDIANSHIP_RATES, usd } from '@/lib/pricing';
 import { guardianshipServices, probatePackages } from '@/lib/services-data';
 
 const walk = (dir: string): string[] =>
@@ -40,7 +41,7 @@ describe('guardianship is hourly with a retainer (Mary, Dec 22 2026)', () => {
     const { default: PricingPage } = await import('@/app/services-pricing/page');
     const html = renderToStaticMarkup(<PricingPage />);
     expect(html).toContain('$3,500 retainer; hourly billing');
-    expect(html).toContain('$375 per attorney hour and $175 per paralegal hour');
+    expect(html).toContain(`${usd(GUARDIANSHIP_RATES.guardianshipAttorneyHourly)} per attorney hour and ${usd(GUARDIANSHIP_RATES.guardianshipParalegalHourly)} per paralegal hour`);
     expect(html).toContain('When the balance reaches $1,500, it is replenished to $3,500');
   });
 });
