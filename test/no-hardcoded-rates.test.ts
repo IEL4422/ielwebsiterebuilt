@@ -13,7 +13,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { A_LA_CARTE, PROBATE, RATES, RETAINERS, GUARDIANSHIP_RATES } from '../lib/pricing';
+import { A_LA_CARTE, PROBATE, RATES, RETAINERS, GUARDIANSHIP_RATES, GUARDIANSHIP_RETAINER } from '../lib/pricing';
 
 const ROOT = join(__dirname, '..');
 
@@ -55,7 +55,7 @@ describe('hourly rates live in exactly one place', () => {
     expect(GUARDIANSHIP_RATES.guardianshipParalegalHourly).toBe(175);
     expect(RATES.paralegalHourly).toBe(175);
     expect(RETAINERS.contestedProbate).toBe(5000);
-    expect(RETAINERS.contestedGuardianship).toBe(5000);
+    expect(GUARDIANSHIP_RETAINER.contested).toBe(3500);
     expect(PROBATE.standard).toBe(5000);
     expect(A_LA_CARTE.estateTaxPlanningAddOn).toBe(5000);
   });

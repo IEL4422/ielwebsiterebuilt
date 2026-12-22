@@ -46,19 +46,15 @@ export const RATES = {
 } as const;
 
 /**
- * Legacy compatibility aliases. Do not use these values in public package copy;
- * use GUARDIANSHIP_RETAINER and PROBATE below.
+ * Legacy compatibility alias. Do not use it in public package copy; use PROBATE below.
  */
 export const RETAINERS = {
-  /** Contested guardianship — competing petition, objection, removal. */
-  contestedGuardianship: 5000,
   /** Historical contested-probate retainer. Contested Probate is now PROBATE.contestedProbateFlatFee. */
   contestedProbate: 5000,
 } as const;
 
 /** Legacy compatibility values. Not part of the public contested-package offer. */
 export const RETAINER_FLOORS = {
-  contestedGuardianship: 2500,
   contestedProbate: 2500,
 } as const;
 
