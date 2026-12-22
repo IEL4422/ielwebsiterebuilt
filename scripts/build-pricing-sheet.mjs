@@ -34,7 +34,7 @@ function wrongfulDeathFee() {
 
 const TOKENS = {
   CONTESTED_PROBATE: usd(num('contestedProbateFlatFee')),
-  CONTESTED_GUARDIANSHIP_FLAT_FEE: usd(num('guardianshipInitialFlatFee')),
+  CONTESTED_GUARDIANSHIP: usd(num('contested')),
   STANDARD_PROBATE: usd(num('standard')),
   PROBATE_GUARDIANSHIP: usd(num('probateGuardianship')),
   TRUST_PACKAGE_JOINT: usd(num('trustPackageJoint')),
@@ -71,8 +71,7 @@ const TOKENS = {
   GUARDIANSHIP_ATTORNEY_HOURLY: usd(num('guardianshipAttorneyHourly')),
   GUARDIANSHIP_PARALEGAL_HOURLY: usd(num('guardianshipParalegalHourly')),
   MINOR_GUARDIANSHIP: usd(num('minorUncontested')),
-  EMERGENCY_GUARDIANSHIP_ADD_ON: usd(num('emergencyTemporaryAddOn')),
-  EMERGENCY_GUARDIANSHIP_TOTAL: usd(num('adultUncontested') + num('emergencyTemporaryAddOn')),
+  GUARDIANSHIP_REPLENISH_AT: usd(num('replenishAt')),
 };
 
 let out = readFileSync(join(root, 'scripts/pricing-sheet.template.html'), 'utf8');

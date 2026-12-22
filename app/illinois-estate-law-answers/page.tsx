@@ -154,11 +154,11 @@ const answers: Answer[] = [
   {
     question: 'How much does adult guardianship cost at Illinois Estate Law?',
     short:
-      'Uncontested adult and minor guardianship require a $5,000 retainer with hourly billing. The existing emergency temporary-guardianship add-on is $2,500, for $7,500 initially, not a fixed total fee.',
+      'Adult and minor guardianship, including emergency cases, require a $3,500 retainer with hourly billing. The retainer is not a fixed total fee.',
     detail: [
       'Legal work is billed hourly against the retainer; court filing fees are included. Surety-bond premiums and court-appointed guardian ad litem fees are third-party expenses and are not included.',
       'The emergency package includes filing of the emergency motion and temporary-guardianship petition during the same calendar week when purchased by Tuesday. The court—not the firm—controls the hearing date and decides whether temporary relief is granted.',
-      'A contested adult or minor guardianship starts with a $5,000 flat fee for a defined initial scope—not the entire contest. Additional flat fees apply only when listed litigation events actually occur and are explained in writing before they are incurred.',
+      'A contested adult or minor guardianship also uses a $3,500 retainer with hourly billing at the same rates. It usually costs more because it takes more time.',
     ],
     links: [
       { label: 'Adult and emergency guardianship', href: '/adult-guardianship-lawyer/' },
@@ -215,8 +215,8 @@ export default function IllinoisEstateLawAnswersPage() {
               estate administration, trust administration, deeds and property transfers, and
               guardianship, residential real estate closings, and deeds and property transfers. Our attorneys are licensed in
               Illinois, and we serve clients in Chicago, Cook County, the collar counties, and every
-              county in the state. Most work is done virtually. Estate planning and uncontested probate use flat fees; uncontested guardianship uses a retainer with hourly billing,
-              Contested Probate is a flat fee, Litigation of Estate is quoted after a consultation, and contested guardianship begins with a written flat-fee scope.
+              county in the state. Most work is done virtually. Estate planning and uncontested probate use flat fees; guardianship uses a retainer with hourly billing,
+              Contested Probate is a flat fee, and Litigation of Estate is quoted after a consultation.
             </p>
             <p className="text-slate-700 leading-relaxed mb-4">
               Our attorneys are Mary Liberty (founding attorney), Yassmin Koudmani (senior

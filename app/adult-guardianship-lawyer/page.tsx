@@ -3,12 +3,10 @@ import { ArrowRight, Brain, Building2, CircleAlert, CircleCheck, Clock3, HeartPu
 import { FAQAccordion } from '@/components/geo/FAQAccordion';
 import { LegalServiceDepthGuide } from '@/components/seo/LegalServiceDepthGuide';
 import { InnerPageHero } from '@/components/layout/InnerPageHero';
-import { CONTESTED, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_FLAT, usd } from '@/lib/pricing';
+import { EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, usd } from '@/lib/pricing';
 import { adultGuardianshipFAQs } from '@/lib/practice-faqs';
 
 const standardFee = GUARDIANSHIP_RETAINER.adultUncontested;
-const emergencyAddOn = GUARDIANSHIP_FLAT.emergencyTemporaryAddOn;
-const emergencyTotal = standardFee + emergencyAddOn;
 
 const situations = [
   { icon: Brain, title: 'A parent has dementia', body: 'You need authority over care, residence, bills, property, or benefits because no adequate POA is available.', href: '/start-online/?service=adult-guardianship&clientType=individual&source=dementia-situation', cta: 'Review adult guardianship' },
@@ -89,14 +87,14 @@ export default function AdultGuardianshipLawyerPage() {
                 {included.map((item) => <li key={item} className="flex gap-3 text-sm text-slate-700"><CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#547298]" />{item}</li>)}
               </ul>
               <p className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900"><strong>Not included:</strong> surety-bond premiums and court-appointed GAL fees.</p>
-              <Link href="/start-online/?service=adult-guardianship&clientType=individual&source=adult-pricing" className="mt-6 inline-flex items-center justify-center rounded-full bg-[#547298] px-6 py-3 font-bold text-white hover:bg-[#33414E]">Review the $5,000 service</Link>
+              <Link href="/start-online/?service=adult-guardianship&clientType=individual&source=adult-pricing" className="mt-6 inline-flex items-center justify-center rounded-full bg-[#547298] px-6 py-3 font-bold text-white hover:bg-[#33414E]">Review this service</Link>
             </article>
 
             <article id="emergency" className="scroll-mt-28 flex flex-col rounded-3xl border-2 border-[#B44B43] bg-[#FFF9F8] p-7 shadow-lg">
               <span className="w-fit rounded-full bg-[#FCE8E6] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#9A3E38]">Immediate protection requested</span>
               <h3 className="mt-4 text-2xl font-bold text-[#33414E]">Emergency + Full Adult Guardianship</h3>
-              <p className="mt-2 text-4xl font-extrabold text-[#33414E]">{usd(emergencyTotal)}</p>
-              <p className="mt-2 text-sm text-slate-500">{usd(standardFee)} retainer (hourly billing) + {usd(emergencyAddOn)} emergency add-on. All court filing fees included.</p>
+              <p className="mt-2 text-4xl font-extrabold text-[#33414E]">{usd(standardFee)}</p>
+              <p className="mt-2 text-sm text-slate-500">Retainer with hourly billing; not a fixed total fee. All court filing fees included.</p>
               <ul className="mt-6 space-y-3">
                 {[
                   'Everything included in the full adult-guardianship package',
@@ -114,7 +112,7 @@ export default function AdultGuardianshipLawyerPage() {
 
           <div className="mt-6 rounded-2xl border border-[#DCE5ED] bg-[#F6F9FC] p-6">
             <h3 className="text-lg font-bold text-[#33414E]">If the matter becomes contested</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">An objection, competing petition, or dispute over the proposed guardian changes the case into contested litigation. Contested representation starts with a {usd(CONTESTED.guardianshipInitialFlatFee)} flat fee for a defined initial scope—not the entire contest. Additional flat fees apply only when listed litigation events actually occur.</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">An objection, competing petition, or dispute over the proposed guardian changes the case into contested litigation. The case stays on the same hourly rates, billed against the {usd(GUARDIANSHIP_RETAINER.contested)} retainer, and usually takes more time.</p>
           </div>
         </div>
       </section>

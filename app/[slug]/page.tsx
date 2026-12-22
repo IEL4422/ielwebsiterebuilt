@@ -10,7 +10,7 @@ import { FAQAccordion } from '@/components/geo/FAQAccordion';
 import { CTABanner } from '@/components/geo/CTABanner';
 import { LegalServiceDepthGuide } from '@/components/seo/LegalServiceDepthGuide';
 import { CityLocalInsights } from '@/components/geo/CityLocalInsights';
-import { PROBATE, CONTESTED, usd, DISPUTED_PROBATE_FEE_NOTE } from '@/lib/pricing';
+import { PROBATE, GUARDIANSHIP_RETAINER, usd, DISPUTED_PROBATE_FEE_NOTE } from '@/lib/pricing';
 
 export async function generateStaticParams() {
   return cityLocations.map((loc) => ({
@@ -82,7 +82,7 @@ function getCityFAQs(city: string) {
     },
     {
       question: `How much does estate planning cost in ${city}?`,
-      answer: `Illinois Estate Law uses transparent flat-fee pricing. Individual will packages are $1,250, joint will packages are $1,750, individual trust packages are $3,500, and joint trust packages are $5,000. ${DISPUTED_PROBATE_FEE_NOTE} Contested guardianship starts with ${usd(CONTESTED.guardianshipInitialFlatFee)} for a defined initial scope—not the entire contest—and additional flat fees apply only when listed litigation events actually occur.`,
+      answer: `Illinois Estate Law uses transparent flat-fee pricing. Individual will packages are $1,250, joint will packages are $1,750, individual trust packages are $3,500, and joint trust packages are $5,000. ${DISPUTED_PROBATE_FEE_NOTE} Guardianship uses a ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer with hourly billing.`,
     },
     {
       question: 'How long does it take to complete an estate plan?',
