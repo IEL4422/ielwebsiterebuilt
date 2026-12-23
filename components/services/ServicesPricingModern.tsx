@@ -285,8 +285,8 @@ const priceGroups: Array<{ label: string; rows: Row[] }> = [
     label: 'Powers of Attorney & Guardianship',
     rows: [
       { name: 'Powers of Attorney', individual: usd(A_LA_CARTE.powersOfAttorneyIndividual), joint: usd(A_LA_CARTE.powersOfAttorneyJoint), notes: 'Property and health care POAs prepared together.' },
-      { name: 'Adult Guardianship — Uncontested', individual: `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing`, joint: '', notes: 'All court filing fees included; bond premiums and guardian ad litem fees billed separately.' },
-      { name: 'Emergency + Full Adult Guardianship', individual: `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing`, joint: '', notes: `The same retainer as a standard case; the full case is billed hourly against it. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} Filing fees included; bond premiums and GAL fees separate.` },
+      { name: 'Adult Guardianship — Uncontested', individual: `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing`, joint: '', notes: 'Court filing fees, bond premiums and guardian ad litem fees billed separately.' },
+      { name: 'Emergency + Full Adult Guardianship', individual: `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing`, joint: '', notes: `The same retainer as a standard case; the full case is billed hourly against it. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} Filing fees, bond premiums and GAL fees billed separately.` },
       { name: 'Minor Guardianship — Uncontested', individual: `${usd(GUARDIANSHIP_RETAINER.minorUncontested)} retainer; hourly billing`, joint: '', notes: 'Rates and anticipated costs are explained before representation begins.' },
       { name: 'Contested Guardianship', individual: `${usd(GUARDIANSHIP_RETAINER.contested)} retainer; hourly billing`, joint: '', notes: 'Same hourly rates as every guardianship. The retainer is not a fixed total fee.' },
       { name: 'Annual Report on the Ward', individual: `${usd(GUARDIANSHIP_COMPLIANCE.annualReportPerson)} / year`, joint: '', notes: 'Personal annual report preparation and filing. Estate accounting is not included in this fee.' },
@@ -497,7 +497,7 @@ export function ServicesPricingModern() {
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
             {[
               ['Powers of Attorney', `${usd(A_LA_CARTE.powersOfAttorneyIndividual)} individual / ${usd(A_LA_CARTE.powersOfAttorneyJoint)} joint`, 'Property and health care POAs prepared together.', '/chicago-powers-of-attorney-lawyer/'],
-              ['Uncontested Guardianship', `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing`, `${GUARDIANSHIP_HOURLY_NOTE} All filing fees included. Bond premiums and GAL fees are separate.`, '/adult-guardianship-lawyer/'],
+              ['Uncontested Guardianship', `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing`, `${GUARDIANSHIP_HOURLY_NOTE} Filing fees, bond premiums and GAL fees are billed separately.`, '/adult-guardianship-lawyer/'],
               ['Emergency + Full Adult Case', `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing`, `The same retainer as a standard case; the full case is billed hourly against it. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE}`, '/adult-guardianship-lawyer/#emergency'],
               ['Contested Guardianship', `${usd(GUARDIANSHIP_RETAINER.contested)} retainer; hourly billing`, 'For an objection, a competing petition or a guardian removal. Billed at the same hourly rates; the retainer is not a fixed total fee.', '/guardianship/#contested'],
             ].map(([title, price, body, href], index) => {

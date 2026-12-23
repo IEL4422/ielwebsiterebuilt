@@ -156,7 +156,7 @@ const answers: Answer[] = [
     short:
       'Adult and minor guardianship, including emergency cases, require a $3,500 retainer with hourly billing. The retainer is not a fixed total fee.',
     detail: [
-      'Legal work is billed hourly against the retainer; court filing fees are included. Surety-bond premiums and court-appointed guardian ad litem fees are third-party expenses and are not included.',
+      'Legal work is billed hourly against the retainer; court filing fees are billed separately. Surety-bond premiums and court-appointed guardian ad litem fees are also separate third-party expenses.',
       'The emergency package includes filing of the emergency motion and temporary-guardianship petition during the same calendar week when purchased by Tuesday. The court—not the firm—controls the hearing date and decides whether temporary relief is granted.',
       'A contested adult or minor guardianship also uses a $3,500 retainer with hourly billing at the same rates. It usually costs more because it takes more time.',
     ],

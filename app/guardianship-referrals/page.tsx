@@ -97,7 +97,7 @@ export default function GuardianshipReferralsPage() {
                 {[
                   ['1', 'Conflict and urgency review', 'The firm first determines whether it can evaluate the matter and whether an immediate deadline requires priority attention.'],
                   ['2', 'Authority screening', 'The attorney reviews existing POAs and less restrictive options before recommending court intervention.'],
-                  ['3', 'Concrete scope and price', 'The family receives the applicable service scope, included filing fees, and disclosure that bond and GAL fees are separate.'],
+                  ['3', 'Concrete scope and price', 'The family receives the applicable service scope, and disclosure that filing, bond and GAL fees are separate.'],
                 ].map(([number, title, body]) => <li key={number} className="flex gap-4"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white font-bold text-[#33414E]">{number}</span><div><h3 className="font-bold">{title}</h3><p className="mt-1 text-sm leading-relaxed text-white/75">{body}</p></div></li>)}
               </ol>
             </div>

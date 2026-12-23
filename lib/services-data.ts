@@ -752,11 +752,10 @@ export const guardianshipServices: Service[] = [
     description: 'For an adult who can no longer safely make personal, medical, or financial decisions. The firm evaluates the facts and handles the uncontested petition, physician-report coordination, guardian ad litem coordination, and hearing.',
     includes: [
       'Guardianship petition and required court filings',
-      'All court filing fees',
       'Physician-report and guardian ad litem coordination',
       'Guidance through the hearing and appointment process'
     ],
-    note: GUARDIANSHIP_HOURLY_NOTE + ' The retainer is applied to hourly legal work, not a fixed total fee. Rates and anticipated costs are explained before representation begins. Court approval of fees may be required. All court filing fees are included. Bond premiums and guardian ad litem fees are not included and are disclosed separately. After appointment, Illinois requires an annual report on the ward every year the guardianship continues — $750 each year it is filed.'
+    note: GUARDIANSHIP_HOURLY_NOTE + ' The retainer is applied to hourly legal work, not a fixed total fee. Rates and anticipated costs are explained before representation begins. Court approval of fees may be required. Court filing fees, bond premiums and guardian ad litem fees are billed separately. After appointment, Illinois requires an annual report on the ward every year the guardianship continues — $750 each year it is filed.'
   },
   {
     id: 'emergency-temporary-adult-guardianship',
@@ -773,7 +772,6 @@ export const guardianshipServices: Service[] = [
       EMERGENCY_GUARDIANSHIP_FILING_TIMELINE,
       'Priority preparation of the proposed temporary order',
       'Preparation for and appearance at one temporary-guardianship hearing',
-      'All court filing fees for the temporary and full guardianship petitions',
       'Coordination of notice requirements and supporting documentation'
     ],
     note: `${GUARDIANSHIP_HOURLY_NOTE} The ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer is applied to hourly legal work and is not a fixed total fee. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} Bond premiums and guardian ad litem fees are not included. The court controls the hearing date and whether relief is granted. If the matter becomes contested, the same hourly rates apply.`
@@ -790,11 +788,10 @@ export const guardianshipServices: Service[] = [
     description: 'For a relative or other adult who needs legal authority to care for a minor child when a parent cannot or where a parent consents.',
     includes: [
       'Guardianship petition and required court filings',
-      'All court filing fees',
       'Notice and hearing preparation',
       'Guidance through appointment and letters of office'
     ],
-    note: GUARDIANSHIP_HOURLY_NOTE + ' The retainer is applied to hourly legal work, not a fixed total fee. Rates and anticipated costs are explained before representation begins. Court approval of fees may be required. All court filing fees are included. Bond premiums and guardian ad litem fees, if required, are not included. This service is for uncontested matters. After appointment, the annual report on the ward is $750 each year it is filed.'
+    note: GUARDIANSHIP_HOURLY_NOTE + ' The retainer is applied to hourly legal work, not a fixed total fee. Rates and anticipated costs are explained before representation begins. Court approval of fees may be required. Any court filing fees, bond premiums and guardian ad litem fees are billed separately. This service is for uncontested matters. After appointment, the annual report on the ward is $750 each year it is filed.'
   },
   {
     id: 'annual-report-ward',
