@@ -97,12 +97,12 @@ export default function GuardianshipPage() {
         <div className="mt-12 max-w-4xl space-y-4 text-slate-600 leading-relaxed">
           <h3 className="font-['Plus_Jakarta_Sans'] text-xl font-bold text-[#33414E]">How adult guardianship is billed</h3>
           <p>{GUARDIANSHIP_HOURLY_NOTE}</p>
-          <p>An uncontested adult guardianship of the person and estate is a <strong>{usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer with hourly billing</strong>. Legal work is billed hourly against the retainer. <strong>All court filing fees are included</strong>. Representation covers: the petition, physician-report coordination, personal-service coordination, GAL coordination, inventory and surety-bond coordination, and hearing. <strong>Bond premiums and court-appointed guardian ad litem fees are not included</strong> because they are third-party charges.</p>
+          <p>An uncontested adult guardianship of the person and estate is a <strong>{usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer with hourly billing</strong>. Legal work is billed hourly against the retainer. <strong>Court filing fees are billed separately</strong>. Representation covers: the petition, physician-report coordination, personal-service coordination, GAL coordination, inventory and surety-bond coordination, and hearing. <strong>Bond premiums and court-appointed guardian ad litem fees are also separate</strong> because they are third-party charges.</p>
           <p className="border-l-4 border-[#4A708B] bg-[#f8f9fa] p-4 rounded-r-lg"><strong>What you pay after the case ends.</strong> The {usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer is applied to hourly work, not a fixed total fee. Being appointed guardian carries an ongoing court obligation: a guardian of the person must file an <strong>annual report on the ward</strong> every year the guardianship continues (755 ILCS 5/11a-17(b)). We prepare and file that report for <strong>{usd(GUARDIANSHIP_COMPLIANCE.annualReportPerson)} per year</strong>. It is a separate recurring fee, billed separately from hourly legal work.</p>
           <p>A guardianship becomes <strong>contested</strong> when the respondent objects, a competing petition is filed, or a sitting guardian is challenged. Contested representation is a <strong>{usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing</strong> at the same rates.</p>
         </div>
         <div className="mt-8 grid md:grid-cols-3 gap-4 max-w-4xl">
-          <div className="border-2 border-[#33414E] rounded-xl p-5"><p className="text-xs font-bold uppercase tracking-wider text-[#4A708B] mb-2">Uncontested — person &amp; estate</p><p className="font-['Plus_Jakarta_Sans'] text-2xl font-bold text-[#33414E]">{usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing</p><p className="text-slate-500 text-xs mt-1">Filing fees included; bond premiums and GAL fees separate.</p></div>
+          <div className="border-2 border-[#33414E] rounded-xl p-5"><p className="text-xs font-bold uppercase tracking-wider text-[#4A708B] mb-2">Uncontested — person &amp; estate</p><p className="font-['Plus_Jakarta_Sans'] text-2xl font-bold text-[#33414E]">{usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing</p><p className="text-slate-500 text-xs mt-1">Filing fees, bond premiums and GAL fees billed separately.</p></div>
           <div className="border border-slate-200 rounded-xl p-5 bg-white"><p className="text-xs font-bold uppercase tracking-wider text-[#4A708B] mb-2">Contested</p><p className="font-['Plus_Jakarta_Sans'] text-2xl font-bold text-[#33414E]">{usd(GUARDIANSHIP_RETAINER.contested)} retainer</p><p className="text-slate-500 text-sm mt-1">Hourly billing at the same rates.</p></div>
           <div className="border border-slate-200 rounded-xl p-5 bg-[#f0f7f4]"><p className="text-xs font-bold uppercase tracking-wider text-[#1d6a4f] mb-2">Personal Annual Report</p><p className="font-['Plus_Jakarta_Sans'] text-2xl font-bold text-[#33414E]">{usd(GUARDIANSHIP_COMPLIANCE.annualReportPerson)} / yr</p></div>
         </div>
@@ -115,14 +115,14 @@ export default function GuardianshipPage() {
             <p className="text-sm font-bold uppercase tracking-wider text-[#9A3E38]">Immediate welfare or asset protection</p>
             <h2 className="mt-2 font-['Plus_Jakarta_Sans'] text-2xl font-bold text-[#33414E] md:text-3xl">Emergency Temporary Adult Guardianship</h2>
             <p className="mt-4 leading-relaxed text-slate-600">When a decision cannot safely wait for the regular hearing, Illinois law allows the court to appoint a temporary guardian with specifically limited powers. The temporary petition must be filed with or after the full guardianship petition, and the court decides whether immediate protection is necessary.</p>
-            <p className="mt-4 leading-relaxed text-slate-600">Emergency cases use the same <strong>{usd(GUARDIANSHIP_RETAINER.adultUncontested)}</strong> retainer with hourly billing, not a fixed total fee. It includes filing of the emergency motion and temporary-guardianship petition during the same calendar week when purchased by Tuesday. All court filing fees are included. Bond premiums and GAL fees are not included.</p>
+            <p className="mt-4 leading-relaxed text-slate-600">Emergency cases use the same <strong>{usd(GUARDIANSHIP_RETAINER.adultUncontested)}</strong> retainer with hourly billing, not a fixed total fee. It includes filing of the emergency motion and temporary-guardianship petition during the same calendar week when purchased by Tuesday. Court filing fees, bond premiums and GAL fees are billed separately.</p>
             <Link href="/adult-guardianship-lawyer/#emergency" className="mt-5 inline-flex items-center rounded-full bg-[#B44B43] px-6 py-3 text-sm font-bold text-white hover:bg-[#963C36]">Review Emergency Guardianship</Link>
           </div>
           <div className="rounded-2xl border border-[#F0C7C3] bg-white p-6 shadow-sm">
             <p className="text-xs font-bold uppercase tracking-wide text-[#9A3E38]">Emergency + full case</p>
             <p className="mt-2 text-4xl font-extrabold text-[#33414E]">{usd(GUARDIANSHIP_RETAINER.adultUncontested)}</p>
             <p className="mt-2 text-sm text-slate-500">Retainer with hourly billing; not a fixed total fee</p>
-            <ul className="mt-5 space-y-2 text-sm text-slate-700"><li>• Same-week filing of the emergency motion and temporary petition when purchased by Tuesday</li><li>• Proposed temporary order</li><li>• One temporary-guardianship hearing</li><li>• Full uncontested guardianship through regular appointment</li><li>• All court filing fees included</li></ul>
+            <ul className="mt-5 space-y-2 text-sm text-slate-700"><li>• Same-week filing of the emergency motion and temporary petition when purchased by Tuesday</li><li>• Proposed temporary order</li><li>• One temporary-guardianship hearing</li><li>• Full uncontested guardianship through regular appointment</li></ul>
             <p className="mt-4 text-xs leading-relaxed text-slate-500">No result or hearing date is guaranteed. If the matter becomes contested, contested-matter billing applies.</p>
           </div>
         </div>
@@ -159,13 +159,13 @@ export default function GuardianshipPage() {
         <div className="mt-12 max-w-4xl space-y-4 text-slate-600 leading-relaxed">
           <h3 className="font-['Plus_Jakarta_Sans'] text-xl font-bold text-[#33414E]">Minor guardianship with hourly billing</h3>
           <p>{GUARDIANSHIP_HOURLY_NOTE}</p>
-          <p>An uncontested minor guardianship requires a <strong>{usd(GUARDIANSHIP_RETAINER.minorUncontested)} retainer with hourly billing</strong>. The retainer is applied to legal work and is not a fixed total fee. Court filing fees are included; bond premiums and court-appointed GAL fees, if required, are separate.</p>
+          <p>An uncontested minor guardianship requires a <strong>{usd(GUARDIANSHIP_RETAINER.minorUncontested)} retainer with hourly billing</strong>. The retainer is applied to legal work and is not a fixed total fee. Any court filing fees, bond premiums and court-appointed GAL fees are billed separately.</p>
           <p className="border-l-4 border-[#4A708B] bg-[#f8f9fa] p-4 rounded-r-lg"><strong>What you pay after the case ends.</strong> The {usd(GUARDIANSHIP_RETAINER.minorUncontested)} retainer is applied to hourly work, not a fixed total fee. Being appointed guardian carries an ongoing court obligation: a guardian of the person must file an <strong>annual report on the ward</strong> every year the guardianship continues (755 ILCS 5/11a-17(b)). We prepare and file that report for <strong>{usd(GUARDIANSHIP_COMPLIANCE.annualReportPerson)} per year</strong>. It is a separate recurring fee, billed separately from hourly legal work.</p>
         </div>
         <div className="mt-8 max-w-md border-2 border-[#33414E] rounded-xl p-6 bg-white">
           <p className="text-xs font-bold uppercase tracking-wider text-[#4A708B] mb-2">Minor Guardianship — uncontested</p>
           <p className="font-['Plus_Jakarta_Sans'] text-4xl font-bold text-[#33414E]">{usd(GUARDIANSHIP_RETAINER.minorUncontested)}</p>
-          <p className="text-slate-500 text-sm mt-1">Retainer with hourly billing. Court filing fees included.</p>
+          <p className="text-slate-500 text-sm mt-1">Retainer with hourly billing. Any court filing fees billed separately.</p>
         </div>
       </div></div></section>
 
