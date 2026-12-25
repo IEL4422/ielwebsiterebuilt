@@ -90,7 +90,7 @@ const MORE = [
   },
 ]
 
-const H2 = 'text-2xl font-extrabold leading-tight text-[#33414E] sm:text-3xl lg:text-[2.1rem]'
+const H2 = '[text-wrap:balance] text-2xl font-extrabold leading-tight text-[#33414E] sm:text-3xl lg:text-[2.1rem]'
 const BODY = 'mt-4 text-base leading-relaxed text-slate-700 sm:text-lg'
 
 function Points({ items }: { items: string[] }) {
@@ -158,9 +158,10 @@ export default function WhyWereDifferentPage() {
         title="See where your case stands, any time"
         picture={
           <>
-            <div className="grid items-center gap-8 sm:grid-cols-2 sm:gap-5">
+            <div className="grid items-center gap-8 sm:grid-cols-[1.2fr_1fr] sm:gap-5 lg:grid-cols-1 xl:grid-cols-[1.2fr_1fr]">
               <PortalHomePicture />
-              <PortalStepsPicture />
+              {/* Too narrow for two pictures side by side between 1024 and 1280. */}
+              <div className="lg:hidden xl:block"><PortalStepsPicture /></div>
             </div>
             <ExampleNote />
           </>

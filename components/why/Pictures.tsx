@@ -42,15 +42,15 @@ const TABS = [
 function PortalScreen({ tab, children }: { tab: string; children: ReactNode }) {
   return (
     <Phone>
-      <div className="flex items-center justify-between border-b border-[#D3DAE8] bg-[#EEF1F8] px-3.5 py-3 text-[#34508A]">
-        <span className="flex w-10 items-center gap-1 text-[11px] font-medium"><Sparkles className="h-3.5 w-3.5" />Ask</span>
-        <span className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.06em]">Illinois Estate Law</span>
-        <span className="flex w-10 justify-end"><Bell className="h-4 w-4" /></span>
+      <div className="flex items-center justify-between border-b border-[#D3DAE8] bg-[#EEF1F8] px-3 py-3 text-[#34508A]">
+        <span className="flex flex-1 items-center gap-1 text-[11px] font-medium"><Sparkles className="h-3.5 w-3.5" />Ask</span>
+        <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.03em]">Illinois Estate Law</span>
+        <span className="flex flex-1 justify-end"><Bell className="h-4 w-4" /></span>
       </div>
       <div className="space-y-3 p-3.5 text-[#1F2430]">{children}</div>
       <div className="flex border-t border-[#D3DAE8] bg-[#EEF1F8] pb-1">
         {TABS.map(({ label, icon: Icon }) => (
-          <span key={label} className={`flex flex-1 flex-col items-center gap-1 py-2.5 text-[10px] ${label === tab ? 'font-semibold text-[#22386A]' : 'text-[#3B5487]'}`}>
+          <span key={label} className={`flex flex-1 flex-col items-center gap-1 py-2.5 text-[9px] tracking-tight ${label === tab ? 'font-semibold text-[#22386A]' : 'text-[#3B5487]'}`}>
             <Icon className="h-4 w-4" />{label}
           </span>
         ))}

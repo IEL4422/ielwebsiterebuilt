@@ -48,7 +48,8 @@ const allowed = shots ? ['i.imgur.com', 'fonts.googleapis.com', 'fonts.gstatic.c
         assert(heading.y >= header.y + header.height - 1 && heading.y < 900, `${id} heading in view at ${width}: ${heading.y}`);
       }
       if (shots) {
-        await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); });
+        await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); document.activeElement.blur(); });
+        await page.mouse.move(0, 0);
         await page.waitForTimeout(800);
         await page.addStyleTag({ content: 'header{position:static!important}elevenlabs-convai{display:none!important}' });
         await page.screenshot({ path: path.join(shots, `page-${width}.jpg`), type: 'jpeg', quality: 82, fullPage: true });

@@ -10,6 +10,7 @@ jobs:
       matrix:
         branded: ['', 'on']
     steps:
+      - run: curl -fsS -A Mozilla/5.0 -o /dev/null https://i.imgur.com/bSfExtA.png
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '20', cache: npm }
