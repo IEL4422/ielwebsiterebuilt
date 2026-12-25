@@ -22,6 +22,8 @@ const allowed = shots ? ['i.imgur.com', 'fonts.googleapis.com', 'fonts.gstatic.c
       page.on('pageerror', (error) => errors.push(error.message));
       await page.route('**/*', (route) => {
         const target = new URL(route.request().url());
+        // The photo host refuses pages on a local address, so leave the address out.
+        if (shots && target.hostname === 'i.imgur.com') { const { referer, ...headers } = route.request().headers(); return route.fetch({ headers }).then((response) => route.fulfill({ response })); }
         if (route.request().method() === 'GET' && (target.origin === origin || allowed.includes(target.hostname))) return route.continue();
         if (target.hostname === 'i.imgur.com') return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><rect width="240" height="240" fill="#547298"/></svg>' });
         return route.abort();
