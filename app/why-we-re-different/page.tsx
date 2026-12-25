@@ -107,7 +107,7 @@ function Points({ items }: { items: string[] }) {
 }
 
 function MoreLink({ href, children }: { href: string; children: ReactNode }) {
-  const className = 'mt-6 inline-flex min-h-11 items-center gap-2 font-bold text-[#547298] hover:text-[#33414E]'
+  const className = 'mt-6 inline-flex min-h-[44px] items-center gap-2 font-bold text-[#547298] hover:text-[#33414E]'
   const arrow = <ArrowRight className="h-4 w-4" aria-hidden="true" />
   return href.startsWith('http')
     ? <a href={href} className={className}>{children} {arrow}</a>
@@ -147,7 +147,7 @@ export default function WhyWereDifferentPage() {
           </p>
           <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-2.5">
             {JUMP_LINKS.map(({ href, label }) => (
-              <a key={href} href={href} className="inline-flex min-h-11 items-center rounded-full border border-[#B9CADB] bg-white px-4 text-sm font-semibold text-[#33414E] hover:border-[#547298] hover:bg-[#F4F8FC]">{label}</a>
+              <a key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-full border border-[#B9CADB] bg-white px-4 text-sm font-semibold text-[#33414E] hover:border-[#547298] hover:bg-[#F4F8FC]">{label}</a>
             ))}
           </nav>
         </div>
@@ -288,7 +288,7 @@ export default function WhyWereDifferentPage() {
                 <Icon className="h-7 w-7 text-[#547298]" aria-hidden="true" />
                 <h3 className="mt-4 text-lg font-bold leading-snug text-[#33414E]">{title}</h3>
                 <p className="mt-2 flex-1 leading-relaxed text-slate-700">{body}</p>
-                <Link href={href} className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-[#547298] hover:text-[#33414E]">{link} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                <Link href={href} className="mt-4 inline-flex min-h-[44px] items-center gap-2 font-bold text-[#547298] hover:text-[#33414E]">{link} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               </div>
             ))}
           </div>
@@ -307,8 +307,8 @@ export default function WhyWereDifferentPage() {
               Because you should always know what is happening, what it costs, and who to ask. We help with estate planning, probate, guardianship, trust administration, deeds and home closings across Illinois.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link href="/book-consultation/" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#33414E] px-7 py-3 font-bold text-white hover:bg-[#232D36]">Book a free consultation</Link>
-              <Link href="/get-started/" className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-[#7E9CC0] bg-white px-7 py-3 font-bold text-[#33414E] hover:border-[#547298]">Get started online</Link>
+              <Link href="/book-consultation/" className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#33414E] px-7 py-3 font-bold text-white hover:bg-[#232D36]">Book a free consultation</Link>
+              <Link href="/get-started/" className="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-[#7E9CC0] bg-white px-7 py-3 font-bold text-[#33414E] hover:border-[#547298]">Get started online</Link>
             </div>
           </div>
         </div>

@@ -51,8 +51,8 @@ const allowed = shots ? ['i.imgur.com', 'fonts.googleapis.com', 'fonts.gstatic.c
         await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); });
         await page.waitForTimeout(800);
         await page.addStyleTag({ content: 'header{position:static!important}elevenlabs-convai{display:none!important}' });
-        await page.screenshot({ path: path.join(shots, `page-${width}.png`), fullPage: true });
-        if (width === 390 || width === 1280) for (const id of ['client-portal', 'your-documents', 'text-updates', 'your-team', 'clear-prices', 'from-home']) await page.locator(`#${id}`).screenshot({ path: path.join(shots, `${id}-${width}.png`) });
+        await page.screenshot({ path: path.join(shots, `page-${width}.jpg`), type: 'jpeg', quality: 82, fullPage: true });
+        if (width === 390 || width === 1280) for (const id of ['client-portal', 'your-documents', 'text-updates', 'your-team', 'clear-prices', 'from-home']) await page.locator(`#${id}`).screenshot({ path: path.join(shots, `${id}-${width}.jpg`), type: 'jpeg', quality: 88 });
       }
       assert.deepEqual(errors, [], `page errors at ${width}`);
       if (width === 1280) {
