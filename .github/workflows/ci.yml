@@ -85,3 +85,4 @@ jobs:
           node scripts/verify-estate-tax-calculator.cjs
           node scripts/verify-real-estate-pricing.cjs
           node scripts/verify-advanced-trust-pricing.cjs
+          node scripts/verify-why-different.cjs
