@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'In-Person Consultations | Illinois Estate Law',
-  description: 'Schedule an in-person estate planning or probate consultation at our Chicago office. Meet face-to-face with an experienced Illinois attorney. Call (312) 373-0731.',
+  title: 'In-Person Meetings for Current Clients',
+  description: 'Current clients of Illinois Estate Law can meet with us in person, by appointment, at locations across Illinois. New clients start with a virtual consultation. Call (312) 373-0731.',
   alternates: {
     canonical: 'https://www.illinoisestatelaw.com/in-person-consultations/',
   },

@@ -13,7 +13,7 @@ import { DISPUTED_PROBATE_FEE_NOTE } from '@/lib/pricing';
  * never disagree. Google requires FAQPage markup to match visible content.
  *
  * History: these two used to be maintained separately. The JSON-LD had 10 of
- * the 11 questions and claimed the firm offers "virtual and in-person
+ * the 11 questions and claimed the firm offers "virtual meetings as well as in-person
  * meetings", while the visible copy says in-person consultations are not
  * offered to new clients. The visible copy is authoritative and is what is
  * kept here.

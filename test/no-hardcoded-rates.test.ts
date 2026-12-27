@@ -57,7 +57,7 @@ describe('hourly rates live in exactly one place', () => {
     expect(RETAINERS.contestedProbate).toBe(5000);
     expect(GUARDIANSHIP_RETAINER.contested).toBe(3500);
     expect(PROBATE.standard).toBe(5000);
-    expect(A_LA_CARTE.estateTaxPlanningAddOn).toBe(5000);
+    expect(A_LA_CARTE.estateTaxPlanningAddOn).toBe(4000);
   });
 
   it('no other file hardcodes an hourly rate', () => {

@@ -19,7 +19,7 @@ export const FIRM = {
   mapUrl: 'https://maps.app.goo.gl/EvyUmQa3QaEx4dzm9',
   reviewUrl: 'https://g.page/r/CXtTQeh-RTV-EBM/review',
   googleProfileUrl: 'https://g.page/r/CXtTQeh-RTV-EBM',
-  hoursText: 'Monday to Friday, 9:00 AM to 5:00 PM Central',
+  hoursText: 'Monday to Thursday, 9:00 AM to 5:00 PM, and Friday, 9:00 AM to 1:00 PM Central',
   logo: 'https://i.imgur.com/bSfExtA.png',
   sameAs: [
     'https://www.facebook.com/profile.php?id=61561472971623',
@@ -32,16 +32,23 @@ export const FIRM = {
 } as const;
 
 /**
- * Office hours. Assumed Monday-Friday 9:00-17:00 America/Chicago.
- * If the firm keeps different or additional days, edit this one array and both
- * the JSON-LD and the on-page hours text follow.
+ * Office hours, America/Chicago. The office closes at 1 PM every Friday (Mary).
+ * The JSON-LD and every on-page hours line read from here and FIRM.hoursText.
  */
-export const OPENING_HOURS = {
-  '@type': 'OpeningHoursSpecification',
-  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-  opens: '09:00',
-  closes: '17:00',
-};
+export const OPENING_HOURS = [
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+    opens: '09:00',
+    closes: '17:00',
+  },
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Friday'],
+    opens: '09:00',
+    closes: '13:00',
+  },
+];
 
 export const postalAddress = {
   '@type': 'PostalAddress',

@@ -103,7 +103,7 @@ export default function ContactPage() {
                       <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.59V6h-2v7.41l4.29 4.3 1.42-1.42L13 12.59Z" />
                     </svg>
                     <span className="font-['Plus_Jakarta_Sans'] font-medium">
-                      Office hours: Monday&ndash;Friday, 9:00 AM&ndash;5:00 PM Central
+                      Office hours: Monday&ndash;Thursday, 9:00 AM&ndash;5:00 PM; Friday, 9:00 AM&ndash;1:00 PM Central
                     </span>
                   </p>
 

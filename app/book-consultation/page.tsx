@@ -376,7 +376,7 @@ export default function BookConsultationPage() {
               <div className="mb-8 grid gap-4 rounded-xl border border-[#DCE5ED] bg-[#F4F8FC] p-5 sm:grid-cols-2">
                 <div>
                   <p className="text-sm font-bold text-[#33414E]">Choose a time that works for you</p>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">Available appointment times are shown live in the calendar below. Virtual and in-person options appear when available.</p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">Available appointment times are shown live in the calendar below. Consultations are by video or phone.</p>
                 </div>
                 <div>
                   <p className="text-sm font-bold text-[#33414E]">Helpful to have ready</p>

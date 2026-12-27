@@ -57,7 +57,7 @@ Choose a service
               Book a Free Consultation
             </h3>
             <p className="text-white/70 leading-relaxed mb-6 flex-1">
-              Free, no obligation, same-week availability. Meet virtually or in person, whatever works for you.
+              Free, no obligation, same-week availability. Meet with an attorney by video or phone, from anywhere in Illinois.
             </p>
             <Link
               href="/book-consultation/"
