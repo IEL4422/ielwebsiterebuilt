@@ -334,7 +334,7 @@ export default function ComparePackagesPage() {
               The <strong>Trust Package</strong> provides a complete estate plan with a trust, will, powers of attorney, and all supporting documents.
             </p>
             <p className="text-gray-700">
-              The <strong>À La Carte Trust</strong> includes only the revocable living trust document itself, without any additional estate planning documents or services.
+              The <strong>À La Carte Trust</strong> includes the revocable living trust, one deed of real estate into the trust, trust funding guidance, notarization, and your portfolio and client portal. It does not include powers of attorney, healthcare directives, or a will.
             </p>
           </Card>
 

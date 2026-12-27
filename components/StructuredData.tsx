@@ -50,7 +50,7 @@ export function StructuredData() {
           { '@type': 'City', name: 'Chicago' },
         ],
         availableLanguage: ['English', 'Arabic'],
-        openingHoursSpecification: [OPENING_HOURS],
+        openingHoursSpecification: OPENING_HOURS,
         knowsAbout: [
           'Illinois estate planning',
           'Illinois probate and estate administration',

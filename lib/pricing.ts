@@ -200,7 +200,8 @@ export const A_LA_CARTE = {
   willAmendmentIndividual: 500,
   willAmendmentJoint: 750,
   specialNeedsPlanning: 4000,
-  estateTaxPlanningAddOn: 5000,
+  /** One advanced irrevocable trust, same price as every other standalone trust; matches the portal and the agreement. Mary 2026-12-27. */
+  estateTaxPlanningAddOn: 4000,
   /** Every standalone deed (TODI, quitclaim, life estate, additional deed to trust), recording included. Mary 2026-11-30. */
   deed: 750,
 } as const;

@@ -156,7 +156,7 @@ export function CategorizedServices({
             'HIPAA Authorization',
             'End of Life Planner (complimentary gift)',
             'Personal Property Memorandum',
-            '1 Transfer on Death Instrument (TODI) of Real Estate to Trust',
+            '1 deed of real estate into the trust, recording included',
             'Trust Funding Guidance',
             'Online or Mobile Notarization',
             'Physical & Digital Portfolio',
@@ -447,7 +447,8 @@ export function CategorizedServices({
           includes: [
             'Full legal representation of the spouse throughout probate proceedings',
             'Advice and consultation regarding spousal rights and interests',
-            'Filing of claims against the estate, including spousal claim for 50% of the estate if not otherwise provided for in that amount in the will',
+            'Filing claims against the estate and, if there is a will, renouncing it to claim the spouse’s share under Illinois law (one third if there are descendants, one half if not)',
+            'Without a will, claiming the spouse’s share: one half if there are descendants, the entire estate if not',
             'Attendance at all court hearings on behalf of the spouse',
             'Attorney consultations related to the included scope'
           ]

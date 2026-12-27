@@ -99,7 +99,7 @@ export function Footer() {
                 </Link>
                 <p className="flex items-start gap-2 sm:gap-3 text-[#FEFEFE] font-medium text-sm sm:text-base">
                   <Clock className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0 mt-0.5" />
-                  <span>Hours: Monday&ndash;Friday, 9:00 AM&ndash;5:00 PM Central</span>
+                  <span>Hours: Monday&ndash;Thursday, 9:00 AM&ndash;5:00 PM; Friday, 9:00 AM&ndash;1:00 PM Central</span>
                 </p>
                 <Link
                   href="https://g.page/r/CXtTQeh-RTV-EBM/review"

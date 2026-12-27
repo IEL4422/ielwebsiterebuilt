@@ -133,7 +133,7 @@
    "catalogId": "estate-tax-planning-addon",
    "category": null,
    "list": null,
-   "price": 5000,
+   "price": 4000,
    "active": true,
    "consult": false
   },
@@ -157,7 +157,7 @@
    "catalogId": "estate-tax-planning-addon",
    "category": "estate-planning",
    "list": "aLaCarte",
-   "price": 5000,
+   "price": 4000,
    "active": true,
    "consult": false
   },

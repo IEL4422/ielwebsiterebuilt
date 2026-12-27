@@ -16,7 +16,7 @@ const facts: { icon: typeof Calendar; label: string; sub?: string; href: string 
   {
     icon: MapPin,
     label: 'All of Illinois',
-    sub: 'Virtual & in-person available',
+    sub: 'Fully virtual, every county',
     href: '/locations/',
   },
   {

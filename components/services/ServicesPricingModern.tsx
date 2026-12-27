@@ -309,7 +309,7 @@ const included = [
   ['Notarization Included', 'Online or mobile notarization included on all packages.'],
   ['Client Portal Access', 'Track status, message your attorney, and access documents 24/7.'],
   ['Physical & Digital Portfolio', 'Your finished plan delivered both ways.'],
-  ['Same-Week Appointments', 'Virtual or in-person, at your pace, anywhere in Illinois.'],
+  ['Same-Week Appointments', 'By video or phone, at your pace, anywhere in Illinois.'],
   ['Payment Plans', 'We are pleased to offer payment plans for all services.'],
   ['Trust Deed Included', 'Trust packages include one deed of real estate into the trust, recording included.'],
 ];
