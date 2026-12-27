@@ -37,7 +37,8 @@ describe('client-facing statements match the firm’s terms', () => {
   });
 
   it('lists the trust deed the packages include, not a TODI into the trust', () => {
-    expect(using(/TODI\) of Real Estate to Trust/)).toEqual([]);
+    expect(using(/TODI\)? of Real Estate to Trust/)).toEqual([]);
+    expect(readFileSync(join(process.cwd(), 'scripts/pricing-sheet.template.html'), 'utf8')).not.toMatch(/TODI of Real Estate to Trust/);
   });
 
   it('describes the standalone trust the way the comparison table does', () => {
