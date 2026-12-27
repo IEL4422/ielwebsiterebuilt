@@ -42,6 +42,8 @@ describe('client-facing statements match the firm’s terms', () => {
 
   it('describes the standalone trust the way the comparison table does', () => {
     expect(using(/includes only the revocable living trust document itself/)).toEqual([]);
+    const table = readFileSync('app/compare-packages/page.tsx', 'utf8').split("name: 'À La Carte Trust'")[1];
+    expect(table).toMatch(/'Pour-Over Will': false/);
   });
 
   it('prices the estate tax add-on like every other standalone trust', () => {
