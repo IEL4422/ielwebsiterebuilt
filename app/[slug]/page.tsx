@@ -216,7 +216,7 @@ export default function CityEstatePlanningPage({
                       Whether you need a simple will, a revocable living trust, powers of attorney, or healthcare directives, our firm offers a fully virtual process that allows you to complete your entire estate plan from the comfort of your home.
                     </p>
                     <p>
-                      Our attorneys work directly with clients, offering clear communication, transparent pricing, and defined scopes of work. Standard planning matters use concrete flat fees; Contested Probate is a {usd(PROBATE.contestedProbateFlatFee)} flat fee that includes negotiation with heirs and other attorneys, and Litigation of Estate is quoted on a case by case basis after a consultation. {meetingText}
+                      Our attorneys work directly with clients, offering clear communication, transparent pricing, and defined scopes of work. Standard planning matters use concrete flat fees; Contested Probate is a {usd(PROBATE.contestedProbateFlatFee)} flat fee that includes negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys, and Litigation of Estate is quoted on a case by case basis after a consultation. {meetingText}
                     </p>
                     <p>
                       If you need probate assistance in {loc.county}, our firm also handles full probate administration, summary probate, and heir representation at the {loc.countyCourtName}. We serve all of Illinois and can help with estate matters in any county.

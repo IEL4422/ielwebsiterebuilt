@@ -254,10 +254,10 @@ export const serviceCategories: ServiceCategory[] = [
       },
       {
         name: 'Standard Probate',
-        subtitle: 'Uncontested estates valued at $4,000,000 or less',
+        subtitle: 'Uncontested estates of any size',
         fixedPrice: PROBATE.standard,
         includes: probateIncludes,
-        note: 'Uncontested matters only. Surety bond premium, if required, is paid directly to the bond provider and is NOT included in the flat fee.'
+        note: 'Uncontested matters only. Surety bond premium, if required, is paid directly to the bond provider and is NOT included in the flat fee. Estate tax returns are not included; an accountant prepares them separately.'
       },
       {
         name: probateGuardianship.name,
@@ -268,9 +268,9 @@ export const serviceCategories: ServiceCategory[] = [
       },
       {
         name: 'Contested Probate',
-        subtitle: 'Includes negotiation with heirs and other attorneys',
+        subtitle: 'Includes negotiation, collaboration and settlement discussions',
         fixedPrice: PROBATE.contestedProbateFlatFee,
-        includes: ['Negotiation with heirs and other attorneys', ...probateIncludes],
+        includes: ['Negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys', ...probateIncludes],
         note: CONTESTED_PROBATE_FEE_NOTE
       },
       {
@@ -283,14 +283,6 @@ export const serviceCategories: ServiceCategory[] = [
           'Negotiation with heirs, other parties and their attorneys'
         ],
         note: LITIGATION_OF_ESTATE_FEE_NOTE
-      },
-      {
-        name: 'Large Estate Probate',
-        subtitle: 'Uncontested estates exceeding $4,000,000',
-        fixedPrice: PROBATE.largeEstateBase,
-        pricingLabel: `${usd(PROBATE.largeEstateBase)} + ${PROBATE.largeEstatePercent}% of Estate Value`,
-        includes: probateIncludes,
-        note: 'Full uncontested probate administration from opening through closing. The additional 0.5% of estate value is charged at the time of administration only if the estate value exceeds $4,000,000, due to estate-tax complexity. Surety bond premium is excluded.'
       },
       {
         name: 'Probate Reopening',

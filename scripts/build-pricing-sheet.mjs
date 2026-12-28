@@ -38,8 +38,6 @@ const TOKENS = {
   STANDARD_PROBATE: usd(num('standard')),
   PROBATE_GUARDIANSHIP: usd(num('probateGuardianship')),
   TRUST_PACKAGE_JOINT: usd(num('trustPackageJoint')),
-  LARGE_ESTATE_BASE: usd(num('largeEstateBase')),
-  LARGE_ESTATE_PERCENT: num('largeEstatePercent'),
   PARTIAL_PROBATE: usd(num('partialProbate')),
   HEIR_REPRESENTATION: usd(num('heirRepresentation')),
   SPOUSAL_REPRESENTATION: usd(num('spousalRepresentation')),

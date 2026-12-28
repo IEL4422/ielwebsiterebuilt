@@ -58,7 +58,7 @@ describe('hourly rates live in exactly one place', () => {
     expect(RATES.paralegalHourly).toBe(175);
     expect(RETAINERS.contestedProbate).toBe(5000);
     expect(GUARDIANSHIP_RETAINER.contested).toBe(3500);
-    expect(PROBATE.standard).toBe(5000);
+    expect(PROBATE.standard).toBe(5500);
     expect(A_LA_CARTE.estateTaxPlanningAddOn).toBe(4000);
   });
 

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BadgeDollarSign, Building2, CircleCheck, FileSearch, Scale, Users } from 'lucide-react';
+import { ArrowRight, BadgeDollarSign, CircleCheck, FileSearch, Handshake, Scale, Users } from 'lucide-react';
 import { PROBATE, usd } from '@/lib/pricing';
 import { buyHref } from '@/lib/portal-handoff';
 import { PortalHandoffLink } from '@/components/ui/PortalHandoffLink';
@@ -22,23 +22,23 @@ const paths = [
     eyebrow: 'Full uncontested court administration',
     title: 'Standard Probate',
     price: usd(PROBATE.standard),
-    description: 'For an uncontested Illinois probate estate valued at $4,000,000 or less, from opening through closing.',
-    details: 'Court filing fees, creditor publication, and applicable recording fees are included. A required surety-bond premium is separate.',
+    description: 'For an uncontested Illinois probate estate of any size, from opening through closing.',
+    details: 'Court filing fees, creditor publication, and applicable recording fees are included. A required surety-bond premium and any estate tax return are separate.',
     serviceId: 'standard-probate',
     href: buyHref('standard-probate', { source: 'probate-paths' }),
     cta: 'Start standard probate',
     featured: true,
   },
   {
-    icon: Building2,
-    eyebrow: 'Illinois estate-tax complexity',
-    title: 'Estate Over $4 Million',
-    price: `${usd(PROBATE.largeEstateBase)} + ${PROBATE.largeEstatePercent}%`,
-    description: 'For a full uncontested probate when the estate value exceeds $4,000,000.',
-    details: `The ${PROBATE.largeEstatePercent}% estate-value charge applies at administration only when the estate exceeds $4,000,000.`,
-    serviceId: 'large-estate-probate',
-    href: buyHref('large-estate-probate', { source: 'probate-paths' }),
-    cta: 'Review large-estate service',
+    icon: Handshake,
+    eyebrow: 'Heirs or other parties disagree',
+    title: 'Contested Probate',
+    price: usd(PROBATE.contestedProbateFlatFee),
+    description: 'For an estate of any size when there is a disagreement to work out, from opening through closing.',
+    details: 'Everything in Standard Probate, plus negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys.',
+    serviceId: 'contested-probate',
+    href: buyHref('contested-probate', { source: 'probate-paths' }),
+    cta: 'Start contested probate',
   },
 ];
 
@@ -98,10 +98,10 @@ export function ProbateServicePaths() {
           </div>
 
           <div className="rounded-2xl bg-[#33414E] p-6 text-white">
-            <h3 className="text-xl font-bold">Is there a dispute?</h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/80">When heirs or other parties disagree, Contested Probate covers the full administration and the negotiation with heirs and other attorneys.</p>
-            <p className="mt-4 text-lg font-bold">Contested Probate: {usd(PROBATE.contestedProbateFlatFee)} flat fee</p>
-            <p className="mt-1 text-sm text-white/75">Litigation of Estate, such as a will contest, varies. A consultation is required and the fee is quoted on a case by case basis.</p>
+            <h3 className="text-xl font-bold">Is there a lawsuit?</h3>
+            <p className="mt-3 text-sm leading-relaxed text-white/80">Litigation of Estate is for a dispute that has to be litigated, such as a will contest or a trial.</p>
+            <p className="mt-4 text-lg font-bold">The fee varies</p>
+            <p className="mt-1 text-sm text-white/75">A consultation is required and the fee is quoted on a case by case basis.</p>
             <Link href="/book-consultation/" className="mt-5 inline-flex items-center gap-2 font-bold text-white underline underline-offset-4">Discuss a contested estate<ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>

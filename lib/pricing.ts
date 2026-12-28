@@ -9,10 +9,11 @@
  *
  * Current requested pricing: every standalone guardianship, adult or minor,
  * contested, uncontested or emergency, uses a $3,500 retainer with hourly billing,
- * replenished to $3,500 when the balance reaches $1,500 (Mary 2026-12-22). Three base probate packages (Mary 2026-12-21): Standard
- * Probate $5,000; Contested Probate $6,250, including negotiation with heirs and
- * other attorneys; Litigation of Estate varies (consultation required, quoted on a
- * case by case basis). The large-estate base remains $5,000.
+ * replenished to $3,500 when the balance reaches $1,500 (Mary 2026-12-22). Three base probate packages: Standard
+ * Probate $5,500 for an uncontested estate of any size and Contested Probate $7,250,
+ * including negotiation, collaboration and settlement discussions (Mary 2026-12-27);
+ * Litigation of Estate varies (consultation required, quoted on a case by case
+ * basis). There is no separate package for estates over $4 million any more.
  * Probate + Guardianship (uncontested probate plus an uncontested minor or adult
  * guardianship for an heir) is a $7,500 flat fee.
  * Trust Administration Consulting is $3,500 per year. There are no event fees.
@@ -138,19 +139,16 @@ export const PROBATE = {
    *  direction. Replaces the retired $3,500 'Small Estate Probate' package and
    *  the retired standalone Small Estate Affidavit. Mary 2026-09-08. */
   smallEstateAdministration: 1000,
-  standard: 5000,
-  /** Contested Probate: everything in Standard Probate plus negotiation with heirs
-   *  and other attorneys, for one flat fee. Mary 2026-12-21. */
-  contestedProbateFlatFee: 6250,
+  /** Uncontested estates of any size. Mary 2026-12-27. */
+  standard: 5500,
+  /** Contested Probate: everything in Standard Probate plus negotiation, collaboration
+   *  and settlement discussions, for one flat fee. Mary 2026-12-27. */
+  contestedProbateFlatFee: 7250,
   /** Probate + Guardianship: uncontested probate plus an uncontested minor OR adult
    *  guardianship for an heir who is a minor or an adult with a disability. One flat
    *  fee, unlike the standalone guardianship retainers. Client picks minor or adult
    *  at checkout in the portal. Mary 2026-11-20. */
   probateGuardianship: 7500,
-  /** Additional percentage charged during administration only when estate value exceeds $4,000,000 due to estate-tax complexity. */
-  largeEstateBase: 5000,
-  largeEstatePercent: 0.5,
-  largeEstateThreshold: 4000000,
   reopening: 2500,
   heirRepresentation: 2500,
   spousalRepresentation: 3500,
@@ -158,9 +156,13 @@ export const PROBATE = {
   documentReview: 500,
 } as const;
 
+/** Standard and Contested Probate are the same fee for an estate of any size. */
+export const ESTATE_TAX_RETURN_NOTE =
+  'Estate tax returns are not included in a probate fee; an accountant prepares them separately.';
+
 /** Contested Probate: one flat fee. Existing signed engagements keep their own terms. */
 export const CONTESTED_PROBATE_FEE_NOTE =
-  `Contested Probate is a ${usd(PROBATE.contestedProbateFlatFee)} flat fee that includes negotiation with heirs and other attorneys. If the dispute has to be litigated, such as a will contest or a trial, that work is Litigation of Estate, which is quoted separately after a consultation.`;
+  `Contested Probate is a ${usd(PROBATE.contestedProbateFlatFee)} flat fee that includes negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys. If the dispute has to be litigated, such as a will contest or a trial, that work is Litigation of Estate, which is quoted separately after a consultation.`;
 
 /** Litigation of Estate has no list price. */
 export const LITIGATION_OF_ESTATE_FEE_NOTE =
@@ -168,7 +170,7 @@ export const LITIGATION_OF_ESTATE_FEE_NOTE =
 
 /** The two disputed-estate packages in one line, for mixed surfaces. */
 export const DISPUTED_PROBATE_FEE_NOTE =
-  `Contested Probate is a ${usd(PROBATE.contestedProbateFlatFee)} flat fee that includes negotiation with heirs and other attorneys. Litigation of Estate varies: a consultation is required and the fee is quoted on a case by case basis.`;
+  `Contested Probate is a ${usd(PROBATE.contestedProbateFlatFee)} flat fee that includes negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys. Litigation of Estate varies: a consultation is required and the fee is quoted on a case by case basis.`;
 
 /** Mixed-practice surfaces must distinguish probate from guardianship. */
 export const CONTESTED_FEE_NOTE =

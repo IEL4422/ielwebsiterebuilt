@@ -56,10 +56,13 @@ function confidenceItems(service?: Service) {
   return items;
 }
 
+/** Links saved or shared before a package was retired open the one that replaced it. */
+const RETIRED_SERVICES: Record<string, string> = { 'large-estate-probate': 'standard-probate' };
+
 export default function StartOnlinePage({ searchParams }: { searchParams: SearchParams }) {
   const clientType = searchParams.clientType === 'joint' ? 'joint' : 'individual';
   const selectedService = searchParams.service
-    ? allServices.find((service) => service.id === searchParams.service)
+    ? allServices.find((service) => service.id === (RETIRED_SERVICES[searchParams.service as string] ?? searchParams.service))
     : undefined;
   const selectedPrice = selectedService ? priceLabel(selectedService, clientType) : undefined;
   const visibleIncludes = selectedService?.includes.slice(0, 6) ?? [];

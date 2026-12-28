@@ -41,12 +41,10 @@ export default function FlatFeeVsHourlyProbatePage() {
             <h2>The short answer</h2>
             <p>
               At this firm, <strong>uncontested probate is a flat fee</strong> — {usd(PROBATE.standard)} for
-              a standard estate — and that fee is all-inclusive of court costs. A small estate that
+              an estate of any size — and that fee is all-inclusive of court costs. A small estate that
               qualifies to skip probate entirely is handled as Small Estate Administration for{' '}
               {usd(PROBATE.smallEstateAdministration)}. <strong>Contested Probate is also a flat fee</strong>,{' '}
-              {usd(PROBATE.contestedProbateFlatFee)}, and includes negotiation with heirs and other attorneys. Litigation of Estate varies: a consultation is required and the fee is quoted on a case by case basis. Large Estate Probate is {usd(PROBATE.largeEstateBase)}
-              plus {PROBATE.largeEstatePercent}% of estate value, charged during administration
-              only if the estate exceeds $4,000,000 due to estate-tax complexity.
+              {usd(PROBATE.contestedProbateFlatFee)}, and includes negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys. Litigation of Estate varies: a consultation is required and the fee is quoted on a case by case basis. Both flat fees are the same for an estate of any size.
             </p>
 
             <h2>Flat fee vs. hourly, side by side</h2>
@@ -62,12 +60,12 @@ export default function FlatFeeVsHourlyProbatePage() {
                 <tbody className="text-slate-700">
                   <tr>
                     <th className="border border-slate-200 px-4 py-3 text-left font-semibold">What you pay</th>
-                    <td className="border border-slate-200 px-4 py-3">{usd(PROBATE.standard)} standard estate; {usd(PROBATE.largeEstateBase)} + {PROBATE.largeEstatePercent}% for estates exceeding $4,000,000 due to estate-tax complexity; {usd(PROBATE.smallEstateAdministration)} small estate administration</td>
-                    <td className="border border-slate-200 px-4 py-3">{usd(PROBATE.contestedProbateFlatFee)}, including negotiation with heirs and other attorneys. Litigation of Estate is separate and quoted on a case by case basis</td>
+                    <td className="border border-slate-200 px-4 py-3">{usd(PROBATE.standard)} for an estate of any size; {usd(PROBATE.smallEstateAdministration)} small estate administration</td>
+                    <td className="border border-slate-200 px-4 py-3">{usd(PROBATE.contestedProbateFlatFee)}, including negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys. Litigation of Estate is separate and quoted on a case by case basis</td>
                   </tr>
                   <tr>
                     <th className="border border-slate-200 px-4 py-3 text-left font-semibold">Known in advance?</th>
-                    <td className="border border-slate-200 px-4 py-3">Base fee and percentage formula disclosed before engagement; percentage charged during administration only if estate value exceeds $4,000,000</td>
+                    <td className="border border-slate-200 px-4 py-3">Yes. The fee is in your written agreement before work begins</td>
                     <td className="border border-slate-200 px-4 py-3">Yes. Litigation of Estate is quoted after a consultation, before that work begins</td>
                   </tr>
                   <tr>
@@ -105,7 +103,7 @@ export default function FlatFeeVsHourlyProbatePage() {
             </div>
 
             <h2>What &ldquo;all-inclusive&rdquo; actually means here</h2>
-            <p>Standard and Large Estate Probate packages include all filing fees, publication costs, asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors.</p>
+            <p>Standard and Contested Probate packages include all filing fees, publication costs, asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors.</p>
             <p>
               <strong>
                 The flat fee absorbs the court costs rather than passing them through.
@@ -126,7 +124,7 @@ export default function FlatFeeVsHourlyProbatePage() {
             <p>
               <strong>Contested Probate is one flat fee: {usd(PROBATE.contestedProbateFlatFee)}.</strong>{' '}
               It covers the probate administration from opening through closing when heirs or other
-              parties disagree, including negotiation with heirs and other attorneys.
+              parties disagree, including negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys.
             </p>
             <p>
               <strong>Litigation of Estate varies.</strong> When a dispute has to be litigated, such as

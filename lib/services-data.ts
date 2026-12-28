@@ -1,4 +1,4 @@
-import { A_LA_CARTE, BUSINESS, CONTESTED_PROBATE_FEE_NOTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, LITIGATION_OF_ESTATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, ESTATE_PLANNING, GUARDIANSHIP_COMPLIANCE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd } from './pricing';
+import { A_LA_CARTE, BUSINESS, CONTESTED_PROBATE_FEE_NOTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, ESTATE_TAX_RETURN_NOTE, LITIGATION_OF_ESTATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, ESTATE_PLANNING, GUARDIANSHIP_COMPLIANCE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd } from './pricing';
 
 export type StandardizedCaseType = 'Estate Planning' | 'Probate' | 'Bond in Lieu of Probate' | 'Trust Administration' | 'Real Estate' | 'Guardianship' | 'Small Business';
 
@@ -40,7 +40,6 @@ export type StandardizedServiceName =
   | 'Bond in Lieu of Probate'
   | 'Standard Probate'
   | 'Probate + Guardianship'
-  | 'Large Estate Probate'
   | 'Probate Reopening'
   | 'Contested Probate'
   | 'Litigation of Estate'
@@ -333,9 +332,9 @@ const probateIncludes = [
   'Attorney consultations related to the included scope'
 ];
 
-/** Contested Probate: everything in Standard Probate plus the negotiation. */
+/** Contested Probate: everything in Standard Probate plus negotiation, collaboration and settlement. */
 const contestedProbateIncludes = [
-  'Negotiation with heirs and other attorneys',
+  'Negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys',
   ...probateIncludes
 ];
 
@@ -345,7 +344,7 @@ const litigationOfEstateIncludes = [
   'Negotiation with heirs, other parties and their attorneys'
 ];
 
-const probateNote = 'Surety bond premium, if required, is paid directly to the bond provider and is NOT included in the flat fee.';
+const probateNote = `Surety bond premium, if required, is paid directly to the bond provider and is NOT included in the flat fee. ${ESTATE_TAX_RETURN_NOTE}`;
 
 /**
  * Probate + Guardianship: everything in Standard Probate plus an uncontested
@@ -386,12 +385,12 @@ export const probatePackages: Service[] = [
   {
     id: 'standard-probate',
     name: 'Standard Probate',
-    subtitle: 'Uncontested estates valued at $4,000,000 or less',
+    subtitle: 'Uncontested estates of any size',
     category: 'probate',
     standardizedCaseType: 'Probate',
     standardizedServiceName: 'Standard Probate',
     fixedPrice: PROBATE.standard,
-    description: 'Full uncontested probate administration from opening through closing for estates valued at $4,000,000 or less. If the matter becomes contested, a separate written contested-matter scope applies.',
+    description: 'Full uncontested probate administration from opening through closing for an estate of any size. If the matter becomes contested, a separate written contested-matter scope applies.',
     includes: probateIncludes,
     note: probateNote,
     addOns: []
@@ -399,7 +398,7 @@ export const probatePackages: Service[] = [
   {
     id: 'contested-probate',
     name: 'Contested Probate',
-    subtitle: 'Includes negotiation with heirs and other attorneys',
+    subtitle: 'Includes negotiation, collaboration and settlement discussions',
     category: 'probate',
     standardizedCaseType: 'Probate',
     standardizedServiceName: 'Contested Probate',
@@ -433,20 +432,6 @@ export const probatePackages: Service[] = [
     description: 'Only for someone who will serve as the estate\'s administrator and also be appointed guardian of an heir who is a minor or an adult with a disability, most often a parent whose minor child is inheriting. If someone else will be the guardian, this package does not apply: choose Standard Probate and a separate guardianship, or book a free consultation. One flat fee covers the full uncontested probate, from opening through closing, and an uncontested guardianship for the heir: a minor guardianship for an heir under 18, or an adult guardianship for an adult heir with a disability. You choose minor or adult guardianship when you check out. If either case becomes contested, a separate written contested-matter scope applies.',
     includes: probateGuardianshipIncludes,
     note: probateGuardianshipNote,
-    addOns: []
-  },
-  {
-    id: 'large-estate-probate',
-    name: 'Large Estate Probate',
-    subtitle: 'Uncontested estates exceeding $4,000,000',
-    category: 'probate',
-    standardizedCaseType: 'Probate',
-    standardizedServiceName: 'Large Estate Probate',
-    fixedPrice: PROBATE.largeEstateBase,
-    pricingLabel: `${usd(PROBATE.largeEstateBase)} + ${PROBATE.largeEstatePercent}% of Estate Value`,
-    description: 'Full uncontested probate administration from opening through closing. The additional 0.5% of estate value is charged at the time of administration only if the estate value exceeds $4,000,000, due to estate-tax complexity.',
-    includes: probateIncludes,
-    note: probateNote,
     addOns: []
   },
   {

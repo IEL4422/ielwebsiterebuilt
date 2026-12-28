@@ -46,10 +46,8 @@ describe('website to portal package mapping', () => {
         if (!optionId) continue;
         const portalPrice = portal[optionId].price as number;
         const service = allServices.find((s) => s.id === serviceId);
-        const websitePrice = serviceId === 'large-estate-probate'
-          ? usd(PROBATE.largeEstateBase) // base fee; the percentage is added at administration
-          : packagePriceText(serviceId, tier)?.replace(/ a year$/, '')
-            ?? (service?.fixedPrice != null ? usd(service.fixedPrice) : undefined);
+        const websitePrice = packagePriceText(serviceId, tier)?.replace(/ a year$/, '')
+          ?? (service?.fixedPrice != null ? usd(service.fixedPrice) : undefined);
         expect(usd(portalPrice), `${serviceId} (${tier}) price`).toBe(websitePrice);
       }
     }
@@ -87,7 +85,7 @@ describe('website to portal package mapping', () => {
       expect(service.id in PORTAL_PACKAGES).toBe(false);
     }
     expect('litigation-of-estate' in PORTAL_PACKAGES).toBe(false);
-    // Contested Probate is a flat $6,250 package the portal sells online.
+    // Contested Probate is a flat $7,250 package the portal sells online.
     expect('contested-probate' in PORTAL_PACKAGES).toBe(true);
   });
 });

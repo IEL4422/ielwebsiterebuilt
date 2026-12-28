@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Gavel, FileText, Users, UserCheck, CreditCard, Search } from 'lucide-react';
 import { countyProbateLocations, CountyProbateLocation } from '@/lib/locations-data';
-import { PROBATE, usd, DISPUTED_PROBATE_FEE_NOTE } from '@/lib/pricing';
+import { PROBATE, usd, DISPUTED_PROBATE_FEE_NOTE, ESTATE_TAX_RETURN_NOTE } from '@/lib/pricing';
 import { LocationHero } from '@/components/geo/LocationHero';
 import { ServiceCard } from '@/components/geo/ServiceCard';
 import { PricingCard } from '@/components/geo/PricingCard';
@@ -75,7 +75,7 @@ const probateServices = [
 const probatePricing = [
   { name: 'Standard Probate', price: usd(PROBATE.standard) },
   { name: 'Small Estate Administration', price: usd(PROBATE.smallEstateAdministration), featured: true },
-  { name: 'Large Estate Probate', price: `${usd(PROBATE.largeEstateBase)} + ${PROBATE.largeEstatePercent}% of estate value, charged during administration only if the estate exceeds $4,000,000 due to estate-tax complexity` },
+  { name: 'Contested Probate', price: usd(PROBATE.contestedProbateFlatFee) },
   { name: 'Partial Probate', price: usd(PROBATE.partialProbate) },
   { name: 'Spousal Representation', price: usd(PROBATE.spousalRepresentation) },
   { name: 'Heir Representation', price: usd(PROBATE.heirRepresentation) },
@@ -89,7 +89,7 @@ function getCountyFAQs(county: string) {
     },
     {
       question: `How much does a probate lawyer cost in ${county}?`,
-      answer: `Illinois Estate Law handles uncontested probate on a flat fee: ${usd(PROBATE.standard)} for standard probate. An estate that qualifies to skip probate is handled as Small Estate Administration for ${usd(PROBATE.smallEstateAdministration)} — a Small Estate Affidavit and Attorney Letter of Direction, with no probate case opened. Standard and Large Estate Probate packages include all filing fees, publication costs, asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. Recording fees are also covered rather than billed on top of the fee. The only exclusion is the surety bond premium, if the court requires a bond, which is paid directly to the bond provider. ${DISPUTED_PROBATE_FEE_NOTE} Payment plans are available for all services.`,
+      answer: `Illinois Estate Law handles uncontested probate on a flat fee: ${usd(PROBATE.standard)} for standard probate. An estate that qualifies to skip probate is handled as Small Estate Administration for ${usd(PROBATE.smallEstateAdministration)} — a Small Estate Affidavit and Attorney Letter of Direction, with no probate case opened. Standard and Contested Probate packages include all filing fees, publication costs, asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. Recording fees are also covered rather than billed on top of the fee. The only exclusion is the surety bond premium, if the court requires a bond, which is paid directly to the bond provider. ${ESTATE_TAX_RETURN_NOTE} ${DISPUTED_PROBATE_FEE_NOTE} Payment plans are available for all services.`,
     },
     {
       question: 'Can probate be avoided in Illinois?',
@@ -280,7 +280,7 @@ export default function CountyProbatePage({
                 ))}
               </div>
               <p className="text-center text-slate-500 text-sm mt-8 max-w-3xl mx-auto leading-relaxed">
-                Standard and Large Estate Probate packages include all filing fees, publication costs, asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. Recording fees are also included. A required surety-bond premium is paid directly to the bond provider. Attorney consultations related to the included scope and payment plans are available.
+                Standard and Contested Probate packages include all filing fees, publication costs, asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. Recording fees are also included. A required surety-bond premium is paid directly to the bond provider. Attorney consultations related to the included scope and payment plans are available.
               </p>
               <div className="text-center mt-6">
                 <Link

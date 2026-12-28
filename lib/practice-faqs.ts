@@ -1,5 +1,5 @@
 import type { QA } from '@/lib/seo';
-import { PROBATE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_COMPLIANCE, CONTESTED_PROBATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, usd, LITIGATION_OF_ESTATE_FEE_NOTE } from '@/lib/pricing';
+import { PROBATE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_COMPLIANCE, CONTESTED_PROBATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, usd, ESTATE_TAX_RETURN_NOTE, LITIGATION_OF_ESTATE_FEE_NOTE } from '@/lib/pricing';
 
 /**
  * Answer-first FAQs for the consolidated practice-area pages.
@@ -35,12 +35,12 @@ export const contestedProbateFAQs: QA[] = [
   {
     question: 'How much does it cost to contest a will in Illinois?',
     answer:
-      `A will contest is Litigation of Estate. ${LITIGATION_OF_ESTATE_FEE_NOTE} When the disagreement can be worked out without litigation, Contested Probate is a ${usd(PROBATE.contestedProbateFlatFee)} flat fee that includes negotiation with heirs and other attorneys.`,
+      `A will contest is Litigation of Estate. ${LITIGATION_OF_ESTATE_FEE_NOTE} When the disagreement can be worked out without litigation, Contested Probate is a ${usd(PROBATE.contestedProbateFlatFee)} flat fee that includes negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys.`,
   },
   {
     question: 'What is the difference between Contested Probate and Litigation of Estate?',
     answer:
-      `Contested Probate is a full probate administration in which heirs or other parties disagree. It is a ${usd(PROBATE.contestedProbateFlatFee)} flat fee and includes negotiation with heirs and other attorneys. Litigation of Estate is for a dispute that has to be litigated, such as a will contest, a disputed heirship, or a trial. ${LITIGATION_OF_ESTATE_FEE_NOTE}`,
+      `Contested Probate is a full probate administration in which heirs or other parties disagree. It is a ${usd(PROBATE.contestedProbateFlatFee)} flat fee and includes negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys. Litigation of Estate is for a dispute that has to be litigated, such as a will contest, a disputed heirship, or a trial. ${LITIGATION_OF_ESTATE_FEE_NOTE}`,
   },
   {
     question: 'Do attorney fees in a contested Illinois probate need court approval?',
@@ -209,7 +209,7 @@ export const probateFAQs: QA[] = [
   {
     question: 'How much does probate cost in Illinois?',
     answer:
-      `An uncontested Illinois probate at this firm is a fixed fee — ${usd(PROBATE.standard)} for a standard estate — and the written scope identifies what is included. A qualifying personal estate of $150,000 or less with no individually owned real estate may use Small Estate Administration for ${usd(PROBATE.smallEstateAdministration)}, covering the affidavit and Attorney Letter of Direction. Standard and Large Estate Probate packages include all filing fees, publication costs, asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. Recording fees are also covered; a required surety-bond premium is paid directly to the provider. Where attorney fees are paid from the estate, Illinois law requires reasonable compensation under 755 ILCS 5/27-2.`,
+      `An uncontested Illinois probate at this firm is a fixed fee — ${usd(PROBATE.standard)} for an estate of any size — and the written scope identifies what is included. A qualifying personal estate of $150,000 or less with no individually owned real estate may use Small Estate Administration for ${usd(PROBATE.smallEstateAdministration)}, covering the affidavit and Attorney Letter of Direction. Standard and Contested Probate packages include all filing fees, publication costs, asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. Recording fees are also covered; a required surety-bond premium is paid directly to the provider. ${ESTATE_TAX_RETURN_NOTE} Where attorney fees are paid from the estate, Illinois law requires reasonable compensation under 755 ILCS 5/27-2.`,
   },
 ];
 

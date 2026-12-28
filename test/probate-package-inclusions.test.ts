@@ -11,7 +11,7 @@ const additions = [
 ];
 
 describe('Probate package inclusions', () => {
-  for (const id of ['standard-probate', 'contested-probate', 'large-estate-probate']) {
+  for (const id of ['standard-probate', 'contested-probate']) {
     it(id + ' states the complete administration inclusions', () => {
       const service = probatePackages.find((item) => item.id === id)!;
       for (const inclusion of additions) expect(service.includes).toContain(inclusion);
@@ -66,11 +66,11 @@ describe('Probate package inclusions', () => {
     }
   });
 
-  it('keeps the small-estate scope, and gives contested probate everything in standard plus negotiation', () => {
+  it('keeps the small-estate scope, and gives contested probate everything in standard plus negotiation, collaboration and settlement', () => {
     const small = probatePackages.find((item) => item.id === 'small-estate-administration')!;
     expect(small.includes).toEqual(['Small Estate Affidavit', 'Attorney Letter of Direction', 'Asset Search']);
     const contested = probatePackages.find((item) => item.id === 'contested-probate')!;
     const standard = probatePackages.find((item) => item.id === 'standard-probate')!;
-    expect(contested.includes).toEqual(['Negotiation with heirs and other attorneys', ...standard.includes]);
+    expect(contested.includes).toEqual(['Negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys', ...standard.includes]);
   });
 });
