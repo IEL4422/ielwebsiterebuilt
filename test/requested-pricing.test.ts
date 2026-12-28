@@ -15,11 +15,7 @@ describe('requested service pricing', () => {
     }
   });
   it('publishes the requested standard probate and annual consulting prices while retaining separate scope', () => {
-    expect(probatePackages.find(service => service.id === 'standard-probate')?.fixedPrice).toBe(5000);
-    const largeEstate = probatePackages.find(service => service.id === 'large-estate-probate')!;
-    expect(largeEstate.fixedPrice).toBe(5000);
-    expect(largeEstate.pricingLabel).toBe('$5,000 + 0.5% of Estate Value');
-    expect(largeEstate.subtitle).toContain('$4,000,000');
+    expect(probatePackages.find(service => service.id === 'standard-probate')?.fixedPrice).toBe(5500);
     const consulting = trustAdministrationServices[0];
     expect(consulting.pricingLabel).toBe('$3,500 / Year');
     expect(consulting.description).toContain('ten attorney hours');

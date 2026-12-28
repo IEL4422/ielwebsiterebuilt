@@ -20,7 +20,7 @@ export const flatFeeVsHourlyFAQs: QA[] = [
   {
     question: 'Is probate in Illinois billed hourly or as a flat fee?',
     answer:
-      `Both models are used in Illinois — probate fees are not standardized by statute, so it depends entirely on the firm you hire. This firm quotes a flat fee for uncontested probate (${usd(PROBATE.standard)} for a standard estate; an estate that qualifies to skip probate is handled as Small Estate Administration for ${usd(PROBATE.smallEstateAdministration)}). ${DISPUTED_PROBATE_FEE_NOTE} Many Illinois firms bill hourly, so get the applicable model in writing before engaging counsel.`,
+      `Both models are used in Illinois — probate fees are not standardized by statute, so it depends entirely on the firm you hire. This firm quotes a flat fee for uncontested probate (${usd(PROBATE.standard)} for an estate of any size; an estate that qualifies to skip probate is handled as Small Estate Administration for ${usd(PROBATE.smallEstateAdministration)}). ${DISPUTED_PROBATE_FEE_NOTE} Many Illinois firms bill hourly, so get the applicable model in writing before engaging counsel.`,
   },
   {
     question: 'What does a flat probate fee include in Illinois?',

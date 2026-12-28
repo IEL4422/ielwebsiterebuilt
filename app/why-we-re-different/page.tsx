@@ -256,7 +256,7 @@ export default function WhyWereDifferentPage() {
         ]} />
         <MoreLink href="/services-pricing/">See all services and prices</MoreLink>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          Some work is priced differently. Guardianship is billed by the hour from a {usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer. Estate litigation is quoted after a consultation. Probate for estates over {usd(PROBATE.largeEstateThreshold)} costs more, and a surety bond, if the court requires one, is separate.
+          Some work is priced differently. Guardianship is billed by the hour from a {usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer. Estate litigation is quoted after a consultation. A surety bond, if the court requires one, is separate.
         </p>
       </Feature>
 

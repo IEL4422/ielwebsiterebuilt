@@ -356,21 +356,21 @@ export function CategorizedServices({
         {
           id: 'standard-probate',
           name: 'Standard Probate',
-          subtitle: 'Uncontested estates valued at $4,000,000 or less',
+          subtitle: 'Uncontested estates of any size',
           category: 'probate',
           fixedPrice: PROBATE.standard,
-          description: 'Full uncontested probate administration from opening through closing for estates valued at $4,000,000 or less. A separate written contested-matter scope applies if a dispute arises.',
+          description: 'Full uncontested probate administration from opening through closing for an estate of any size. A separate written contested-matter scope applies if a dispute arises.',
           includes: probateIncludes,
-          note: 'Uncontested matters only. Surety bond premium, if required, is paid directly to the bond provider and is NOT included in the flat fee.'
+          note: 'Uncontested matters only. Surety bond premium, if required, is paid directly to the bond provider and is NOT included in the flat fee. Estate tax returns are not included; an accountant prepares them separately.'
         },
         {
           id: 'contested-probate',
           name: 'Contested Probate',
-          subtitle: 'Includes negotiation with heirs and other attorneys',
+          subtitle: 'Includes negotiation, collaboration and settlement discussions',
           category: 'probate',
           fixedPrice: PROBATE.contestedProbateFlatFee,
           description: `Full probate administration from opening through closing when heirs or other parties disagree. ${CONTESTED_PROBATE_FEE_NOTE}`,
-          includes: ['Negotiation with heirs and other attorneys', ...probateIncludes],
+          includes: ['Negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys', ...probateIncludes],
           note: 'Surety bond premium, if required, is paid directly to the bond provider and is NOT included in the flat fee.'
         },
         {
@@ -386,17 +386,6 @@ export function CategorizedServices({
             'Pleadings, motions and court appearances in the quoted scope',
             'Negotiation with heirs, other parties and their attorneys'
           ]
-        },
-        {
-          id: 'large-estate-probate',
-          name: 'Large Estate Probate',
-          subtitle: 'Uncontested estates exceeding $4,000,000',
-          category: 'probate',
-          fixedPrice: PROBATE.largeEstateBase,
-          pricingLabel: `${usd(PROBATE.largeEstateBase)} + ${PROBATE.largeEstatePercent}% of Estate Value`,
-          description: 'Full uncontested probate administration from opening through closing. The additional 0.5% of estate value is charged at the time of administration only if the estate value exceeds $4,000,000, due to estate-tax complexity.',
-          includes: probateIncludes,
-          note: 'The additional 0.5% is charged at the time of administration only if estate value exceeds $4,000,000 due to estate-tax complexity. Surety bond premium, if required, is paid directly to the bond provider and is not included.'
         },
         {
           id: 'probate-reopening',

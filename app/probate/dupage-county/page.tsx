@@ -280,7 +280,7 @@ export default function DuPageCountyProbatePage() {
                       </p>
                       <div className="mt-4 p-4 bg-blue-50 border-l-4 border-[#7E9CC0] rounded">
                         <p className="text-sm text-slate-700">
-                          <strong>Note:</strong> Standard and Large Estate Probate packages include all filing fees, publication costs, asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. A required surety-bond premium is paid directly to the bond provider. A separate written contested-matter scope applies if a dispute arises.
+                          <strong>Note:</strong> Standard and Contested Probate packages include all filing fees, publication costs, asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. A required surety-bond premium is paid directly to the bond provider. A separate written contested-matter scope applies if a dispute arises.
                         </p>
                       </div>
                     </div>

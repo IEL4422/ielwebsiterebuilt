@@ -41,7 +41,6 @@ const SERVICE_IDS: Record<string, string> = {
   'Small Estate Administration': 'small-estate-administration',
   'Standard Probate': 'standard-probate',
   'Probate + Guardianship': 'probate-guardianship',
-  'Large Estate Probate': 'large-estate-probate',
   'Probate Reopening': 'probate-reopening',
   'Heir Representation': 'heir-representation',
   'Partial Probate': 'partial-probate',

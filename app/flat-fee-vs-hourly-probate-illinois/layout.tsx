@@ -32,7 +32,7 @@ const breadcrumb = breadcrumbSchema([
 const service = serviceSchema({
   name: 'Flat-Fee Illinois Probate Administration',
   description:
-    'Flat-fee representation of executors and administrators in Illinois probate, including a flat fee for contested probate that covers negotiation with heirs and other attorneys.',
+    'Flat-fee representation of executors and administrators in Illinois probate, including a flat fee for contested probate that covers negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys.',
   path: PATH,
   serviceType: 'Probate and estate administration',
 });

@@ -449,7 +449,7 @@ export default function ChicagoProbateLawyerPage() {
                   </div>
                 </div>
 
-                <p className="text-slate-700 my-6">Standard and Large Estate Probate packages include all filing fees, publication costs, asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. These services and costs are included in our package fee rather than added to it. A required surety-bond premium is paid directly to the bond provider. A separate written contested-matter scope applies if a dispute arises.</p>
+                <p className="text-slate-700 my-6">Standard and Contested Probate packages include all filing fees, publication costs, asset search, required notices, estate accounting, court appearances, heir and attorney communications, and responses to creditors. These services and costs are included in our package fee rather than added to it. A required surety-bond premium is paid directly to the bond provider. A separate written contested-matter scope applies if a dispute arises.</p>
 
                 <h3 className="text-2xl font-bold text-slate-800 mb-4 mt-8">Probate Timeline Factors</h3>
 
@@ -617,10 +617,10 @@ export default function ChicagoProbateLawyerPage() {
 
               <h3 className="font-['Plus_Jakarta_Sans'] text-xl font-bold text-[#33414E] mt-12 mb-6">How we price contested matters</h3>
               <div className="max-w-4xl space-y-4 text-slate-600 leading-relaxed">
-                <p>There are two packages for an estate in dispute. <strong className="text-[#33414E]">Contested Probate</strong> covers the full probate administration when heirs or other parties disagree, including negotiation with heirs and other attorneys. <strong className="text-[#33414E]">Litigation of Estate</strong> is for a dispute that has to be litigated, such as a will contest or a trial.</p>
+                <p>There are two packages for an estate in dispute. <strong className="text-[#33414E]">Contested Probate</strong> covers the full probate administration when heirs or other parties disagree, including negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys. <strong className="text-[#33414E]">Litigation of Estate</strong> is for a dispute that has to be litigated, such as a will contest or a trial.</p>
               </div>
               <div className="mt-8 grid md:grid-cols-2 gap-6 max-w-4xl">
-                <div className="border-2 border-[#33414E] rounded-xl p-6"><p className="text-xs font-bold uppercase tracking-wider text-[#4A708B] mb-2">Contested Probate</p><p className="font-['Plus_Jakarta_Sans'] text-3xl font-bold text-[#33414E] mb-2">{usd(PROBATE.contestedProbateFlatFee)}</p><p className="text-slate-600 text-sm">One flat fee for the probate, including negotiation with heirs and other attorneys.</p></div>
+                <div className="border-2 border-[#33414E] rounded-xl p-6"><p className="text-xs font-bold uppercase tracking-wider text-[#4A708B] mb-2">Contested Probate</p><p className="font-['Plus_Jakarta_Sans'] text-3xl font-bold text-[#33414E] mb-2">{usd(PROBATE.contestedProbateFlatFee)}</p><p className="text-slate-600 text-sm">One flat fee for the probate, including negotiation, collaboration and settlement discussions with heirs, other parties and their attorneys.</p></div>
                 <div className="border border-slate-200 rounded-xl p-6 bg-[#f8f9fa]"><p className="text-xs font-bold uppercase tracking-wider text-[#4A708B] mb-2">Litigation of Estate</p><p className="font-['Plus_Jakarta_Sans'] text-xl font-bold text-[#33414E] mb-2">Varies</p><p className="text-slate-600 text-sm">A consultation is required, and each matter is quoted on a case by case basis before work begins.</p></div>
               </div>
 
