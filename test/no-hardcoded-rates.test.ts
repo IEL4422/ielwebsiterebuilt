@@ -52,6 +52,8 @@ describe('hourly rates live in exactly one place', () => {
     // Mary 2026-09-09 ($425) and StaffPortal PR #345 2026-08-06 ($175).
     expect(RATES.attorneyHourly).toBe(425);
     expect(GUARDIANSHIP_RATES.guardianshipAttorneyHourly).toBe(375);
+    // Mary, Dec 27 2026: $325 for new cases filed in Cook County.
+    expect(GUARDIANSHIP_RATES.cookGuardianshipAttorneyHourly).toBe(325);
     expect(GUARDIANSHIP_RATES.guardianshipParalegalHourly).toBe(175);
     expect(RATES.paralegalHourly).toBe(175);
     expect(RETAINERS.contestedProbate).toBe(5000);

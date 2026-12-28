@@ -21,7 +21,7 @@ import BlogNavigation from '@/components/blog/BlogNavigation';
 import RelatedArticles from '@/components/blog/RelatedArticles';
 import BlogContactForm from '@/components/blog/BlogContactForm';
 import { getBlogPost, getAdjacentPosts, getRelatedPosts } from '@/lib/blog-posts-data';
-import { GUARDIANSHIP_RATES, GUARDIANSHIP_RETAINER, usd } from '@/lib/pricing';
+import { GUARDIANSHIP_RATES_TEXT, GUARDIANSHIP_RETAINER, usd } from '@/lib/pricing';
 
 const SLUG = 'what-happens-when-guardianship-is-contested-illinois';
 
@@ -60,7 +60,7 @@ export default function Page() {
     {
       question: 'How much does a contested guardianship cost?',
       answer:
-        `Illinois Estate Law handles a contested guardianship on a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing, at ${usd(GUARDIANSHIP_RATES.guardianshipAttorneyHourly)} per attorney hour and ${usd(GUARDIANSHIP_RATES.guardianshipParalegalHourly)} per paralegal hour. The retainer is applied to hourly legal work and is not a fixed total fee. The total depends on how much time the dispute takes, including motions, discovery, hearings, and trial preparation. Third-party costs, including a guardian ad litem fee when applicable, remain separate.`,
+        `Illinois Estate Law handles a contested guardianship on a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing, at ${GUARDIANSHIP_RATES_TEXT}. The retainer is applied to hourly legal work and is not a fixed total fee. The total depends on how much time the dispute takes, including motions, discovery, hearings, and trial preparation. Third-party costs, including a guardian ad litem fee when applicable, remain separate.`,
     },
     {
       question: 'What happens to my retainer if my guardianship becomes contested?',
@@ -489,7 +489,7 @@ export default function Page() {
             </h2>
 
             <p className="mb-6 font-['Plus_Jakarta_Sans']">
-              Contested guardianship uses a <strong>{usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing</strong>, at {usd(GUARDIANSHIP_RATES.guardianshipAttorneyHourly)} per attorney hour and {usd(GUARDIANSHIP_RATES.guardianshipParalegalHourly)} per paralegal hour. The retainer is applied to hourly legal work and is not a fixed total fee. Because the opposing party can create additional work through motions, discovery, hearings, or trial preparation, the total depends on how the dispute unfolds.
+              Contested guardianship uses a <strong>{usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing</strong>, at {GUARDIANSHIP_RATES_TEXT}. The retainer is applied to hourly legal work and is not a fixed total fee. Because the opposing party can create additional work through motions, discovery, hearings, or trial preparation, the total depends on how the dispute unfolds.
             </p>
 
             <p className="mb-6 font-['Plus_Jakarta_Sans']">

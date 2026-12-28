@@ -69,6 +69,7 @@ const TOKENS = {
   GUARDIANSHIP_PERSONAL_REPORT: usd(num('annualReportPerson')),
   ADULT_GUARDIANSHIP: usd(num('adultUncontested')),
   GUARDIANSHIP_ATTORNEY_HOURLY: usd(num('guardianshipAttorneyHourly')),
+  COOK_GUARDIANSHIP_ATTORNEY_HOURLY: usd(num('cookGuardianshipAttorneyHourly')),
   GUARDIANSHIP_PARALEGAL_HOURLY: usd(num('guardianshipParalegalHourly')),
   MINOR_GUARDIANSHIP: usd(num('minorUncontested')),
   GUARDIANSHIP_REPLENISH_AT: usd(num('replenishAt')),
