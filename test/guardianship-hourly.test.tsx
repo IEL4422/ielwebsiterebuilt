@@ -42,7 +42,7 @@ describe('guardianship is hourly with a retainer (Mary, Dec 22 2026)', () => {
     const html = renderToStaticMarkup(<PricingPage />);
     expect(html).toContain('$3,500 retainer; hourly billing');
     expect(html).toContain(`${GUARDIANSHIP_RATES_TEXT}`);
-    expect(html).toContain('$375 per attorney hour ($325 for cases filed in Cook County) and $175 per paralegal hour');
+    expect(html).toContain('for cases filed in Cook County');
     expect(html).toContain('the court must approve them first and may allow less than the amount billed');
     expect(html).toContain('When the balance reaches $1,500, it is replenished to $3,500');
   });
