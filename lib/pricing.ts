@@ -69,17 +69,30 @@ export const GUARDIANSHIP_RETAINER = {
   replenishAt: 1500,
 } as const;
 
-/** Rates for new hourly guardianship engagements only, contested or not (Mary, Dec 22 2026). */
+/**
+ * Rates for new hourly guardianship engagements only, contested or not (Mary, Dec 22 2026).
+ * Cook County attorney rate: Mary, Dec 27 2026. It is the firm's own rate for cases filed
+ * there. Never write that a court sets or caps it: no such order exists.
+ */
 export const GUARDIANSHIP_RATES = {
   guardianshipAttorneyHourly: 375,
+  cookGuardianshipAttorneyHourly: 325,
   guardianshipParalegalHourly: 175,
 } as const;
 
+/** The one sentence fragment every page uses for the rates. */
+export const GUARDIANSHIP_RATES_TEXT =
+  `${usd(GUARDIANSHIP_RATES.guardianshipAttorneyHourly)} per attorney hour (${usd(GUARDIANSHIP_RATES.cookGuardianshipAttorneyHourly)} for cases filed in Cook County) and ${usd(GUARDIANSHIP_RATES.guardianshipParalegalHourly)} per paralegal hour`;
+
+/** Mirrors section 2.11a of the guardianship agreement. */
+export const GUARDIANSHIP_ESTATE_FEES_NOTE =
+  'If any fees are to be paid from the ward’s estate, the court must approve them first and may allow less than the amount billed.';
+
 export const GUARDIANSHIP_HOURLY_NOTE =
-  `New hourly adult and minor guardianship engagements are billed at ${usd(GUARDIANSHIP_RATES.guardianshipAttorneyHourly)} per attorney hour and ${usd(GUARDIANSHIP_RATES.guardianshipParalegalHourly)} per paralegal hour. When the retainer balance reaches ${usd(GUARDIANSHIP_RETAINER.replenishAt)}, it is replenished to ${usd(GUARDIANSHIP_RETAINER.adultUncontested)}. Existing signed engagements are honored.`;
+  `New hourly adult and minor guardianship engagements are billed at ${GUARDIANSHIP_RATES_TEXT}. When the retainer balance reaches ${usd(GUARDIANSHIP_RETAINER.replenishAt)}, it is replenished to ${usd(GUARDIANSHIP_RETAINER.adultUncontested)}. ${GUARDIANSHIP_ESTATE_FEES_NOTE} Existing signed engagements are honored.`;
 
 export const CONTESTED_GUARDIANSHIP_FEE_NOTE =
-  `Contested guardianship uses a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing, at ${usd(GUARDIANSHIP_RATES.guardianshipAttorneyHourly)} per attorney hour and ${usd(GUARDIANSHIP_RATES.guardianshipParalegalHourly)} per paralegal hour. The retainer is applied to hourly legal work and is not a fixed total fee. When the balance reaches ${usd(GUARDIANSHIP_RETAINER.replenishAt)}, it is replenished to ${usd(GUARDIANSHIP_RETAINER.contested)}. Existing signed engagements are honored.`;
+  `Contested guardianship uses a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing, at ${GUARDIANSHIP_RATES_TEXT}. The retainer is applied to hourly legal work and is not a fixed total fee. When the balance reaches ${usd(GUARDIANSHIP_RETAINER.replenishAt)}, it is replenished to ${usd(GUARDIANSHIP_RETAINER.contested)}. ${GUARDIANSHIP_ESTATE_FEES_NOTE} Existing signed engagements are honored.`;
 
 /** Public timing promise for the emergency/rush adult-guardianship package. */
 export const EMERGENCY_GUARDIANSHIP_FILING_TIMELINE =

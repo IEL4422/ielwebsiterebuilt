@@ -741,7 +741,7 @@ export const guardianshipServices: Service[] = [
       'Physician-report and guardian ad litem coordination',
       'Guidance through the hearing and appointment process'
     ],
-    note: GUARDIANSHIP_HOURLY_NOTE + ' The retainer is applied to hourly legal work, not a fixed total fee. Rates and anticipated costs are explained before representation begins. Court approval of fees may be required. Court filing fees, bond premiums and guardian ad litem fees are billed separately. After appointment, Illinois requires an annual report on the ward every year the guardianship continues — $750 each year it is filed.'
+    note: GUARDIANSHIP_HOURLY_NOTE + ' The retainer is applied to hourly legal work, not a fixed total fee. Rates and anticipated costs are explained before representation begins. Court filing fees, bond premiums and guardian ad litem fees are billed separately. After appointment, Illinois requires an annual report on the ward every year the guardianship continues — $750 each year it is filed.'
   },
   {
     id: 'emergency-temporary-adult-guardianship',
@@ -777,7 +777,7 @@ export const guardianshipServices: Service[] = [
       'Notice and hearing preparation',
       'Guidance through appointment and letters of office'
     ],
-    note: GUARDIANSHIP_HOURLY_NOTE + ' The retainer is applied to hourly legal work, not a fixed total fee. Rates and anticipated costs are explained before representation begins. Court approval of fees may be required. Any court filing fees, bond premiums and guardian ad litem fees are billed separately. This service is for uncontested matters. After appointment, the annual report on the ward is $750 each year it is filed.'
+    note: GUARDIANSHIP_HOURLY_NOTE + ' The retainer is applied to hourly legal work, not a fixed total fee. Rates and anticipated costs are explained before representation begins. Any court filing fees, bond premiums and guardian ad litem fees are billed separately. This service is for uncontested matters. After appointment, the annual report on the ward is $750 each year it is filed.'
   },
   {
     id: 'annual-report-ward',
