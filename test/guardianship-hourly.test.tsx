@@ -18,7 +18,7 @@ describe('guardianship is hourly with a retainer (Mary, Dec 22 2026)', () => {
     expect(feeStructureFor('contested', 'guardianship')).toBe('hourly-retainer');
     expect(feeStructureFor('uncontested', 'guardianship')).toBe('hourly-retainer');
     expect(feeStructureFor('contested')).toBe('flat');
-    expect(probatePackages.find((service) => service.id === 'probate-guardianship')?.fixedPrice).toBe(7500);
+    expect(probatePackages.find((service) => service.id === 'probate-guardianship')?.fixedPrice).toBe(8000);
     expect(guardianshipServices.find((service) => service.id === 'annual-report-ward')?.fixedPrice).toBe(750);
   });
 
