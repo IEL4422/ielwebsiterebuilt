@@ -62,9 +62,9 @@ export const PORTAL_PACKAGES: Record<string, PortalPackage> = {
   'small-estate-administration': { category: 'probate', individual: 'small-estate-administration', catalogId: 'small-estate-administration' },
   'standard-probate': { category: 'probate', individual: 'standard-probate', catalogId: 'standard-probate' },
   'contested-probate': { category: 'probate', individual: 'contested-probate', catalogId: 'contested-probate' },
-  // Group option: the portal resolves it to Probate + Guardianship ($7,500) and then
+  // Group option: the portal resolves it to Probate + Guardianship ($8,000) and then
   // has the client choose minor or adult guardianship, which selects the real catalog
-  // entry (probate-minor-guardianship or probate-adult-guardianship, both $7,500).
+  // entry (probate-minor-guardianship or probate-adult-guardianship, both $8,000).
   'probate-guardianship': { category: 'probate', individual: 'probate-guardianship', catalogId: 'probate-guardianship' },
   'probate-reopening': { category: 'probate', individual: 'probate-reopening', catalogId: 'probate-reopening' },
   'heir-representation': { category: 'probate', individual: 'heir-representation', catalogId: 'heir-representation' },

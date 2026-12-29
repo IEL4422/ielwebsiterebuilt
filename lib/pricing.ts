@@ -15,7 +15,7 @@
  * Litigation of Estate varies (consultation required, quoted on a case by case
  * basis). There is no separate package for estates over $4 million any more.
  * Probate + Guardianship (uncontested probate plus an uncontested minor or adult
- * guardianship for an heir) is a $7,500 flat fee.
+ * guardianship for an heir) is an $8,000 flat fee (Mary 2026-12-29).
  * Trust Administration Consulting is $3,500 per year. There are no event fees.
  * Trust Dispute Negotiation is a $3,500 flat fee, out of court only (Mary 2026-12-29).
  * The retainer is not a fixed total fee. Rates and replenishment terms belong
@@ -149,7 +149,7 @@ export const PROBATE = {
    *  guardianship for an heir who is a minor or an adult with a disability. One flat
    *  fee, unlike the standalone guardianship retainers. Client picks minor or adult
    *  at checkout in the portal. Mary 2026-11-20. */
-  probateGuardianship: 7500,
+  probateGuardianship: 8000,
   reopening: 2500,
   heirRepresentation: 2500,
   spousalRepresentation: 3500,
@@ -216,8 +216,8 @@ export const A_LA_CARTE = {
   willAmendmentIndividual: 500,
   willAmendmentJoint: 750,
   specialNeedsPlanning: 4000,
-  /** One advanced irrevocable trust, same price as every other standalone trust; matches the portal and the agreement. Mary 2026-12-27. */
-  estateTaxPlanningAddOn: 4000,
+  /** One advanced irrevocable trust with estate-tax planning. $5,000 everywhere: website, portal and agreement. Mary 2026-12-29. */
+  estateTaxPlanningAddOn: 5000,
   /** Every standalone deed (TODI, quitclaim, life estate, additional deed to trust), recording included. Mary 2026-11-30. */
   deed: 750,
 } as const;
