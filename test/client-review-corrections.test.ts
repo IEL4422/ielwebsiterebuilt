@@ -47,7 +47,9 @@ describe('client-facing statements match the firm’s terms', () => {
     expect(table).toMatch(/'Pour-Over Will': false/);
   });
 
-  it('prices the estate tax add-on like every other standalone trust', () => {
-    expect(A_LA_CARTE.estateTaxPlanningAddOn).toBe(ESTATE_PLANNING.irrevocableTrust);
+  it('prices the estate tax add-on at $5,000 and the other standalone trusts at $4,000', () => {
+    // Mary 2026-12-29: "$5,000 add on" everywhere.
+    expect(A_LA_CARTE.estateTaxPlanningAddOn).toBe(5000);
+    expect(ESTATE_PLANNING.irrevocableTrust).toBe(4000);
   });
 });

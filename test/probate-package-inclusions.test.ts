@@ -24,7 +24,7 @@ describe('Probate package inclusions', () => {
   it('probate-guardianship is a flat fee that includes everything in Standard Probate plus the guardianship', () => {
     const standard = probatePackages.find((item) => item.id === 'standard-probate')!;
     const combined = probatePackages.find((item) => item.id === 'probate-guardianship')!;
-    expect(combined.fixedPrice).toBe(7500);
+    expect(combined.fixedPrice).toBe(8000);
     expect(combined.pricingLabel).toBeUndefined();
     expect(combined.requiresConsultation).toBeFalsy();
     for (const inclusion of standard.includes) expect(combined.includes).toContain(inclusion);
