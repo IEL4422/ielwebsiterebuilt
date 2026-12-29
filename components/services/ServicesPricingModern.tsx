@@ -48,6 +48,7 @@ const SERVICE_IDS: Record<string, string> = {
   'Contested Probate': 'contested-probate',
   'Litigation of Estate': 'litigation-of-estate',
   'Trust Administration Consulting': 'trust-admin-consulting',
+  'Trust Dispute Negotiation': 'trust-dispute-negotiation',
   'Sale Representation': 'residential-closing',
   'For Sale By Owner (FSBO) Representation': 'fsbo-representation',
   'Small Business Package': 'small-business-package',
@@ -384,8 +385,9 @@ export function ServicesPricingModern() {
         <section id="trusts" className="scroll-mt-[150px] border-t border-[#E3EAF1] py-12">
           <CatHead kick="02" title="Trust Administration" />
           <p className="mb-7 max-w-[760px] text-[16px] text-[#5f6b76]">
-            Attorney guidance for individuals serving as trustee. Note: Illinois Estate Law provides consulting only and
-            does not serve as trustee.
+            Attorney guidance for individuals serving as trustee, and help settling a disagreement over a trust out of
+            court. Illinois Estate Law does not serve as trustee, does not handle trust litigation and does not file
+            anything with a court in a trust dispute.
           </p>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {trustAdmin.packages.map((s, i) => (

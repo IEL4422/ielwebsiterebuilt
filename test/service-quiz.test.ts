@@ -103,6 +103,14 @@ describe('service finder: someone passed away', () => {
     expectPackage({ situation: 'death', docs: 'will', dispute: 'no', role: 'handling', caseOpen: 'open' }, 'partial-probate');
     expectPackage({ situation: 'death', docs: 'will', dispute: 'no', role: 'handling', caseOpen: 'closed' }, 'probate-reopening');
   });
+  it('a trust dispute goes to a consultation that says we never go to court', () => {
+    const { result } = walk({ situation: 'death', docs: 'trust', dispute: 'yes' });
+    expect(result.type).toBe('consult');
+    if (result.type === 'consult') expect(result.reason).toContain('do not handle trust litigation or file anything with a court');
+    // A will or estate dispute keeps its own wording.
+    const estate = walk({ situation: 'death', docs: 'will', dispute: 'yes' }).result;
+    if (estate.type === 'consult') expect(estate.reason).not.toContain('trust litigation');
+  });
   it('a dispute always goes to a consultation, never a purchase', () => {
     for (const docs of ['will', 'trust', 'neither', 'notSure']) {
       expectConsult({ situation: 'death', docs, dispute: 'yes' });

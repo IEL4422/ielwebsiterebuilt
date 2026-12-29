@@ -1,4 +1,4 @@
-import { A_LA_CARTE, BUSINESS, CONTESTED_PROBATE_FEE_NOTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, ESTATE_TAX_RETURN_NOTE, LITIGATION_OF_ESTATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, ESTATE_PLANNING, GUARDIANSHIP_COMPLIANCE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd } from './pricing';
+import { A_LA_CARTE, BUSINESS, CONTESTED_PROBATE_FEE_NOTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, ESTATE_TAX_RETURN_NOTE, TRUST_DISPUTE_LIMITS, LITIGATION_OF_ESTATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, ESTATE_PLANNING, GUARDIANSHIP_COMPLIANCE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd } from './pricing';
 
 export type StandardizedCaseType = 'Estate Planning' | 'Probate' | 'Bond in Lieu of Probate' | 'Trust Administration' | 'Real Estate' | 'Guardianship' | 'Small Business';
 
@@ -52,6 +52,7 @@ export type StandardizedServiceName =
   | 'Sale Representation'
   | 'For Sale By Owner Representation'
   | 'Trust Administration Consulting'
+  | 'Trust Dispute Negotiation'
   | 'Adult Guardianship'
   | 'Emergency Temporary Adult Guardianship'
   | 'Minor Guardianship'
@@ -721,6 +722,26 @@ export const trustAdministrationServices: Service[] = [
       'Up to ten attorney consultation hours during the year'
     ],
     note: `Flat annual fee of ${usd(TRUST_ADMIN.consultingAnnual)}. Work beyond ten attorney hours requires a separate written engagement. Illinois Estate Law does not serve as trustee.`,
+    addOns: []
+  },
+  {
+    id: 'trust-dispute-negotiation',
+    name: 'Trust Dispute Negotiation',
+    subtitle: 'Demand letters and settlement negotiations, out of court',
+    category: 'probate',
+    standardizedCaseType: 'Trust Administration',
+    standardizedServiceName: 'Trust Dispute Negotiation',
+    fixedPrice: TRUST_ADMIN.disputeNegotiation,
+    description: 'For a beneficiary or a trustee in a disagreement over a trust. We write to the other side and negotiate for you, for one flat fee.',
+    includes: [
+      'Review of the trust, its amendments and your documents',
+      'Attorney consultation about your rights and options',
+      'Demand letters, or responses to letters you receive',
+      'Requests for a copy of the trust and an accounting, and review of what comes back',
+      'Settlement negotiations with the trustee, beneficiaries and their attorneys',
+      'A written settlement agreement if everyone reaches one'
+    ],
+    note: TRUST_DISPUTE_LIMITS,
     addOns: []
   }
 ];

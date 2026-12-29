@@ -769,6 +769,14 @@
    "active": true,
    "consult": false
   },
+  "trust-dispute-negotiation": {
+   "catalogId": "trust-dispute-negotiation",
+   "category": "trust-administration",
+   "list": "packages",
+   "price": 3500,
+   "active": true,
+   "consult": false
+  },
   "trust-amendment-simple": {
    "catalogId": "trust-amendment-simple",
    "category": null,
