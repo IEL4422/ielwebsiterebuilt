@@ -73,6 +73,7 @@ export const PORTAL_PACKAGES: Record<string, PortalPackage> = {
   'document-review': { category: 'probate', individual: 'document-review', catalogId: 'document-review' },
   // Trust administration
   'trust-admin-consulting': { category: 'trust-administration', individual: 'trust-admin-consulting', catalogId: 'trust-admin-consulting' },
+  'trust-dispute-negotiation': { category: 'trust-administration', individual: 'trust-dispute-negotiation', catalogId: 'trust-dispute-negotiation' },
   // Real estate (the portal files Bond in Lieu under real estate)
   'residential-closing': { category: 'real-estate', individual: 'real-estate-representation', catalogId: 'residential-closing' },
   'fsbo-representation': { category: 'real-estate', individual: 'real-estate-fsbo', catalogId: 'real-estate-fsbo' },

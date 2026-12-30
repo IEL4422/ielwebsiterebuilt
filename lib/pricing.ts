@@ -17,6 +17,7 @@
  * Probate + Guardianship (uncontested probate plus an uncontested minor or adult
  * guardianship for an heir) is an $8,000 flat fee (Mary 2026-12-29).
  * Trust Administration Consulting is $3,500 per year. There are no event fees.
+ * Trust Dispute Negotiation is a $3,500 flat fee, out of court only (Mary 2026-12-29).
  * The retainer is not a fixed total fee. Rates and replenishment terms belong
  * in the written engagement; no statewide hourly-billing mandate is asserted.
  */
@@ -222,7 +223,15 @@ export const A_LA_CARTE = {
 } as const;
 
 /** Annual consulting; existing ten-hour scope retained. */
-export const TRUST_ADMIN = { consultingAnnual: 3500 } as const;
+export const TRUST_ADMIN = {
+  consultingAnnual: 3500,
+  /** Trust Dispute Negotiation: one flat fee, out of court only. Mary 2026-12-29. */
+  disputeNegotiation: 3500,
+} as const;
+
+/** Every page that offers Trust Dispute Negotiation says this, in these words (Mary 2026-12-29). */
+export const TRUST_DISPUTE_LIMITS =
+  'This service is out of court only. We do not handle trust litigation, and we do not file anything with a court. Negotiating does not extend a court deadline, so if you may need to go to court, you will need a litigation attorney before the deadline passes.';
 
 /** Real estate — three public flat-fee structures. Sale Representation covers a buyer or a seller (Mary 2026-11-19). */
 export const REAL_ESTATE = {

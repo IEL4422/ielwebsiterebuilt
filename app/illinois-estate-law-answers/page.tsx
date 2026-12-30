@@ -152,6 +152,20 @@ const answers: Answer[] = [
     ],
   },
   {
+    question: 'Can Illinois Estate Law help with a trust dispute?',
+    short:
+      'Yes, out of court. For a $3,500 flat fee we send demand letters and negotiate a settlement for a beneficiary or a trustee. We do not handle trust litigation and do not file anything with a court.',
+    detail: [
+      'The flat fee covers review of the trust and your documents, a consultation about your rights and options, demand letters or responses, requests for a copy of the trust and an accounting, settlement negotiations, and a written settlement agreement if everyone reaches one.',
+      'It does not cover a trust contest, a petition to remove a trustee or to compel an accounting, hearings, or any other court filing. If the dispute cannot be settled, you will need to hire a litigation attorney.',
+      'Deadlines to go to court can be short, and negotiating does not extend them. If you have received a notice about a trust, or a court case is already open, tell us right away.',
+    ],
+    links: [
+      { label: 'Trust services and pricing', href: '/services-pricing/#trusts' },
+      { label: 'Book a trust consultation', href: '/book-consultation/' },
+    ],
+  },
+  {
     question: 'How much does adult guardianship cost at Illinois Estate Law?',
     short:
       'Adult and minor guardianship, including emergency cases, require a $3,500 retainer with hourly billing. The retainer is not a fixed total fee.',

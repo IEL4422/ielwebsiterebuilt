@@ -264,6 +264,7 @@ export const RESULT_RULES: ResultRule[] = [
   { when: { situation: 'planning', assets: '150k-3.5m' }, result: pkg('trust-package', 'A living trust keeps your home and savings out of probate court and lets someone you trust take over without a judge.') },
 
   // Someone passed away.
+  { when: { situation: 'death', dispute: ['yes', 'notSure'], docs: 'trust' }, result: consult('We help with trust disputes through demand letters and settlement negotiations. We do not handle trust litigation or file anything with a court, so an attorney should look at it with you first.') },
   { when: { situation: 'death', dispute: ['yes', 'notSure'] }, result: consult('When family members disagree, the case can end up in front of a judge. An attorney should look at it with you before anything is filed.') },
   { when: { situation: 'death', docs: 'trust', outsideTrust: 'no' }, result: pkg('trust-admin-consulting', 'Everything is in the trust, so there is no court case. We guide the trustee through each step for a flat yearly fee.') },
   { when: { situation: 'death', docs: 'trust' }, result: consult('Property outside the trust may need its own court process. An attorney should sort out what goes where.') },

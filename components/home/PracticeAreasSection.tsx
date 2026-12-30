@@ -58,10 +58,11 @@ const categories: Category[] = [
   {
     icon: Scale,
     title: 'Trust Administration',
-    description: 'Revocable living trusts let your estate pass privately and without probate. We also guide successor trustees through the administration process after death.',
+    description: 'Revocable living trusts let your estate pass privately and without probate. We also guide successor trustees after a death, and help settle trust disputes out of court.',
     services: [
       { name: 'Revocable Living Trusts', href: '/chicago-revocable-trusts-lawyer/' },
       { name: 'Successor Trustee Services', href: '/services-pricing/' },
+      { name: 'Trust Disputes, Out of Court', href: '/services-pricing/#trusts' },
     ],
     ctaLabel: 'Explore Trust Services',
     ctaHref: '/chicago-revocable-trusts-lawyer/',

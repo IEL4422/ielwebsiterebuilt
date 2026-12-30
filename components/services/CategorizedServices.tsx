@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { A_LA_CARTE, CONTESTED_PROBATE_FEE_NOTE, ESTATE_PLANNING, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd, LITIGATION_OF_ESTATE_FEE_NOTE } from '@/lib/pricing';
+import { A_LA_CARTE, CONTESTED_PROBATE_FEE_NOTE, ESTATE_PLANNING, PROBATE, REAL_ESTATE, TRUST_ADMIN, TRUST_DISPUTE_LIMITS, usd, LITIGATION_OF_ESTATE_FEE_NOTE } from '@/lib/pricing';
 import { ChevronDown } from 'lucide-react';
 interface DisplayService {
   id: string;
@@ -466,6 +466,23 @@ export function CategorizedServices({
             'Up to ten attorney consultation hours during the year'
           ],
           note: `Flat annual fee of ${usd(TRUST_ADMIN.consultingAnnual)}. Work beyond ten attorney hours requires a separate written engagement.`
+        },
+        {
+          id: 'trust-dispute-negotiation',
+          name: 'Trust Dispute Negotiation',
+          subtitle: 'Demand letters and settlement negotiations, out of court',
+          category: 'probate',
+          fixedPrice: TRUST_ADMIN.disputeNegotiation,
+          description: 'For a beneficiary or a trustee in a disagreement over a trust. We write to the other side and negotiate for you, for one flat fee.',
+          includes: [
+            'Review of the trust, its amendments and your documents',
+            'Attorney consultation about your rights and options',
+            'Demand letters, or responses to letters you receive',
+            'Requests for a copy of the trust and an accounting, and review of what comes back',
+            'Settlement negotiations with the trustee, beneficiaries and their attorneys',
+            'A written settlement agreement if everyone reaches one'
+          ],
+          note: TRUST_DISPUTE_LIMITS
         }
       ],
       aLaCarte: [],

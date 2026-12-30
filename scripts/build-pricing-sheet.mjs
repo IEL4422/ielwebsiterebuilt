@@ -60,6 +60,7 @@ const TOKENS = {
   POA_INDIVIDUAL: usd(num('powersOfAttorneyIndividual')),
   POA_JOINT: usd(num('powersOfAttorneyJoint')),
   TRUST_ADMIN_ANNUAL: usd(num('consultingAnnual')),
+  TRUST_DISPUTE: usd(num('disputeNegotiation')),
   SMALL_BUSINESS_PACKAGE: usd(num('smallBusinessPackage')),
   BUSINESS_ESSENTIALS: usd(num('businessEssentials')),
   LLC_FORMATION: usd(num('llcFormation')),
