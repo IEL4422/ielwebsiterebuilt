@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { CONTESTED_FEE_NOTE, CONTESTED_PROBATE_FEE_NOTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, DISPUTED_PROBATE_FEE_NOTE, GUARDIANSHIP_RATES_TEXT, GUARDIANSHIP_RETAINER, LITIGATION_OF_ESTATE_FEE_NOTE, PROBATE, usd } from '../lib/pricing';
+import { CONTESTED_FEE_NOTE, CONTESTED_PROBATE_FEE_NOTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, DISPUTED_PROBATE_FEE_NOTE, GUARDIANSHIP_FLAT, GUARDIANSHIP_RATES_TEXT, GUARDIANSHIP_RETAINER, LITIGATION_OF_ESTATE_FEE_NOTE, PROBATE, usd } from '../lib/pricing';
 import { hasOnlineDiscount, packagePriceText } from '../lib/online-signup';
 import { buyHref, portalHandoffUrl } from '../lib/portal-handoff';
 import { RESULT_RULES, recommend } from '../lib/service-quiz';
@@ -28,7 +28,8 @@ describe('prospective probate base pricing', () => {
     // Mary, 2026-12-27: no separate package for estates over $4 million.
     expect(ids).not.toContain('large-estate-probate');
     expect(probatePackages.find(service => service.id === 'standard-probate')?.subtitle).toBe('Uncontested estates of any size');
-    expect(GUARDIANSHIP_RETAINER).toEqual({ adultUncontested: 3500, minorUncontested: 3500, contested: 3500, replenishAt: 1500 });
+    expect(GUARDIANSHIP_FLAT).toEqual({ adultUncontested: 5000, minorUncontested: 5000 });
+    expect(GUARDIANSHIP_RETAINER).toEqual({ emergency: 3500, contested: 3500, replenishAt: 1500 });
     expect(guardianshipServices.find(service => service.id === 'contested-guardianship')?.pricingLabel).toBe('$3,500 retainer; hourly billing');
   });
 

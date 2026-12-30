@@ -21,7 +21,7 @@ import BlogNavigation from '@/components/blog/BlogNavigation';
 import RelatedArticles from '@/components/blog/RelatedArticles';
 import BlogContactForm from '@/components/blog/BlogContactForm';
 import { getBlogPost, getAdjacentPosts, getRelatedPosts } from '@/lib/blog-posts-data';
-import { GUARDIANSHIP_RETAINER, usd } from '@/lib/pricing';
+import { GUARDIANSHIP_FLAT, GUARDIANSHIP_RETAINER, usd } from '@/lib/pricing';
 
 const SLUG = 'adult-vs-minor-guardianship-illinois';
 
@@ -59,7 +59,7 @@ export default function Page() {
     {
       question: 'Does adult guardianship cost more than minor guardianship in Illinois?',
       answer:
-        `No — Illinois Estate Law charges the same $3,500 retainer with hourly billing for an uncontested adult guardianship and an uncontested minor guardianship, even though an adult case involves more built-in work. Adult guardianship requires a physician's report, personal service, and usually a guardian ad litem investigation. Because that scope is known up front, both are handled for a retainer applied to hourly legal work, not a fixed total fee. A contested matter uses the same ${usd(GUARDIANSHIP_RETAINER.contested)} retainer and hourly billing, and usually takes more time.`,
+        `No — Illinois Estate Law charges the same ${usd(GUARDIANSHIP_FLAT.adultUncontested)} flat fee for an uncontested adult guardianship and an uncontested minor guardianship, even though an adult case involves more built-in work. Adult guardianship requires a physician's report, personal service, and usually a guardian ad litem investigation. Because that scope is known up front, both have one set price. Court filing fees, bond premiums and guardian ad litem fees are separate. A contested matter uses a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing.`,
     },
     {
       question: 'Can the same person be guardian of both an adult and a minor?',
@@ -442,7 +442,7 @@ export default function Page() {
             </h2>
 
             <p className="mb-6 font-['Plus_Jakarta_Sans']">
-              Cost follows directly from the work involved. Adult and minor guardianship are handled for the <em>same</em> $3,500 retainer with hourly billing. A contested matter uses the same retainer and hourly rates; motions, discovery, hearings, and trial preparation take more time, so it usually costs more.
+              Cost follows directly from the work involved. Adult and minor guardianship are handled for the <em>same</em> {usd(GUARDIANSHIP_FLAT.adultUncontested)} flat fee when no one objects. A contested matter uses a {usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing; motions, discovery, hearings, and trial preparation take more time, so it usually costs more.
             </p>
 
             <div className="grid md:grid-cols-2 gap-6 my-8">
@@ -451,7 +451,7 @@ export default function Page() {
                 <h3 className="font-bold text-lg mb-4 font-['Plus_Jakarta_Sans']">Uncontested Minor Guardianship</h3>
                 <div className="space-y-3 text-sm font-['Plus_Jakarta_Sans']">
                   {[
-                    'Retainer with hourly billing',
+                    'One flat fee',
                     'Predictable scope when a parent consents',
                     'No physician\'s report required',
                     'Streamlined petition and appearance',
@@ -469,11 +469,11 @@ export default function Page() {
                 <h3 className="font-bold text-lg mb-4 font-['Plus_Jakarta_Sans']">Uncontested Adult Guardianship</h3>
                 <div className="space-y-3 text-sm font-['Plus_Jakarta_Sans']">
                   {[
-                    'Handled with the same $3,500 retainer with hourly billing as a minor case',
+                    'The same flat fee as a minor case',
                     'Adult cases require a physician\'s report',
                     'Personal service on the respondent',
                     'Guardian ad litem investigation and report',
-                    `A contested case — adult or minor — also uses a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing`,
+                    `A contested case — adult or minor — uses a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing`,
                   ].map((row, i) => (
                     <div key={i} className="flex items-start gap-3 pb-2 border-b border-white/20 last:border-0">
                       <FileText className="w-4 h-4 mt-0.5 flex-shrink-0 text-white" />
@@ -485,7 +485,7 @@ export default function Page() {
             </div>
 
             <p className="mb-6 font-['Plus_Jakarta_Sans']">
-              Even though an adult case involves more built-in work — the physician&apos;s report, personal service, and guardian ad litem investigation are part of every adult matter — Illinois Estate Law charges the <strong>same $3,500 retainer with hourly billing</strong> for an uncontested adult guardianship as for an uncontested minor one. A <strong>contested</strong> matter uses the same retainer and hourly rates and usually takes more time. For current pricing on each type, visit our{' '}
+              Even though an adult case involves more built-in work — the physician&apos;s report, personal service, and guardian ad litem investigation are part of every adult matter — Illinois Estate Law charges the <strong>same {usd(GUARDIANSHIP_FLAT.adultUncontested)} flat fee</strong> for an uncontested adult guardianship as for an uncontested minor one. A <strong>contested</strong> matter uses a {usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing. For current pricing on each type, visit our{' '}
               <Link href="/guardianship/" className="text-[#4a708b] hover:underline font-medium font-['Plus_Jakarta_Sans']">
                 guardianship page
               </Link>{' '}
@@ -502,7 +502,7 @@ export default function Page() {
                 Not Sure Which Type of Guardianship You Need?
               </h3>
               <p className="text-white/80 mb-5 text-sm font-['Plus_Jakarta_Sans'] leading-relaxed">
-                Illinois Estate Law helps Chicago-area families navigate both adult and minor guardianship — from an uncontested hourly engagement to a fully contested case. We&apos;ll tell you which proceeding applies and exactly how our fee structure works before you commit.
+                Illinois Estate Law helps Chicago-area families navigate both adult and minor guardianship — from an uncontested flat-fee case to a fully contested case. We&apos;ll tell you which proceeding applies and exactly how our fee structure works before you commit.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
@@ -655,7 +655,7 @@ export default function Page() {
                 Speak With an Illinois Guardianship Attorney
               </h3>
               <p className="text-white/90 mb-6 leading-relaxed font-['Plus_Jakarta_Sans']">
-                Illinois Estate Law helps Chicago-area families with both adult and minor guardianship. Every guardianship, contested or not, uses a {usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing. Start with a free consultation so you know which proceeding applies.
+                Illinois Estate Law helps Chicago-area families with both adult and minor guardianship. An uncontested guardianship is a {usd(GUARDIANSHIP_FLAT.adultUncontested)} flat fee, and a contested one uses a {usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing. Start with a free consultation so you know which proceeding applies.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link

@@ -1,5 +1,5 @@
 import type { QA } from '@/lib/seo';
-import { PROBATE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, GUARDIANSHIP_COMPLIANCE, CONTESTED_PROBATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, usd, ESTATE_TAX_RETURN_NOTE, LITIGATION_OF_ESTATE_FEE_NOTE } from '@/lib/pricing';
+import { PROBATE, GUARDIANSHIP_FLAT, GUARDIANSHIP_TURNS_CONTESTED_NOTE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_RATES_TEXT, GUARDIANSHIP_COMPLIANCE, CONTESTED_PROBATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, usd, ESTATE_TAX_RETURN_NOTE, LITIGATION_OF_ESTATE_FEE_NOTE } from '@/lib/pricing';
 
 /**
  * Answer-first FAQs for the consolidated practice-area pages.
@@ -83,17 +83,17 @@ export const adultGuardianshipFAQs: QA[] = [
   {
     question: 'How much does adult guardianship cost in Illinois?',
     answer:
-      `Illinois Estate Law charges a ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer with hourly billing for an uncontested adult guardianship of the person and estate. ${GUARDIANSHIP_HOURLY_NOTE} Legal work is billed hourly against the retainer; court filing fees are billed separately. Bond premiums and guardian ad litem (GAL) fees are also separate because they are third-party charges. If temporary emergency authority is also needed, the same retainer and hourly rates apply. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE}`,
+      `Illinois Estate Law charges a ${usd(GUARDIANSHIP_FLAT.adultUncontested)} flat fee for an uncontested adult guardianship of the person and estate. Court filing fees, bond premiums and guardian ad litem (GAL) fees are separate. ${GUARDIANSHIP_TURNS_CONTESTED_NOTE} If temporary emergency authority is also needed, the case is billed hourly from a ${usd(GUARDIANSHIP_RETAINER.emergency)} retainer. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE}`,
   },
   {
     question: 'How much does emergency adult guardianship cost in Illinois?',
     answer:
-      `Illinois Estate Law charges a ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer with hourly billing for an emergency adult guardianship, the same retainer as a standard case and not a fixed total fee. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} The engagement covers priority preparation of the proposed order, one temporary-guardianship hearing, and the full guardianship case. Court filing fees, bond premiums and court-appointed GAL fees are billed separately. The court controls whether temporary guardianship is granted and when a hearing occurs.`,
+      `Illinois Estate Law charges a ${usd(GUARDIANSHIP_RETAINER.emergency)} retainer with hourly billing for an emergency adult guardianship, not a fixed total fee. Work is billed at ${GUARDIANSHIP_RATES_TEXT}. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} The engagement covers priority preparation of the proposed order, one temporary-guardianship hearing, and the full guardianship case. Court filing fees, bond premiums and court-appointed GAL fees are billed separately. The court controls whether temporary guardianship is granted and when a hearing occurs.`,
   },
   {
     question: 'Is adult guardianship a flat fee?',
     answer:
-      `No. An uncontested adult guardianship of the person and estate is a ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer with hourly billing. Court filing fees, bond premiums and court-appointed GAL fees are billed separately. A contested guardianship uses the same ${usd(GUARDIANSHIP_RETAINER.contested)} retainer and hourly rates, and usually takes more time.`,
+      `Yes, when it is uncontested. An uncontested adult guardianship of the person and estate is ${usd(GUARDIANSHIP_FLAT.adultUncontested)}, with court filing fees, bond premiums and court-appointed GAL fees separate. ${GUARDIANSHIP_TURNS_CONTESTED_NOTE}`,
   },
   {
     question: 'What is the difference between guardianship of the person and guardianship of the estate?',
@@ -103,12 +103,12 @@ export const adultGuardianshipFAQs: QA[] = [
   {
     question: 'What is a guardian ad litem and do I have to pay for one?',
     answer:
-      `A guardian ad litem (GAL) is a lawyer the court appoints to investigate and report on what is in the respondent’s best interest. In Cook County a GAL is appointed in every estate guardianship, and in any person-guardianship that could result in a physical intrusion or a denial of rights. The GAL fee is a court-set third-party cost — typically ${usd(1500)}–${usd(2500)} — always disclosed to you and billed separately: an exclusion from the retainer in an uncontested matter, or a billable expense in a contested one. It is never firm revenue.`,
+      `A guardian ad litem (GAL) is a lawyer the court appoints to investigate and report on what is in the respondent’s best interest. In Cook County a GAL is appointed in every estate guardianship, and in any person-guardianship that could result in a physical intrusion or a denial of rights. The GAL fee is a court-set third-party cost — typically ${usd(1500)}–${usd(2500)} — always disclosed to you and billed separately: an exclusion from the flat fee in an uncontested matter, or a billable expense in a contested one. It is never firm revenue.`,
   },
   {
     question: 'What are a guardian’s ongoing duties after appointment?',
     answer:
-      `Being appointed is the beginning, not the end. A guardian of the person must file an annual report on the ward (755 ILCS 5/11a-17(b)). A guardian of the estate must file an accounting within 30 days of the one-year anniversary of appointment, and thereafter every three years unless the court orders otherwise (755 ILCS 5/24-11). Illinois Estate Law prepares and files the personal Annual Report on the Ward for ${usd(GUARDIANSHIP_COMPLIANCE.annualReportPerson)} each year it is filed. This fee does not include estate accounting. Other legal work is billed hourly under the written engagement. Existing signed engagements are honored.`,
+      `Being appointed is the beginning, not the end. A guardian of the person must file an annual report on the ward (755 ILCS 5/11a-17(b)). A guardian of the estate must file an accounting within 30 days of the one-year anniversary of appointment, and thereafter every three years unless the court orders otherwise (755 ILCS 5/24-11). Illinois Estate Law prepares and files the personal Annual Report on the Ward for ${usd(GUARDIANSHIP_COMPLIANCE.annualReportPerson)} each year it is filed. This fee does not include estate accounting. Other legal work after appointment is billed hourly under a separate written agreement. Existing signed engagements are honored.`,
   },
   {
     question: 'Can a guardianship be ended or the ward’s rights restored?',
@@ -131,12 +131,12 @@ export const minorGuardianshipFAQs: QA[] = [
   {
     question: 'How much does minor guardianship cost in Illinois?',
     answer:
-      `Illinois Estate Law charges a ${usd(GUARDIANSHIP_RETAINER.minorUncontested)} retainer with hourly billing for an uncontested minor guardianship. ${GUARDIANSHIP_HOURLY_NOTE} The retainer is not a fixed total fee. Illinois eliminated minor-guardianship filing and appearance fees on October 1, 2025; any other court cost is billed separately. If the guardianship becomes contested, the same hourly rates apply and the case usually takes more time.`,
+      `Illinois Estate Law charges a ${usd(GUARDIANSHIP_FLAT.minorUncontested)} flat fee for an uncontested minor guardianship. Bond premiums and guardian ad litem fees are separate. Illinois eliminated minor-guardianship filing and appearance fees on October 1, 2025; any other court cost is billed separately. ${GUARDIANSHIP_TURNS_CONTESTED_NOTE}`,
   },
   {
     question: 'What if a parent objects to the guardianship?',
     answer:
-      `If a parent objects or files a competing petition, the guardianship is contested and becomes litigation. A contested guardianship uses a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing at the same rates. A retainer you already paid keeps being applied to your hourly legal work.`,
+      `If a parent objects or files a competing petition, the guardianship is contested and becomes litigation. A contested guardianship uses a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing, at ${GUARDIANSHIP_RATES_TEXT}. If you already paid a flat fee for an uncontested case, any part not yet earned is credited toward that retainer.`,
   },
   {
     question: 'What is the difference between guardianship and adoption?',
@@ -151,7 +151,7 @@ export const minorGuardianshipFAQs: QA[] = [
   {
     question: 'Does the child need a guardian ad litem?',
     answer:
-      'In a minor guardianship, a guardian ad litem is appointed at the court’s discretion rather than automatically. Where one is appointed, the GAL investigates and reports to the court on the child’s best interest. In an uncontested matter our work is billed hourly against a retainer; a GAL fee, if the court appoints one, is a separate court-set cost.',
+      'In a minor guardianship, a guardian ad litem is appointed at the court’s discretion rather than automatically. Where one is appointed, the GAL investigates and reports to the court on the child’s best interest. In an uncontested matter our work is one flat fee; a GAL fee, if the court appoints one, is a separate court-set cost.',
   },
   {
     question: 'Which Illinois counties do you handle minor guardianship in?',

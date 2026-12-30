@@ -1,4 +1,4 @@
-import { A_LA_CARTE, BUSINESS, CONTESTED_PROBATE_FEE_NOTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, ESTATE_TAX_RETURN_NOTE, TRUST_DISPUTE_LIMITS, LITIGATION_OF_ESTATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, ESTATE_PLANNING, GUARDIANSHIP_COMPLIANCE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd } from './pricing';
+import { A_LA_CARTE, BUSINESS, CONTESTED_PROBATE_FEE_NOTE, CONTESTED_GUARDIANSHIP_FEE_NOTE, ESTATE_TAX_RETURN_NOTE, TRUST_DISPUTE_LIMITS, LITIGATION_OF_ESTATE_FEE_NOTE, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, ESTATE_PLANNING, GUARDIANSHIP_COMPLIANCE, GUARDIANSHIP_FLAT, GUARDIANSHIP_FLAT_NOTE, GUARDIANSHIP_TURNS_CONTESTED_NOTE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, PROBATE, REAL_ESTATE, TRUST_ADMIN, usd } from './pricing';
 
 export type StandardizedCaseType = 'Estate Planning' | 'Probate' | 'Bond in Lieu of Probate' | 'Trust Administration' | 'Real Estate' | 'Guardianship' | 'Small Business';
 
@@ -349,8 +349,8 @@ const probateNote = `Surety bond premium, if required, is paid directly to the b
 
 /**
  * Probate + Guardianship: everything in Standard Probate plus an uncontested
- * minor OR adult guardianship for one heir. A flat fee, unlike the standalone
- * guardianship retainers below.
+ * minor OR adult guardianship for one heir. One flat fee for both
+ * cases.
  */
 const probateGuardianshipIncludes = [
   ...probateIncludes.filter((item) => item !== 'Attorney consultations related to the included scope'),
@@ -754,7 +754,7 @@ export const guardianshipServices: Service[] = [
     category: 'guardianship',
     standardizedCaseType: 'Guardianship',
     standardizedServiceName: 'Adult Guardianship',
-    pricingLabel: `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing`,
+    pricingLabel: `${usd(GUARDIANSHIP_FLAT.adultUncontested)} flat fee`,
     requiresConsultation: true,
     description: 'For an adult who can no longer safely make personal, medical, or financial decisions. The firm evaluates the facts and handles the uncontested petition, physician-report coordination, guardian ad litem coordination, and hearing.',
     includes: [
@@ -762,7 +762,7 @@ export const guardianshipServices: Service[] = [
       'Physician-report and guardian ad litem coordination',
       'Guidance through the hearing and appointment process'
     ],
-    note: GUARDIANSHIP_HOURLY_NOTE + ' The retainer is applied to hourly legal work, not a fixed total fee. Rates and anticipated costs are explained before representation begins. Court filing fees, bond premiums and guardian ad litem fees are billed separately. After appointment, Illinois requires an annual report on the ward every year the guardianship continues — $750 each year it is filed.'
+    note: `${GUARDIANSHIP_FLAT_NOTE} ${GUARDIANSHIP_TURNS_CONTESTED_NOTE}` + ' After appointment, Illinois requires an annual report on the ward every year the guardianship continues — $750 each year it is filed.'
   },
   {
     id: 'emergency-temporary-adult-guardianship',
@@ -771,7 +771,7 @@ export const guardianshipServices: Service[] = [
     category: 'guardianship',
     standardizedCaseType: 'Guardianship',
     standardizedServiceName: 'Emergency Temporary Adult Guardianship',
-    pricingLabel: `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing`,
+    pricingLabel: `${usd(GUARDIANSHIP_RETAINER.emergency)} retainer; hourly billing`,
     requiresConsultation: true,
     description: `For an uncontested adult guardianship requiring immediate, court-ordered temporary authority while the full guardianship petition is pending. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} The court—not the firm—decides whether an emergency exists and when a hearing will occur.`,
     includes: [
@@ -781,7 +781,7 @@ export const guardianshipServices: Service[] = [
       'Preparation for and appearance at one temporary-guardianship hearing',
       'Coordination of notice requirements and supporting documentation'
     ],
-    note: `${GUARDIANSHIP_HOURLY_NOTE} The ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer is applied to hourly legal work and is not a fixed total fee. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} Bond premiums and guardian ad litem fees are not included. The court controls the hearing date and whether relief is granted. If the matter becomes contested, the same hourly rates apply.`
+    note: `${GUARDIANSHIP_HOURLY_NOTE} The ${usd(GUARDIANSHIP_RETAINER.emergency)} retainer is applied to hourly legal work and is not a fixed total fee. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} Bond premiums and guardian ad litem fees are not included. The court controls the hearing date and whether relief is granted. If the matter becomes contested, a contested guardianship agreement applies at the same hourly rates.`
   },
   {
     id: 'minor-guardianship',
@@ -790,7 +790,7 @@ export const guardianshipServices: Service[] = [
     category: 'guardianship',
     standardizedCaseType: 'Guardianship',
     standardizedServiceName: 'Minor Guardianship',
-    pricingLabel: `${usd(GUARDIANSHIP_RETAINER.minorUncontested)} retainer; hourly billing`,
+    pricingLabel: `${usd(GUARDIANSHIP_FLAT.minorUncontested)} flat fee`,
     requiresConsultation: true,
     description: 'For a relative or other adult who needs legal authority to care for a minor child when a parent cannot or where a parent consents.',
     includes: [
@@ -798,7 +798,7 @@ export const guardianshipServices: Service[] = [
       'Notice and hearing preparation',
       'Guidance through appointment and letters of office'
     ],
-    note: GUARDIANSHIP_HOURLY_NOTE + ' The retainer is applied to hourly legal work, not a fixed total fee. Rates and anticipated costs are explained before representation begins. Any court filing fees, bond premiums and guardian ad litem fees are billed separately. This service is for uncontested matters. After appointment, the annual report on the ward is $750 each year it is filed.'
+    note: `${GUARDIANSHIP_FLAT_NOTE} ${GUARDIANSHIP_TURNS_CONTESTED_NOTE}` + ' After appointment, the annual report on the ward is $750 each year it is filed.'
   },
   {
     id: 'annual-report-ward',

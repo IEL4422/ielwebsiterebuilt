@@ -7,7 +7,7 @@ import { InnerPageHero } from '@/components/layout/InnerPageHero'
 import {
   DocumentReviewPicture, MessagePicture, PortalHomePicture, PortalStepsPicture, PricesPicture, TextMessagesPicture,
 } from '@/components/why/Pictures'
-import { GUARDIANSHIP_RETAINER, PROBATE, usd } from '@/lib/pricing'
+import { GUARDIANSHIP_FLAT, GUARDIANSHIP_RETAINER, PROBATE, usd } from '@/lib/pricing'
 import { ONLINE_VS_CONSULT_LINE } from '@/lib/online-signup'
 import { BRANDED_TEXTS_LIVE, TEXT_UPDATES_SMALL_PRINT, TEXT_UPDATES_URL, TEXTS_COPY } from '@/lib/text-updates'
 
@@ -256,7 +256,7 @@ export default function WhyWereDifferentPage() {
         ]} />
         <MoreLink href="/services-pricing/">See all services and prices</MoreLink>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          Some work is priced differently. Guardianship is billed by the hour from a {usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer. Estate litigation is quoted after a consultation. A surety bond, if the court requires one, is separate.
+          Some work is priced differently. An uncontested guardianship is {usd(GUARDIANSHIP_FLAT.adultUncontested)}, and a contested one is billed by the hour from a {usd(GUARDIANSHIP_RETAINER.contested)} retainer. Estate litigation is quoted after a consultation. A surety bond, if the court requires one, is separate.
         </p>
       </Feature>
 

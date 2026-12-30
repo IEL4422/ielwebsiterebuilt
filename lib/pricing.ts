@@ -7,9 +7,9 @@
  * schema block, llms.txt entry, county page, comparison table, portal surface,
  * or CSA may hardcode a dollar figure. They all import from this file.
  *
- * Current requested pricing: every standalone guardianship, adult or minor,
- * contested, uncontested or emergency, uses a $3,500 retainer with hourly billing,
- * replenished to $3,500 when the balance reaches $1,500 (Mary 2026-12-22). Three base probate packages: Standard
+ * Current requested pricing: an uncontested adult or minor guardianship is a $5,000
+ * flat fee (Mary 2026-12-30). Contested and emergency guardianship use a $3,500
+ * retainer with hourly billing, replenished to $3,500 at $1,500 (Mary 2026-12-22). Three base probate packages: Standard
  * Probate $5,500 for an uncontested estate of any size and Contested Probate $7,250,
  * including negotiation, collaboration and settlement discussions (Mary 2026-12-27);
  * Litigation of Estate varies (consultation required, quoted on a case by case
@@ -60,10 +60,16 @@ export const RETAINER_FLOORS = {
   contestedProbate: 2500,
 } as const;
 
-/** Adult and minor guardianship retainers; hourly billing, not fixed total fees. */
+/** Uncontested guardianship, one flat fee in every county (Mary, Dec 30 2026). */
+export const GUARDIANSHIP_FLAT = {
+  adultUncontested: 5000,
+  minorUncontested: 5000,
+} as const;
+
+/** Contested and emergency guardianship retainers; hourly billing, not fixed total fees. */
 export const GUARDIANSHIP_RETAINER = {
-  adultUncontested: 3500,
-  minorUncontested: 3500,
+  /** Emergency temporary guardianship plus the full adult case. */
+  emergency: 3500,
   /** Objection, competing petition or guardian removal, adult or minor. */
   contested: 3500,
   /** The client replenishes back to the full retainer when the balance reaches this. */
@@ -71,7 +77,7 @@ export const GUARDIANSHIP_RETAINER = {
 } as const;
 
 /**
- * Rates for new hourly guardianship engagements only, contested or not (Mary, Dec 22 2026).
+ * Rates for new hourly guardianship engagements only: contested and emergency (Mary, Dec 22 2026).
  * Cook County attorney rate: Mary, Dec 27 2026. It is the firm's own rate for cases filed
  * there. Never write that a court sets or caps it: no such order exists.
  */
@@ -89,8 +95,17 @@ export const GUARDIANSHIP_RATES_TEXT =
 export const GUARDIANSHIP_ESTATE_FEES_NOTE =
   'If any fees are to be paid from the ward’s estate, the court must approve them first and may allow less than the amount billed.';
 
+/** The sentence every page uses for the uncontested fee. */
+export const GUARDIANSHIP_FLAT_NOTE =
+  `An uncontested adult or minor guardianship is a ${usd(GUARDIANSHIP_FLAT.adultUncontested)} flat fee in every Illinois county. Court filing fees, bond premiums and guardian ad litem fees are separate.`;
+
+/** What a case that turns contested costs. Mirrors section 2.10 of the flat-fee agreement. */
+export const GUARDIANSHIP_TURNS_CONTESTED_NOTE =
+  `The flat fee covers an uncontested guardianship only. If anyone objects or files a competing petition, you sign a contested guardianship agreement, billed hourly with a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer, before contested work begins. Any part of the flat fee not yet earned is credited toward that retainer.`;
+
+/** The hourly engagements: contested and emergency. */
 export const GUARDIANSHIP_HOURLY_NOTE =
-  `New hourly adult and minor guardianship engagements are billed at ${GUARDIANSHIP_RATES_TEXT}. When the retainer balance reaches ${usd(GUARDIANSHIP_RETAINER.replenishAt)}, it is replenished to ${usd(GUARDIANSHIP_RETAINER.adultUncontested)}. ${GUARDIANSHIP_ESTATE_FEES_NOTE} Existing signed engagements are honored.`;
+  `Contested and emergency guardianship engagements are billed at ${GUARDIANSHIP_RATES_TEXT}. When the retainer balance reaches ${usd(GUARDIANSHIP_RETAINER.replenishAt)}, it is replenished to ${usd(GUARDIANSHIP_RETAINER.contested)}. ${GUARDIANSHIP_ESTATE_FEES_NOTE} Existing signed engagements are honored.`;
 
 export const CONTESTED_GUARDIANSHIP_FEE_NOTE =
   `Contested guardianship uses a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing, at ${GUARDIANSHIP_RATES_TEXT}. The retainer is applied to hourly legal work and is not a fixed total fee. When the balance reaches ${usd(GUARDIANSHIP_RETAINER.replenishAt)}, it is replenished to ${usd(GUARDIANSHIP_RETAINER.contested)}. ${GUARDIANSHIP_ESTATE_FEES_NOTE} Existing signed engagements are honored.`;
@@ -106,8 +121,8 @@ export const EMERGENCY_GUARDIANSHIP_FILING_TIMELINE =
  *
  *   - Annual Report on the Ward: 755 ILCS 5/11a-17(b). $750 per year, every year
  *     the guardianship continues. Portal-templated; highest margin service in the
- *     firm. This is a RECURRING charge and is billed separately from hourly legal work — say so
- *     wherever the uncontested guardianship retainer is quoted.
+ *     firm. This is a RECURRING charge, separate from the flat fee — say so
+ *     wherever the uncontested guardianship fee is quoted.
  *   - Annual Estate Accounting: 755 ILCS 5/24-11. NOT automated — assembling the
  *     evidence for every disbursement is real paralegal time.
  */
@@ -147,7 +162,7 @@ export const PROBATE = {
   contestedProbateFlatFee: 7250,
   /** Probate + Guardianship: uncontested probate plus an uncontested minor OR adult
    *  guardianship for an heir who is a minor or an adult with a disability. One flat
-   *  fee, unlike the standalone guardianship retainers. Client picks minor or adult
+   *  fee that covers both cases. Client picks minor or adult
    *  at checkout in the portal. Mary 2026-11-20. */
   probateGuardianship: 8000,
   reopening: 2500,
@@ -252,17 +267,13 @@ export const BUSINESS = {
 
 /**
  * The conversion clause. Required in every uncontested guardianship engagement
- * (adult and minor, billed hourly). If anyone objects, the matter becomes
- * contested and stays on the same retainer and hourly rates.
+ * (adult and minor, one flat fee). If anyone objects, the client signs a
+ * contested agreement, billed hourly against a retainer.
  *
  * NOTE: this protects against a FORMAL objection or competing petition — the
  * event that moves an uncontested matter into contested litigation.
  */
-export const CONVERSION_CLAUSE =
-  'This hourly engagement covers an uncontested proceeding. If any person files an objection, ' +
-  'an appearance in opposition, or a competing petition, the matter becomes contested. ' +
-  'Contested guardianship is billed at the same hourly rates against the retainer, so a contested case usually costs more ' +
-  'because it takes more time.';
+export const CONVERSION_CLAUSE = GUARDIANSHIP_TURNS_CONTESTED_NOTE;
 
 /** Court-approval disclosure. 755 ILCS 5/27-2; ISBA Ethics Op. 13-01. */
 export const COURT_APPROVAL_DISCLOSURE =
@@ -308,6 +319,7 @@ export const PRICING = {
   RATES,
   RETAINERS,
   RETAINER_FLOORS,
+  GUARDIANSHIP_FLAT,
   GUARDIANSHIP_RETAINER,
   GUARDIANSHIP_RATES,
   GUARDIANSHIP_COMPLIANCE,
