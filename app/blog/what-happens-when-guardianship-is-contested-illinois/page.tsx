@@ -21,7 +21,7 @@ import BlogNavigation from '@/components/blog/BlogNavigation';
 import RelatedArticles from '@/components/blog/RelatedArticles';
 import BlogContactForm from '@/components/blog/BlogContactForm';
 import { getBlogPost, getAdjacentPosts, getRelatedPosts } from '@/lib/blog-posts-data';
-import { GUARDIANSHIP_RATES_TEXT, GUARDIANSHIP_RETAINER, usd } from '@/lib/pricing';
+import { GUARDIANSHIP_FLAT, GUARDIANSHIP_RATES_TEXT, GUARDIANSHIP_RETAINER, GUARDIANSHIP_TURNS_CONTESTED_NOTE, usd } from '@/lib/pricing';
 
 const SLUG = 'what-happens-when-guardianship-is-contested-illinois';
 
@@ -63,9 +63,9 @@ export default function Page() {
         `Illinois Estate Law handles a contested guardianship on a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer with hourly billing, at ${GUARDIANSHIP_RATES_TEXT}. The retainer is applied to hourly legal work and is not a fixed total fee. The total depends on how much time the dispute takes, including motions, discovery, hearings, and trial preparation. Third-party costs, including a guardian ad litem fee when applicable, remain separate.`,
     },
     {
-      question: 'What happens to my retainer if my guardianship becomes contested?',
+      question: 'What happens to my flat fee if my guardianship becomes contested?',
       answer:
-        `If a matter accepted as uncontested later becomes contested, the hourly rates stay the same and your retainer keeps being applied to your legal work. The written engagement agreement explains when the retainer has to be replenished. A contested case usually costs more because it takes more time.`,
+        `${GUARDIANSHIP_TURNS_CONTESTED_NOTE} We tell you in writing when that happens.`,
     },
     {
       question: 'Can a guardian be removed in Illinois?',
@@ -534,11 +534,11 @@ export default function Page() {
             </h2>
 
             <p className="mb-6 font-['Plus_Jakarta_Sans']">
-              A common and understandable worry: &ldquo;I paid a retainer for hourly guardianship representation — what happens to my money if it turns into a fight?&rdquo; This comes up most often with matters that start out uncontested, such as a minor guardianship everyone expected to be routine. Here is exactly how we handle it, and why you do not need to worry about losing what you have already paid.
+              A common and understandable worry: &ldquo;I paid a flat fee for an uncontested guardianship — what happens to my money if it turns into a fight?&rdquo; This comes up most often with matters that start out uncontested, such as a minor guardianship everyone expected to be routine. Here is exactly how we handle it, and why you do not need to worry about losing what you have already paid.
             </p>
 
             <p className="mb-6 font-['Plus_Jakarta_Sans']">
-              If a matter accepted as uncontested later becomes contested, <strong>the hourly rates stay the same</strong> and your retainer keeps being applied to your legal work. The written engagement agreement explains when the retainer has to be replenished. A contested case usually costs more because it takes more time.
+              An uncontested guardianship is a {usd(GUARDIANSHIP_FLAT.adultUncontested)} flat fee. If anyone objects or files a competing petition, we tell you in writing. You then sign a contested guardianship agreement, billed hourly with a {usd(GUARDIANSHIP_RETAINER.contested)} retainer, before contested work begins. <strong>Any part of the flat fee not yet earned is credited toward that retainer.</strong>
             </p>
 
             <div className="bg-green-50 border-l-4 border-green-500 p-5 my-8 rounded-r-lg">
@@ -547,14 +547,14 @@ export default function Page() {
                 <div>
                   <p className="font-semibold text-green-800 mb-1 font-['Plus_Jakarta_Sans']">The billing is explained in writing</p>
                   <p className="text-green-700 text-sm font-['Plus_Jakarta_Sans'] leading-relaxed">
-                    The engagement agreement states the hourly rates, how the retainer is applied, and when it has to be replenished.
+                    The flat-fee agreement says what it covers and what happens if someone objects. The contested agreement states the hourly rates and how the retainer is applied.
                   </p>
                 </div>
               </div>
             </div>
 
             <p className="mb-6 font-['Plus_Jakarta_Sans']">
-              None of this is a surprise, either. We explain the billing <strong>up front</strong> and write it directly into the engagement agreement, so you know before you ever sign how your retainer is used if the matter becomes contested. The goal is simple: to make sure a change in the nature of your case never becomes a change you did not see coming.
+              None of this is a surprise, either. We explain the billing <strong>up front</strong> and write it directly into the engagement agreement, so you know before you ever sign what happens to your fee if the matter becomes contested. The goal is simple: to make sure a change in the nature of your case never becomes a change you did not see coming.
             </p>
 
             {/* 9. Protecting Your Family */}

@@ -326,7 +326,7 @@
   <!-- ═══════════════════════════════════════ GUARDIANSHIP -->
   <div class="section">
     <div class="section-title">Guardianship</div>
-  <p>New adult and minor guardianship engagements, contested or uncontested, are billed hourly: {{GUARDIANSHIP_ATTORNEY_HOURLY}} per attorney hour ({{COOK_GUARDIANSHIP_ATTORNEY_HOURLY}} for cases filed in Cook County) and {{GUARDIANSHIP_PARALEGAL_HOURLY}} per paralegal hour. When the retainer balance reaches {{GUARDIANSHIP_REPLENISH_AT}}, it is replenished to {{ADULT_GUARDIANSHIP}}. If any fees are to be paid from the ward's estate, the court must approve them first and may allow less than the amount billed. Existing signed engagements are honored.</p>
+  <p>An uncontested adult or minor guardianship is one flat fee. Contested and emergency guardianship are billed hourly: {{GUARDIANSHIP_ATTORNEY_HOURLY}} per attorney hour ({{COOK_GUARDIANSHIP_ATTORNEY_HOURLY}} for cases filed in Cook County) and {{GUARDIANSHIP_PARALEGAL_HOURLY}} per paralegal hour. When the retainer balance reaches {{GUARDIANSHIP_REPLENISH_AT}}, it is replenished to {{CONTESTED_GUARDIANSHIP}}. If any fees are to be paid from the ward's estate, the court must approve them first and may allow less than the amount billed. Existing signed engagements are honored.</p>
     <table>
       <thead>
         <tr>
@@ -338,23 +338,23 @@
         <tr>
           <td>
             <div class="service-name">Minor Guardianship — Uncontested</div>
-            <div class="service-sub">Guardianship of a child under 18 where no parent objects. A retainer is applied to hourly legal work, not a fixed total fee. Illinois eliminated minor-guardianship filing fees on Oct 1, 2025; any other court cost is billed separately. If an objection is filed, the same hourly rates apply.</div>
+            <div class="service-sub">Guardianship of a child under 18 where no parent objects. Illinois eliminated minor-guardianship filing fees on Oct 1, 2025; any other court cost, bond premiums and court-appointed GAL fees are billed separately. If anyone objects, a contested agreement applies, billed hourly, and any unearned part of the flat fee is credited toward its retainer.</div>
           </td>
-          <td class="price">{{MINOR_GUARDIANSHIP}}<span class="price-note">retainer; hourly billing</span></td>
+          <td class="price">{{MINOR_GUARDIANSHIP}}</td>
         </tr>
         <tr>
           <td>
             <div class="service-name">Adult Guardianship of the Person and Estate — Uncontested</div>
-            <div class="service-sub">Retainer with hourly billing; not a fixed total fee. Court filing fees are billed separately. Representation covers: petition, physician-report coordination, personal-service coordination, GAL coordination, inventory, surety-bond coordination, and hearing. Bond premiums and court-appointed GAL fees are also separate. If an objection is filed, the same hourly rates apply.</div>
+            <div class="service-sub">Court filing fees are billed separately. The flat fee covers: petition, physician-report coordination, personal-service coordination, GAL coordination, inventory, surety-bond coordination, and hearing. Bond premiums and court-appointed GAL fees are also separate. If anyone objects, a contested agreement applies, billed hourly, and any unearned part of the flat fee is credited toward its retainer.</div>
           </td>
-          <td class="price">{{ADULT_GUARDIANSHIP}}<span class="price-note">retainer; hourly billing</span></td>
+          <td class="price">{{ADULT_GUARDIANSHIP}}</td>
         </tr>
         <tr>
           <td>
             <div class="service-name">Emergency + Full Adult Guardianship</div>
             <div class="service-sub">Full uncontested adult guardianship plus filing of the emergency motion and temporary-guardianship petition during the same calendar week when purchased by Tuesday, priority preparation of the proposed order, notice coordination, and one temporary-guardianship hearing. Court filing fees, bond premiums and court-appointed GAL fees are billed separately. The court controls the hearing date and whether temporary authority is granted.</div>
           </td>
-          <td class="price">{{ADULT_GUARDIANSHIP}}<span class="price-note">retainer; hourly billing</span></td>
+          <td class="price">{{EMERGENCY_GUARDIANSHIP}}<span class="price-note">retainer; hourly billing</span></td>
         </tr>
         <tr>
           <td>
@@ -366,7 +366,7 @@
         <tr>
           <td>
             <div class="service-name">Annual Report on the Ward (Personal)</div>
-            <div class="service-sub">Preparation and filing of the personal annual report, each year it is filed. Estate accounting is not included in this fee. Other guardianship work is billed hourly. Existing signed engagements are honored.</div>
+            <div class="service-sub">Preparation and filing of the personal annual report, each year it is filed. Estate accounting is not included in this fee. Other legal work after appointment is billed hourly under a separate written agreement. Existing signed engagements are honored.</div>
           </td>
           <td class="price">{{GUARDIANSHIP_PERSONAL_REPORT}} / year</td>
         </tr>
@@ -624,7 +624,7 @@
 
   <div class="footer">
     <div class="footer-note">
-      <strong>Notes:</strong> Most fees are flat-rate and due before work begins. Payment plans available (5% setup fee). Surety bond premiums in probate (when required) are paid directly to the bond provider and are not included above. Contested Probate is a {{CONTESTED_PROBATE}} flat fee. Litigation of Estate varies: a consultation is required and the fee is quoted on a case by case basis. Guardianship, contested or uncontested, uses a {{CONTESTED_GUARDIANSHIP}} retainer with hourly billing. Illinois Estate Law does NOT serve as Trustee — trustee services are not offered by this firm.
+      <strong>Notes:</strong> Most fees are flat-rate and due before work begins. Payment plans available (5% setup fee). Surety bond premiums in probate (when required) are paid directly to the bond provider and are not included above. Contested Probate is a {{CONTESTED_PROBATE}} flat fee. Litigation of Estate varies: a consultation is required and the fee is quoted on a case by case basis. Uncontested guardianship is a {{ADULT_GUARDIANSHIP}} flat fee; contested guardianship uses a {{CONTESTED_GUARDIANSHIP}} retainer with hourly billing. Illinois Estate Law does NOT serve as Trustee — trustee services are not offered by this firm.
     </div>
     <div class="footer-contact">
       <strong>Illinois Estate Law</strong><br>

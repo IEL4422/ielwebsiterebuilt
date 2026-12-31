@@ -71,6 +71,7 @@ const TOKENS = {
   COOK_GUARDIANSHIP_ATTORNEY_HOURLY: usd(num('cookGuardianshipAttorneyHourly')),
   GUARDIANSHIP_PARALEGAL_HOURLY: usd(num('guardianshipParalegalHourly')),
   MINOR_GUARDIANSHIP: usd(num('minorUncontested')),
+  EMERGENCY_GUARDIANSHIP: usd(num('emergency')),
   GUARDIANSHIP_REPLENISH_AT: usd(num('replenishAt')),
 };
 

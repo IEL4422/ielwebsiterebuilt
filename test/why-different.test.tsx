@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { ESTATE_PLANNING, GUARDIANSHIP_RETAINER, PROBATE, usd } from '@/lib/pricing';
+import { ESTATE_PLANNING, GUARDIANSHIP_FLAT, GUARDIANSHIP_RETAINER, PROBATE, usd } from '@/lib/pricing';
 
 async function render(branded?: string) {
   vi.resetModules();
@@ -38,7 +38,7 @@ describe("Why We're Different page", () => {
   it('reads its prices from the price list and says what is not a flat fee', async () => {
     const { text } = await render();
     for (const n of [ESTATE_PLANNING.willPackageIndividual, ESTATE_PLANNING.trustPackageIndividual, PROBATE.standard]) expect(text).toContain(usd(n));
-    expect(text).toContain(`Guardianship is billed by the hour from a ${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer`);
+    expect(text).toContain(`An uncontested guardianship is ${usd(GUARDIANSHIP_FLAT.adultUncontested)}, and a contested one is billed by the hour from a ${usd(GUARDIANSHIP_RETAINER.contested)} retainer`);
     expect(text).toContain('Estate litigation is quoted after a consultation');
   });
 

@@ -3,10 +3,11 @@ import { ArrowRight, Brain, Building2, CircleAlert, CircleCheck, Clock3, HeartPu
 import { FAQAccordion } from '@/components/geo/FAQAccordion';
 import { LegalServiceDepthGuide } from '@/components/seo/LegalServiceDepthGuide';
 import { InnerPageHero } from '@/components/layout/InnerPageHero';
-import { EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, usd } from '@/lib/pricing';
+import { EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, GUARDIANSHIP_FLAT, GUARDIANSHIP_FLAT_NOTE, GUARDIANSHIP_TURNS_CONTESTED_NOTE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, usd } from '@/lib/pricing';
 import { adultGuardianshipFAQs } from '@/lib/practice-faqs';
 
-const standardFee = GUARDIANSHIP_RETAINER.adultUncontested;
+const standardFee = GUARDIANSHIP_FLAT.adultUncontested;
+const emergencyRetainer = GUARDIANSHIP_RETAINER.emergency;
 
 const situations = [
   { icon: Brain, title: 'A parent has dementia', body: 'You need authority over care, residence, bills, property, or benefits because no adequate POA is available.', href: '/start-online/?service=adult-guardianship&clientType=individual&source=dementia-situation', cta: 'Review adult guardianship' },
@@ -71,9 +72,9 @@ export default function AdultGuardianshipLawyerPage() {
         <div className="mx-auto max-w-[1140px] px-5">
           <div className="max-w-3xl">
             <span className="text-sm font-bold uppercase tracking-wider text-[#547298]">Concrete pricing</span>
-            <p className="mt-3 leading-relaxed text-slate-600">{GUARDIANSHIP_HOURLY_NOTE}</p>
+            <p className="mt-3 leading-relaxed text-slate-600">{GUARDIANSHIP_FLAT_NOTE}</p>
             <h2 className="mt-2 text-3xl font-extrabold text-[#33414E]">Choose the level of court intervention the facts require</h2>
-            <p className="mt-3 leading-relaxed text-slate-600">Court filing fees are billed separately and are not part of the hourly fees. Bond premiums and court-appointed guardian ad litem fees are also separate third-party charges.</p>
+            <p className="mt-3 leading-relaxed text-slate-600">{GUARDIANSHIP_HOURLY_NOTE}</p>
           </div>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
@@ -81,7 +82,7 @@ export default function AdultGuardianshipLawyerPage() {
               <span className="w-fit rounded-full bg-[#E8F1F8] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#547298]">Standard uncontested case</span>
               <h3 className="mt-4 text-2xl font-bold text-[#33414E]">Full Adult Guardianship</h3>
               <p className="mt-2 text-4xl font-extrabold text-[#33414E]">{usd(standardFee)}</p>
-              <p className="mt-2 text-sm text-slate-500">Retainer with hourly billing; not a fixed total fee. Court filing fees billed separately.</p>
+              <p className="mt-2 text-sm text-slate-500">Flat fee. Court filing fees billed separately.</p>
               <ul className="mt-6 space-y-3">
                 {included.map((item) => <li key={item} className="flex gap-3 text-sm text-slate-700"><CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#547298]" />{item}</li>)}
               </ul>
@@ -92,7 +93,7 @@ export default function AdultGuardianshipLawyerPage() {
             <article id="emergency" className="scroll-mt-28 flex flex-col rounded-3xl border-2 border-[#B44B43] bg-[#FFF9F8] p-7 shadow-lg">
               <span className="w-fit rounded-full bg-[#FCE8E6] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#9A3E38]">Immediate protection requested</span>
               <h3 className="mt-4 text-2xl font-bold text-[#33414E]">Emergency + Full Adult Guardianship</h3>
-              <p className="mt-2 text-4xl font-extrabold text-[#33414E]">{usd(standardFee)}</p>
+              <p className="mt-2 text-4xl font-extrabold text-[#33414E]">{usd(emergencyRetainer)}</p>
               <p className="mt-2 text-sm text-slate-500">Retainer with hourly billing; not a fixed total fee. Court filing fees billed separately.</p>
               <ul className="mt-6 space-y-3">
                 {[
@@ -111,7 +112,7 @@ export default function AdultGuardianshipLawyerPage() {
 
           <div className="mt-6 rounded-2xl border border-[#DCE5ED] bg-[#F6F9FC] p-6">
             <h3 className="text-lg font-bold text-[#33414E]">If the matter becomes contested</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">An objection, competing petition, or dispute over the proposed guardian changes the case into contested litigation. The case stays on the same hourly rates, billed against the {usd(GUARDIANSHIP_RETAINER.contested)} retainer, and usually takes more time.</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">An objection, competing petition, or dispute over the proposed guardian changes the case into contested litigation. {GUARDIANSHIP_TURNS_CONTESTED_NOTE}</p>
           </div>
         </div>
       </section>

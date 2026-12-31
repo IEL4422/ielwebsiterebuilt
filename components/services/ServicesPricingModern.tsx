@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Check } from 'lucide-react';
-import { A_LA_CARTE, BUSINESS, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, GUARDIANSHIP_COMPLIANCE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, PROBATE, usd, DISPUTED_PROBATE_FEE_NOTE } from '@/lib/pricing';
+import { A_LA_CARTE, BUSINESS, EMERGENCY_GUARDIANSHIP_FILING_TIMELINE, GUARDIANSHIP_COMPLIANCE, GUARDIANSHIP_FLAT, GUARDIANSHIP_FLAT_NOTE, GUARDIANSHIP_RETAINER, GUARDIANSHIP_HOURLY_NOTE, PROBATE, usd, DISPUTED_PROBATE_FEE_NOTE } from '@/lib/pricing';
 import { FEE_STRUCTURE_NOTE } from '@/lib/fee-structure';
 import { trackFunnelEvent } from '@/lib/gtag';
 import { ONLINE_DISCOUNT_LINE, buyButtonLabel } from '@/lib/online-signup';
@@ -285,10 +285,10 @@ const priceGroups: Array<{ label: string; rows: Row[] }> = [
     label: 'Powers of Attorney & Guardianship',
     rows: [
       { name: 'Powers of Attorney', individual: usd(A_LA_CARTE.powersOfAttorneyIndividual), joint: usd(A_LA_CARTE.powersOfAttorneyJoint), notes: 'Property and health care POAs prepared together.' },
-      { name: 'Adult Guardianship — Uncontested', individual: `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing`, joint: '', notes: 'Court filing fees, bond premiums and guardian ad litem fees billed separately.' },
-      { name: 'Emergency + Full Adult Guardianship', individual: `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing`, joint: '', notes: `The same retainer as a standard case; the full case is billed hourly against it. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} Filing fees, bond premiums and GAL fees billed separately.` },
-      { name: 'Minor Guardianship — Uncontested', individual: `${usd(GUARDIANSHIP_RETAINER.minorUncontested)} retainer; hourly billing`, joint: '', notes: 'Rates and anticipated costs are explained before representation begins.' },
-      { name: 'Contested Guardianship', individual: `${usd(GUARDIANSHIP_RETAINER.contested)} retainer; hourly billing`, joint: '', notes: 'Same hourly rates as every guardianship. The retainer is not a fixed total fee.' },
+      { name: 'Adult Guardianship — Uncontested', individual: usd(GUARDIANSHIP_FLAT.adultUncontested), joint: '', notes: 'Flat fee. Court filing fees, bond premiums and guardian ad litem fees are separate.' },
+      { name: 'Emergency + Full Adult Guardianship', individual: `${usd(GUARDIANSHIP_RETAINER.emergency)} retainer; hourly billing`, joint: '', notes: `The full case is billed hourly against the retainer. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE} Filing fees, bond premiums and GAL fees billed separately.` },
+      { name: 'Minor Guardianship — Uncontested', individual: usd(GUARDIANSHIP_FLAT.minorUncontested), joint: '', notes: 'Flat fee. Any court filing fees, bond premiums and guardian ad litem fees are separate.' },
+      { name: 'Contested Guardianship', individual: `${usd(GUARDIANSHIP_RETAINER.contested)} retainer; hourly billing`, joint: '', notes: 'The retainer is applied to hourly work and is not a fixed total fee.' },
       { name: 'Annual Report on the Ward', individual: `${usd(GUARDIANSHIP_COMPLIANCE.annualReportPerson)} / year`, joint: '', notes: 'Personal annual report preparation and filing. Estate accounting is not included in this fee.' },
     ],
   },
@@ -305,7 +305,7 @@ const priceGroups: Array<{ label: string; rows: Row[] }> = [
 
 const included = [
   ['In-Scope Consultations', 'Attorney consultations reasonably needed to complete the written package scope.'],
-  ['Clear Written Fees', `Uncontested probate and estate planning have flat fees. Guardianship uses a retainer with hourly billing. Contested Probate is a flat fee, and Litigation of Estate is quoted after a consultation.`],
+  ['Clear Written Fees', `Uncontested probate, uncontested guardianship and estate planning have flat fees. Contested guardianship uses a retainer with hourly billing. Contested Probate is a flat fee, and Litigation of Estate is quoted after a consultation.`],
   ['Notarization Included', 'Online or mobile notarization included on all packages.'],
   ['Client Portal Access', 'Track status, message your attorney, and access documents 24/7.'],
   ['Physical & Digital Portfolio', 'Your finished plan delivered both ways.'],
@@ -498,9 +498,9 @@ export function ServicesPricingModern() {
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
             {[
               ['Powers of Attorney', `${usd(A_LA_CARTE.powersOfAttorneyIndividual)} individual / ${usd(A_LA_CARTE.powersOfAttorneyJoint)} joint`, 'Property and health care POAs prepared together.', '/chicago-powers-of-attorney-lawyer/'],
-              ['Uncontested Guardianship', `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing`, `${GUARDIANSHIP_HOURLY_NOTE} Filing fees, bond premiums and GAL fees are billed separately.`, '/adult-guardianship-lawyer/'],
-              ['Emergency + Full Adult Case', `${usd(GUARDIANSHIP_RETAINER.adultUncontested)} retainer; hourly billing`, `The same retainer as a standard case; the full case is billed hourly against it. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE}`, '/adult-guardianship-lawyer/#emergency'],
-              ['Contested Guardianship', `${usd(GUARDIANSHIP_RETAINER.contested)} retainer; hourly billing`, 'For an objection, a competing petition or a guardian removal. Billed at the same hourly rates; the retainer is not a fixed total fee.', '/guardianship/#contested'],
+              ['Uncontested Guardianship', `${usd(GUARDIANSHIP_FLAT.adultUncontested)} flat fee`, GUARDIANSHIP_FLAT_NOTE, '/adult-guardianship-lawyer/'],
+              ['Emergency + Full Adult Case', `${usd(GUARDIANSHIP_RETAINER.emergency)} retainer; hourly billing`, `The full case is billed hourly against the retainer. ${EMERGENCY_GUARDIANSHIP_FILING_TIMELINE}`, '/adult-guardianship-lawyer/#emergency'],
+              ['Contested Guardianship', `${usd(GUARDIANSHIP_RETAINER.contested)} retainer; hourly billing`, `For an objection, a competing petition or a guardian removal. The retainer is not a fixed total fee. ${GUARDIANSHIP_HOURLY_NOTE}`, '/guardianship/#contested'],
             ].map(([title, price, body, href], index) => {
               const serviceIds = ['power-of-attorney', 'adult-guardianship', 'emergency-temporary-adult-guardianship', 'contested-guardianship'];
               const ctas: Cta[] = [
