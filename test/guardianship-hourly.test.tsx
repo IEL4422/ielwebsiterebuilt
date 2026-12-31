@@ -40,7 +40,7 @@ describe('uncontested guardianship is $5,000 flat, contested is hourly with a re
   it('never says an uncontested guardianship is hourly', () => {
     const files = [...walk('app'), ...walk('components'), ...walk('lib')].filter((path) => /\.tsx?$/.test(path));
     for (const path of [...files, 'public/llms.txt', 'public/pricing-sheet.html', 'scripts/pricing-sheet.template.html']) {
-      expect(readFileSync(path, 'utf8'), path).not.toMatch(/contested or (?:not|uncontested)[,— ]+(?:use|require|is |are )|every (?:standalone )?guardianship[^.]{0,40}retainer|guardianship is (?:always )?billed (?:hourly|by the hour)|\.(?:adult|minor)Uncontested\)\}(?:<\/strong>)? retainer/i);
+      expect(readFileSync(path, 'utf8'), path).not.toMatch(/contested or (?:not|uncontested)[,— ]+(?:use|require|is |are )|every (?:standalone )?guardianship[^.]{0,40}retainer|guardianship is (?:always )?billed (?:hourly|by the hour)|\.(?:adult|minor)Uncontested\)\}(?:<\/strong>)? retainer|separate guardianship \(retainer|unlike the standalone guardianship/i);
     }
   });
 
